@@ -1,6 +1,7 @@
 """DOM Extractor: Extracts structured observable nodes and snapshots from Playwright pages."""
 
 import time
+from uuid import uuid4
 from typing import Any, Dict, List, Optional
 
 from .models import DOMNode, DOMSnapshot
@@ -131,6 +132,16 @@ JS_EXTRACTOR_SCRIPT = """
         return path.join(' > ');
     }
 
+    // Che giá trị biểu mẫu nhạy cảm trước khi tạo snapshot.
+    const sensitiveValues = Array.from(document.querySelectorAll('input,textarea'))
+        .filter(el => /password|email|e-mail|tel|phone|address|secret|token/i.test(
+            [el.type, el.name, el.id, el.autocomplete].join(' ')))
+        .map(el => el.value).filter(Boolean).sort((a,b) => b.length-a.length);
+    function redact(value) {
+        let text = String(value ?? '');
+        for (const secret of sensitiveValues) text = text.split(secret).join('[REDACTED]');
+        return text;
+    }
     const allElements = Array.from(document.querySelectorAll('body *'));
     const results = [];
     let counter = 1;
@@ -144,9 +155,9 @@ JS_EXTRACTOR_SCRIPT = """
         }
 
         const role = getAccessibleRole(el);
-        const name = getAccessibleName(el);
-        const text = (el.innerText || el.textContent || '').trim();
-        const scope = getContainerScope(el);
+        const name = redact(getAccessibleName(el));
+        const text = redact((el.innerText || el.textContent || '').trim());
+        const scope = redact(getContainerScope(el));
         const selector = generateUniqueSelector(el);
 
         const isInteractive = (
@@ -167,7 +178,7 @@ JS_EXTRACTOR_SCRIPT = """
             for (let i = 0; i < el.attributes.length; i++) {
                 const attr = el.attributes[i];
                 if (['id', 'class', 'data-testid', 'data-scope', 'data-entity', 'href', 'type', 'name'].includes(attr.name)) {
-                    attrs[attr.name] = attr.value;
+                    attrs[attr.name] = redact(attr.value);
                 }
             }
 
@@ -177,7 +188,7 @@ JS_EXTRACTOR_SCRIPT = """
                 role: role,
                 name: name,
                 text: text,
-                value: el.value !== undefined ? String(el.value) : null,
+                value: el.value !== undefined ? redact(el.value) : null,
                 scope: scope,
                 selector: selector,
                 attributes: attrs,
@@ -200,7 +211,7 @@ class DOMExtractor:
 
     def extract_from_page(self, page, observation_id: Optional[str] = None) -> DOMSnapshot:
         """Extract observable snapshot from a live Playwright page."""
-        obs_id = observation_id or f"obs-{int(time.time() * 1000) % 100000}"
+        obs_id = observation_id or f"obs-{uuid4().hex}"
         url = page.url
         title = page.title()
 

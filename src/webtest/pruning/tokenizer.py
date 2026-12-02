@@ -4,7 +4,7 @@ import re
 
 
 class DOMTokenizer:
-    """Calculates token counts for serialized DOM strings deterministically."""
+    """Ước lượng bằng regex; không phải tokenizer thực của bất kỳ mô hình nào."""
 
     # Regex matching word tokens, numbers, punctuation, and whitespace chunks
     TOKEN_PATTERN = re.compile(r"\w+|[^\w\s]|\s+", re.UNICODE)

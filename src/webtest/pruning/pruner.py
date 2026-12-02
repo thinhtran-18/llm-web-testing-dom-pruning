@@ -13,8 +13,10 @@ class DOMPruner:
 
     VALID_MODES = {"full", "tag_filter", "task_only", "task_condition"}
 
-    def __init__(self, target_mapper: Optional[TargetObjectMapper] = None):
+    def __init__(self, target_mapper: Optional[TargetObjectMapper] = None, *, token_counter=None, tokenizer_name=None):
         self.target_mapper = target_mapper or TargetObjectMapper()
+        self.token_counter = token_counter or DOMTokenizer.count_tokens
+        self.tokenizer_name = tokenizer_name or "regex_estimate"
 
     def prune(
         self,
@@ -39,7 +41,7 @@ class DOMPruner:
 
     def _calculate_node_token(self, node: DOMNode) -> int:
         line = node.format_line()
-        return DOMTokenizer.count_tokens(line)
+        return self.token_counter(line)
 
     def _prune_full(self, snapshot: DOMSnapshot, budget: Optional[int]) -> PrunedDOMResult:
         """Full mode: keep all observable nodes."""
@@ -304,29 +306,21 @@ class DOMPruner:
         budget: Optional[int],
     ) -> PrunedDOMResult:
         """Enforces token budget and constructs final PrunedDOMResult."""
-        header = f"# Observation: {observation_id} (Mode: {mode})"
-        header_tokens = DOMTokenizer.count_tokens(header)
-
+        # Đếm toàn bộ chuỗi chính xác được gửi, gồm header và xuống dòng.
         retained: List[PrunedNode] = []
-        running_tokens = header_tokens
+        header = f"# Observation: {observation_id}"
+        if budget is not None and self.token_counter(header) > budget:
+            raise ValueError("DOM token budget too small for observation header")
         budget_exceeded = False
-
         for pnode in pruned_nodes:
-            cost = pnode.token_cost
-            if budget is not None:
-                if running_tokens + cost > budget:
-                    budget_exceeded = True
-                    break
+            candidate = "\n".join([header] + [p.node.format_line() for p in retained] + [pnode.node.format_line()])
+            if budget is not None and self.token_counter(candidate) > budget:
+                budget_exceeded = True
+                break
             retained.append(pnode)
-            running_tokens += cost
-
-        result = PrunedDOMResult(
-            observation_id=observation_id,
-            mode=mode,
-            nodes=retained,
-            token_count=running_tokens,
-            token_budget=budget,
-            budget_exceeded=budget_exceeded,
+        serialized = "\n".join([header] + [p.node.format_line() for p in retained])
+        return PrunedDOMResult(
+            observation_id=observation_id, mode=mode, nodes=retained,
+            token_count=self.token_counter(serialized), token_budget=budget, tokenizer_name=self.tokenizer_name,
+            budget_exceeded=budget_exceeded, serialized_text=serialized,
         )
-        result.to_text()
-        return result

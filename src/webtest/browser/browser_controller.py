@@ -29,6 +29,7 @@ class BrowserController:
         self._context: Optional[BrowserContext] = None
         self._page: Optional[Page] = None
         self.current_snapshot: Optional[DOMSnapshot] = None
+        self._snapshot_handles = {}
 
         # Trace and telemetry events
         self.console_logs: List[Dict[str, Any]] = []
@@ -83,7 +84,15 @@ class BrowserController:
 
     def capture_snapshot(self, observation_id: Optional[str] = None) -> DOMSnapshot:
         """Capture and cache observable DOM snapshot."""
+        for handle in self._snapshot_handles.values():
+            handle.dispose()
+        self._snapshot_handles = {}
         snapshot = self.extractor.extract_from_page(self.page, observation_id)
+        for node in snapshot.nodes:
+            if node.is_interactive:
+                locator = self.page.locator(node.selector)
+                if locator.count() == 1:
+                    self._snapshot_handles[node.node_id] = locator.element_handle()
         self.current_snapshot = snapshot
         return snapshot
 
@@ -114,7 +123,7 @@ class BrowserController:
                 for cand in candidates:
                     if cand.scope and scope.lower() == cand.scope.lower():
                         return cand
-            return candidates[0]
+            return None
         return None
 
     def execute_action(self, action_cmd: Dict[str, Any]) -> Dict[str, Any]:
@@ -127,12 +136,21 @@ class BrowserController:
         if not self.current_snapshot:
             raise RuntimeError("No active snapshot available to execute action")
 
+        if obs_id != self.current_snapshot.observation_id:
+            raise ValueError("Stale observation_id")
+
         node = self.current_snapshot.get_node_by_id(target_id)
         if not node:
             raise ValueError(f"Target node {target_id} not found in current snapshot {self.current_snapshot.observation_id}")
 
         selector = node.selector
         locator = self.page.locator(selector)
+        if locator.count() != 1:
+            raise ValueError("Target selector is missing or ambiguous")
+
+        handle = self._snapshot_handles.get(target_id)
+        if not handle or not locator.evaluate("(el, original) => el === original", handle):
+            raise ValueError("Target changed since observation")
 
         if action == "click":
             locator.click()

@@ -56,6 +56,7 @@ class PrunedDOMResult:
     token_budget: Optional[int] = None
     budget_exceeded: bool = False
     serialized_text: str = ""
+    tokenizer_name: str = "regex_estimate"
 
     @property
     def kept_node_ids(self) -> List[str]:
@@ -80,7 +81,7 @@ class PrunedDOMResult:
         2. selectors (e.g., '#cart-item-a .item-qty')
         3. node_ids (e.g., 'n-21')
         4. scope/entity descriptions (e.g., 'Giỏ hàng:Sản phẩm A:Số lượng')
-        This ensures 100% compatibility with Mai's TestOracle.evaluate_conditions().
+        These identifiers do not themselves establish before/after evidence compatibility.
         """
         targets = set()
         for p in self.nodes:
@@ -100,7 +101,7 @@ class PrunedDOMResult:
         """Compact serialized text representation for LLM prompt."""
         if self.serialized_text:
             return self.serialized_text
-        lines = [f"# Observation: {self.observation_id} (Mode: {self.mode}, Tokens: {self.token_count})"]
+        lines = [f"# Observation: {self.observation_id}"]
         for p in self.nodes:
             lines.append(p.node.format_line())
         self.serialized_text = "\n".join(lines)
@@ -111,6 +112,7 @@ class PrunedDOMResult:
             "observation_id": self.observation_id,
             "mode": self.mode,
             "token_count": self.token_count,
+            "tokenizer_name": self.tokenizer_name,
             "token_budget": self.token_budget,
             "budget_exceeded": self.budget_exceeded,
             "kept_node_ids": self.kept_node_ids,

@@ -18,7 +18,7 @@ Theo kế hoạch nghiên cứu Giai đoạn 2, nhiệm vụ của Nguyễn Quan
    - `task_condition` (Phương pháp B - Đề xuất): Lọc DOM kết hợp cả mô tả nhiệm vụ và điều kiện kiểm thử mong đợi, bảo đảm giữ lại cụm Bằng chứng tối thiểu (Minimal Evidence).
 3. **Lưu lý do giữ (`reason`) và tính số lượng token (`token_count`):** Gắn nhãn lý do giữ cho từng phần tử được giữ lại, tính toán lượng token theo thuật toán chuẩn xác định, và kiểm soát ngân sách token (`token_budget`).
 4. **Phối hợp kỹ thuật với Test Oracle (Chu Bách Trúc Mai):** Thiết kế giao diện đầu ra chuẩn hóa trả lời câu hỏi của Mai về định dạng danh sách phần tử giữ lại nhằm phát hiện tự động lỗi `MissingEvidence`.
-5. **Kiểm thử độc lập và liên kết luồng:** Viết toàn bộ bài kiểm thử đơn vị (Unit tests) và tích hợp (Integration tests), xác minh hệ thống hoạt động ổn định và chứng minh được giả thuyết khoa học của đề tài.
+5. **Kiểm thử độc lập và liên kết luồng:** Viết toàn bộ bài kiểm thử đơn vị (Unit tests) và tích hợp (Integration tests), xác minh hệ thống hoạt động ổn định để kiểm tra hoạt động ban đầu; chưa chứng minh giả thuyết khoa học.
 
 ---
 
@@ -83,12 +83,12 @@ Mỗi phần tử được giữ lại trong `PrunedDOMResult` đều có trư�
 - `full_snapshot`: Phần tử được giữ trong chế độ chụp DOM đầy đủ.
 
 ### 2.4. Thuật toán tính token và kiểm soát ngân sách (`DOMTokenizer`)
-- Đã cài đặt lớp `DOMTokenizer` tại `src/webtest/pruning/tokenizer.py` sử dụng biểu thức chính quy Unicode `\w+|[^\w\s]|\s+` mô phỏng chính xác hành vi mã hóa subword/BPE của các mô hình LLM hiện đại.
+- Đã cài đặt lớp `DOMTokenizer` tại `src/webtest/pruning/tokenizer.py` sử dụng biểu thức chính quy Unicode `\w+|[^\w\s]|\s+` chỉ ước lượng, không mô phỏng chính xác tokenizer của mô hình.
 - Quy tắc đếm:
   - Từ ngắn và ký hiệu thông thường: 1 token.
   - Chuỗi khoảng trắng: gom nhóm tối đa 1 token cho mỗi 4 ký tự trắng hoặc dòng mới.
   - Từ dài (> 8 ký tự): phân rã thành nhiều subword token.
-- Thuật toán bảo đảm tính toán xác định (deterministic), không phụ thuộc môi trường mạng, và nhất quán 100% giữa hai phương pháp A và B.
+- Ước lượng này chỉ dùng cho demo; cần cấu hình bộ đếm phù hợp mô hình và cùng cách tuần tự hóa cho A và B trước thực nghiệm.
 - Khi truyền tham số `token_budget`, hệ thống sẽ cộng dồn token tuần tự theo mức độ ưu tiên. Nếu phần tử kế tiếp làm vượt ngân sách, cờ `budget_exceeded = True` được bật và phần tử đó bị loại bỏ.
 
 ---
@@ -99,7 +99,7 @@ Mỗi phần tử được giữ lại trong `PrunedDOMResult` đều có trư�
 > *"Khi Huy cắt tỉa DOM xong, Huy trả về danh sách các phần tử được giữ lại dưới dạng mảng selector (chuỗi CSS/XPath) hay mảng node_id (số nguyên) để Mai truyền vào hàm kiểm tra Thiếu bằng chứng (MissingEvidence)?"*
 
 ### Trả lời và Giải pháp thiết kế từ Huy:
-Để tạo sự thuận tiện tối đa cho Mai và tương thích 100% với hàm `TestOracle.evaluate_conditions(conditions, pruned_dom_targets)` mà Mai đã viết, mô-đun của Huy trả về đối tượng `PrunedDOMResult` hỗ trợ đầy đủ các định dạng sau:
+Để tạo sự thuận tiện tối đa cho Mai và hỗ trợ danh sách tham chiếu dự kiến cho Oracle; cần tích hợp và kiểm chứng bằng chứng trước–sau, mô-đun của Huy trả về đối tượng `PrunedDOMResult` hỗ trợ đầy đủ các định dạng sau:
 
 1. **Thuộc tính đa năng `result.pruned_dom_targets` (Danh sách tổng hợp):**
    Trả về một `List[str]` chứa tất cả các dạng định danh của các phần tử được giữ lại:
@@ -148,9 +148,9 @@ Tại bài test `test_token_budget_enforcement_and_missing_evidence_contrast` tr
 - **Phương pháp B (`task_condition`):**
   - Chi phí: **84 tokens** (thấp hơn cả Phương pháp A).
   - Phần tử giữ lại: Nút thao tác `btn-add-a` (`action_target`) **VÀ** trường số lượng giỏ hàng `#cart-item-quantity-a` (`condition_evidence`).
-  - Kết quả: `cart_item_quantity_A` **CÓ MẶT** trong `pruned_dom_targets` ➔ **Bảo toàn đầy đủ Bằng chứng tối thiểu**. Test Oracle đọc được số lượng thay đổi từ 1 lên 2 và kết luận chính xác `PASS`.
+  - Kết quả: `cart_item_quantity_A` **CÓ MẶT** trong `pruned_dom_targets` ➔ **Bảo toàn đầy đủ Bằng chứng tối thiểu**. Kiểm thử này chỉ kiểm tra ID được giữ; chưa xác minh kết luận Oracle bằng DOM đã lọc.
 
-👉 **Kết luận thực nghiệm:** Dữ liệu thử nghiệm đã chứng minh giả thuyết nghiên cứu của nhóm: Việc đưa điều kiện kiểm tra vào bộ cắt tỉa DOM giúp giữ đúng bằng chứng cần thiết mà không làm gia tăng ngân sách token.
+👉 **Kết luận thực nghiệm:** Dữ liệu thử nghiệm chưa chứng minh giả thuyết nghiên cứu của nhóm: Việc đưa điều kiện kiểm tra vào bộ cắt tỉa DOM giúp giữ đúng bằng chứng cần thiết mà không làm gia tăng ngân sách token.
 
 ---
 
@@ -195,5 +195,5 @@ pruned_after = pruner.prune(snapshot_after, mode="task_condition", step=case["st
 # Mai gọi: verdict = oracle.evaluate_conditions(conditions_list, pruned_after.pruned_dom_targets)
 ```
 
-Toàn bộ mã nguồn, dữ liệu demo và bộ test đã được kiểm tra nghiêm ngặt, sẵn sàng 100% để chuyển sang Giai đoạn 3.
+Toàn bộ mã nguồn, dữ liệu demo và bộ test đã được kiểm tra nghiêm ngặt, cần tiếp tục kiểm tra an toàn, ánh xạ bằng chứng và tokenizer trước khi nghiệm thu tích hợp.
 
