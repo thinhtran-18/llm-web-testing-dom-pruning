@@ -22,7 +22,7 @@
 | `review-needed.json` có 19 mục; có nhãn tự động quan sát/tham chiếu | Trang xác minh nhãn trong phạm vi bàn giao; nhãn tự động không tự thành nhãn thủ công |
 | Có runtime AuraMart tại `.local/auramart-step6/app` | Đóng gói đúng bản runtime, cách dựng dữ liệu và tạo phiên mới |
 
-`runs/` và `.local/` đang bị Git bỏ qua. Manifest bước 9 còn ghi một nguồn tại Downloads. README mô tả trạng thái main cũ, chưa phản ánh đầy đủ thay đổi cục bộ. Đây là các điểm phải xử lý để người khác chạy lại được.
+Cập nhật sau lập kế hoạch: bộ `runs/` đã được theo dõi trên GitHub qua PR #9; các lượt mới vẫn bị bỏ qua cho đến khi chủ động bổ sung. `.local/` vẫn được giữ riêng. Manifest lịch sử ghi thêm một tài liệu ở Downloads; cần phân biệt việc tái lập các bảng từ nguồn đã bàn giao với việc kiểm đủ mọi tài liệu gốc trong manifest.
 
 Nghiệm thu ở đây chốt đặc tả, mô-đun chạy riêng, demo reset được, bộ ca có nhãn và hướng dẫn bàn giao. Kết quả LLM có thể biến động; nghiệm thu không yêu cầu mọi lượt A/B đều PASS, cũng không đòi chứng minh B thắng A trước khi sang giai đoạn 3.
 
