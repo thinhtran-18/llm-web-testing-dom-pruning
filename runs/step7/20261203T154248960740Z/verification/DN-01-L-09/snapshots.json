@@ -1,0 +1,1147 @@
+[
+  {
+    "observation_id": "obs-8c34d2da8de4474ebb216f96ec1c475e",
+    "url": "http://127.0.0.1:3338/vi/sign-in?next=%2Fvi%2Faccount",
+    "nodes": [
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "AuraMart",
+        "scope": "header",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi",
+        "target_id": "n-1"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Ngôn ngữ",
+        "scope": "header",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/en/sign-in?next=%2Fvi%2Faccount",
+        "target_id": "n-2"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Sáng",
+        "scope": "Giao diện",
+        "value": "Sáng",
+        "actions": [],
+        "target_id": "n-3"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Tối",
+        "scope": "Giao diện",
+        "value": "Tối",
+        "actions": [],
+        "target_id": "n-4"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Hệ thống",
+        "scope": "Giao diện",
+        "value": "Hệ thống",
+        "actions": [],
+        "target_id": "n-5"
+      },
+      {
+        "tag": "h1",
+        "role": "heading",
+        "name": "Đăng nhập",
+        "scope": "Đăng nhập",
+        "value": "Đăng nhập",
+        "actions": [],
+        "target_id": "n-6"
+      },
+      {
+        "tag": "label",
+        "role": "text",
+        "name": "Địa chỉ email",
+        "scope": "Đăng nhập",
+        "value": "Địa chỉ email",
+        "actions": [],
+        "target_id": "n-7"
+      },
+      {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Địa chỉ email",
+        "scope": "Đăng nhập",
+        "value": "",
+        "actions": [
+          "click",
+          "fill"
+        ],
+        "target_id": "n-8"
+      },
+      {
+        "tag": "label",
+        "role": "text",
+        "name": "Mật khẩu",
+        "scope": "Đăng nhập",
+        "value": "Mật khẩu",
+        "actions": [],
+        "target_id": "n-9"
+      },
+      {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Mật khẩu",
+        "scope": "Đăng nhập",
+        "value": "",
+        "actions": [
+          "click",
+          "fill"
+        ],
+        "target_id": "n-10"
+      },
+      {
+        "tag": "button",
+        "role": "button",
+        "name": "Hiện mật khẩu",
+        "scope": "Đăng nhập",
+        "value": "",
+        "actions": [
+          "click"
+        ],
+        "target_id": "n-11"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Quên mật khẩu?",
+        "scope": "Đăng nhập",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/forgot-password",
+        "target_id": "n-12"
+      },
+      {
+        "tag": "button",
+        "role": "button",
+        "name": "Đăng nhập",
+        "scope": "Đăng nhập",
+        "value": "",
+        "actions": [
+          "click"
+        ],
+        "target_id": "n-13"
+      },
+      {
+        "tag": "p",
+        "role": "text",
+        "name": "Chưa có tài khoản?",
+        "scope": "Đăng nhập",
+        "value": "Chưa có tài khoản?",
+        "actions": [],
+        "target_id": "n-14"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Tạo tài khoản",
+        "scope": "Đăng nhập",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/sign-up",
+        "target_id": "n-15"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Về cửa hàng",
+        "scope": "Đăng nhập",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi",
+        "target_id": "n-16"
+      },
+      {
+        "tag": "p",
+        "role": "text",
+        "name": "AuraMart · Công nghệ cho mỗi ngày",
+        "scope": "Đăng nhập",
+        "value": "AuraMart · Công nghệ cho mỗi ngày",
+        "actions": [],
+        "target_id": "n-17"
+      },
+      {
+        "tag": "meta",
+        "role": "text",
+        "name": "Đường dẫn trang",
+        "value": "/vi/sign-in",
+        "scope": "",
+        "actions": [],
+        "target_object": "page_path",
+        "present": true,
+        "target_id": "n-18"
+      }
+    ],
+    "signals": {
+      "crash": false,
+      "pageerror": false
+    }
+  },
+  {
+    "observation_id": "obs-b3fa0857226f4012bd1f725745449e69",
+    "url": "http://127.0.0.1:3338/vi/sign-in?next=%2Fvi%2Faccount",
+    "nodes": [
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "AuraMart",
+        "scope": "header",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi",
+        "target_id": "n-1"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Ngôn ngữ",
+        "scope": "header",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/en/sign-in?next=%2Fvi%2Faccount",
+        "target_id": "n-2"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Sáng",
+        "scope": "Giao diện",
+        "value": "Sáng",
+        "actions": [],
+        "target_id": "n-3"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Tối",
+        "scope": "Giao diện",
+        "value": "Tối",
+        "actions": [],
+        "target_id": "n-4"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Hệ thống",
+        "scope": "Giao diện",
+        "value": "Hệ thống",
+        "actions": [],
+        "target_id": "n-5"
+      },
+      {
+        "tag": "h1",
+        "role": "heading",
+        "name": "Đăng nhập",
+        "scope": "Đăng nhập",
+        "value": "Đăng nhập",
+        "actions": [],
+        "target_id": "n-6"
+      },
+      {
+        "tag": "label",
+        "role": "text",
+        "name": "Địa chỉ email",
+        "scope": "Đăng nhập",
+        "value": "Địa chỉ email",
+        "actions": [],
+        "target_id": "n-7"
+      },
+      {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Địa chỉ email",
+        "scope": "Đăng nhập",
+        "value": "[REDACTED]",
+        "actions": [
+          "click",
+          "fill"
+        ],
+        "target_id": "n-8"
+      },
+      {
+        "tag": "label",
+        "role": "text",
+        "name": "Mật khẩu",
+        "scope": "Đăng nhập",
+        "value": "Mật khẩu",
+        "actions": [],
+        "target_id": "n-9"
+      },
+      {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Mật khẩu",
+        "scope": "Đăng nhập",
+        "value": "",
+        "actions": [
+          "click",
+          "fill"
+        ],
+        "target_id": "n-10"
+      },
+      {
+        "tag": "button",
+        "role": "button",
+        "name": "Hiện mật khẩu",
+        "scope": "Đăng nhập",
+        "value": "",
+        "actions": [
+          "click"
+        ],
+        "target_id": "n-11"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Quên mật khẩu?",
+        "scope": "Đăng nhập",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/forgot-password",
+        "target_id": "n-12"
+      },
+      {
+        "tag": "button",
+        "role": "button",
+        "name": "Đăng nhập",
+        "scope": "Đăng nhập",
+        "value": "",
+        "actions": [
+          "click"
+        ],
+        "target_id": "n-13"
+      },
+      {
+        "tag": "p",
+        "role": "text",
+        "name": "Chưa có tài khoản?",
+        "scope": "Đăng nhập",
+        "value": "Chưa có tài khoản?",
+        "actions": [],
+        "target_id": "n-14"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Tạo tài khoản",
+        "scope": "Đăng nhập",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/sign-up",
+        "target_id": "n-15"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Về cửa hàng",
+        "scope": "Đăng nhập",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi",
+        "target_id": "n-16"
+      },
+      {
+        "tag": "p",
+        "role": "text",
+        "name": "AuraMart · Công nghệ cho mỗi ngày",
+        "scope": "Đăng nhập",
+        "value": "AuraMart · Công nghệ cho mỗi ngày",
+        "actions": [],
+        "target_id": "n-17"
+      },
+      {
+        "tag": "meta",
+        "role": "text",
+        "name": "Đường dẫn trang",
+        "value": "/vi/sign-in",
+        "scope": "",
+        "actions": [],
+        "target_object": "page_path",
+        "present": true,
+        "target_id": "n-18"
+      }
+    ],
+    "signals": {
+      "crash": false,
+      "pageerror": false
+    }
+  },
+  {
+    "observation_id": "obs-ae46ab611c2b4f9e8083182dd583d014",
+    "url": "http://127.0.0.1:3338/vi/sign-in?next=%2Fvi%2Faccount",
+    "nodes": [
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "AuraMart",
+        "scope": "header",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi",
+        "target_id": "n-1"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Ngôn ngữ",
+        "scope": "header",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/en/sign-in?next=%2Fvi%2Faccount",
+        "target_id": "n-2"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Sáng",
+        "scope": "Giao diện",
+        "value": "Sáng",
+        "actions": [],
+        "target_id": "n-3"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Tối",
+        "scope": "Giao diện",
+        "value": "Tối",
+        "actions": [],
+        "target_id": "n-4"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Hệ thống",
+        "scope": "Giao diện",
+        "value": "Hệ thống",
+        "actions": [],
+        "target_id": "n-5"
+      },
+      {
+        "tag": "h1",
+        "role": "heading",
+        "name": "Đăng nhập",
+        "scope": "Đăng nhập",
+        "value": "Đăng nhập",
+        "actions": [],
+        "target_id": "n-6"
+      },
+      {
+        "tag": "label",
+        "role": "text",
+        "name": "Địa chỉ email",
+        "scope": "Đăng nhập",
+        "value": "Địa chỉ email",
+        "actions": [],
+        "target_id": "n-7"
+      },
+      {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Địa chỉ email",
+        "scope": "Đăng nhập",
+        "value": "[REDACTED]",
+        "actions": [
+          "click",
+          "fill"
+        ],
+        "target_id": "n-8"
+      },
+      {
+        "tag": "label",
+        "role": "text",
+        "name": "Mật khẩu",
+        "scope": "Đăng nhập",
+        "value": "Mật khẩu",
+        "actions": [],
+        "target_id": "n-9"
+      },
+      {
+        "tag": "input",
+        "role": "textbox",
+        "name": "Mật khẩu",
+        "scope": "Đăng nhập",
+        "value": "[REDACTED]",
+        "actions": [
+          "click",
+          "fill"
+        ],
+        "target_id": "n-10"
+      },
+      {
+        "tag": "button",
+        "role": "button",
+        "name": "Hiện mật khẩu",
+        "scope": "Đăng nhập",
+        "value": "",
+        "actions": [
+          "click"
+        ],
+        "target_id": "n-11"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Quên mật khẩu?",
+        "scope": "Đăng nhập",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/forgot-password",
+        "target_id": "n-12"
+      },
+      {
+        "tag": "button",
+        "role": "button",
+        "name": "Đăng nhập",
+        "scope": "Đăng nhập",
+        "value": "",
+        "actions": [
+          "click"
+        ],
+        "target_id": "n-13"
+      },
+      {
+        "tag": "p",
+        "role": "text",
+        "name": "Chưa có tài khoản?",
+        "scope": "Đăng nhập",
+        "value": "Chưa có tài khoản?",
+        "actions": [],
+        "target_id": "n-14"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Tạo tài khoản",
+        "scope": "Đăng nhập",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/sign-up",
+        "target_id": "n-15"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Về cửa hàng",
+        "scope": "Đăng nhập",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi",
+        "target_id": "n-16"
+      },
+      {
+        "tag": "p",
+        "role": "text",
+        "name": "AuraMart · Công nghệ cho mỗi ngày",
+        "scope": "Đăng nhập",
+        "value": "AuraMart · Công nghệ cho mỗi ngày",
+        "actions": [],
+        "target_id": "n-17"
+      },
+      {
+        "tag": "meta",
+        "role": "text",
+        "name": "Đường dẫn trang",
+        "value": "/vi/sign-in",
+        "scope": "",
+        "actions": [],
+        "target_object": "page_path",
+        "present": true,
+        "target_id": "n-18"
+      }
+    ],
+    "signals": {
+      "crash": false,
+      "pageerror": false
+    }
+  },
+  {
+    "observation_id": "obs-72b3991155ef4a88bed7406986f194f4",
+    "url": "http://127.0.0.1:3338/vi/cart",
+    "nodes": [
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Đến nội dung chính",
+        "scope": "Giỏ hàng",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/cart#main-content",
+        "target_id": "n-1"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Công nghệ tốt. Mỗi ngày tốt hơn.",
+        "scope": "Giỏ hàng",
+        "value": "Công nghệ tốt. Mỗi ngày tốt hơn.",
+        "actions": [],
+        "target_id": "n-2"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Giao hàng toàn quốc",
+        "scope": "Giỏ hàng",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/policies/shipping",
+        "target_id": "n-3"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Liên hệ",
+        "scope": "Giỏ hàng",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/contact",
+        "target_id": "n-4"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Ngôn ngữ",
+        "scope": "Giỏ hàng",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/en/cart",
+        "target_id": "n-5"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Khám phá công nghệ cho cuộc sống mỗi ngày · Ưu đãi đang chờ bạn tại AuraMart",
+        "scope": "Giỏ hàng",
+        "value": "Khám phá công nghệ cho cuộc sống mỗi ngày · Ưu đãi đang chờ bạn tại AuraMart",
+        "actions": [],
+        "target_id": "n-6"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Khám phá công nghệ cho cuộc sống mỗi ngày · Ưu đãi đang chờ bạn tại AuraMart",
+        "scope": "Giỏ hàng",
+        "value": "Khám phá công nghệ cho cuộc sống mỗi ngày · Ưu đãi đang chờ bạn tại AuraMart",
+        "actions": [],
+        "target_id": "n-7"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "AuraMart",
+        "scope": "header",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi",
+        "target_id": "n-8"
+      },
+      {
+        "tag": "button",
+        "role": "button",
+        "name": "Khu vực: Hà Nội",
+        "scope": "header",
+        "value": "",
+        "actions": [
+          "click"
+        ],
+        "target_id": "n-9"
+      },
+      {
+        "tag": "input",
+        "role": "searchbox",
+        "name": "Bạn đang tìm sản phẩm gì?",
+        "scope": "header",
+        "value": "",
+        "actions": [
+          "click",
+          "fill"
+        ],
+        "target_id": "n-10"
+      },
+      {
+        "tag": "button",
+        "role": "button",
+        "name": "Tìm kiếm",
+        "scope": "header",
+        "value": "",
+        "actions": [
+          "click"
+        ],
+        "target_id": "n-11"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Tài khoản",
+        "scope": "Tài khoản",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/account",
+        "target_id": "n-12"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Giỏ hàng",
+        "scope": "Tài khoản",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/cart",
+        "target_id": "n-13"
+      },
+      {
+        "tag": "button",
+        "role": "button",
+        "name": "Giao diện",
+        "scope": "Tài khoản",
+        "value": "",
+        "actions": [],
+        "target_id": "n-14"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Tất cả danh mục",
+        "scope": "Sản phẩm",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/products",
+        "target_id": "n-15"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Máy tính",
+        "scope": "Sản phẩm",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/categories/computers",
+        "target_id": "n-16"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Thiết bị di động",
+        "scope": "Sản phẩm",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/categories/mobile",
+        "target_id": "n-17"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Điện lạnh & gia dụng",
+        "scope": "Sản phẩm",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/categories/appliances",
+        "target_id": "n-18"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Điện tử",
+        "scope": "Sản phẩm",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/categories/electronics",
+        "target_id": "n-19"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Dụng cụ kỹ thuật",
+        "scope": "Sản phẩm",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/categories/tools",
+        "target_id": "n-20"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Mạng & phụ kiện",
+        "scope": "Sản phẩm",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/categories/networking",
+        "target_id": "n-21"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Ưu đãi",
+        "scope": "Sản phẩm",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/promotions",
+        "target_id": "n-22"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Trang chủ",
+        "scope": "Đường dẫn",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi",
+        "target_id": "n-23"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Giỏ hàng",
+        "scope": "Đường dẫn",
+        "value": "Giỏ hàng",
+        "actions": [],
+        "target_id": "n-24"
+      },
+      {
+        "tag": "h1",
+        "role": "heading",
+        "name": "Giỏ hàng",
+        "scope": "Giỏ hàng",
+        "value": "Giỏ hàng",
+        "actions": [],
+        "target_id": "n-25"
+      },
+      {
+        "tag": "div",
+        "role": "status",
+        "name": "Đang tải…",
+        "scope": "Giỏ hàng",
+        "value": "Đang tải…",
+        "actions": [],
+        "target_id": "n-26"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "a Aura Mart .",
+        "scope": "Khám phá AuraMart",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi",
+        "target_id": "n-27"
+      },
+      {
+        "tag": "p",
+        "role": "text",
+        "name": "Công nghệ kết nối cuộc sống mỗi ngày.",
+        "scope": "Khám phá AuraMart",
+        "value": "Công nghệ kết nối cuộc sống mỗi ngày.",
+        "actions": [],
+        "target_id": "n-28"
+      },
+      {
+        "tag": "p",
+        "role": "text",
+        "name": "Cửa hàng điện tử một đơn vị vận hành. Giá tính bằng VND.",
+        "scope": "Khám phá AuraMart",
+        "value": "Cửa hàng điện tử một đơn vị vận hành. Giá tính bằng VND.",
+        "actions": [],
+        "target_id": "n-29"
+      },
+      {
+        "tag": "h3",
+        "role": "heading",
+        "name": "Khám phá AuraMart",
+        "scope": "Khám phá AuraMart",
+        "value": "Khám phá AuraMart",
+        "actions": [],
+        "target_id": "n-30"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Tất cả sản phẩm",
+        "scope": "Khám phá AuraMart",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/products",
+        "target_id": "n-31"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Tài khoản",
+        "scope": "Khám phá AuraMart",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/account",
+        "target_id": "n-32"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Đơn hàng của tôi",
+        "scope": "Khám phá AuraMart",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/orders",
+        "target_id": "n-33"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Liên hệ",
+        "scope": "Khám phá AuraMart",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/contact",
+        "target_id": "n-34"
+      },
+      {
+        "tag": "h3",
+        "role": "heading",
+        "name": "Luôn sẵn sàng hỗ trợ",
+        "scope": "Khám phá AuraMart",
+        "value": "Luôn sẵn sàng hỗ trợ",
+        "actions": [],
+        "target_id": "n-35"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Giao hàng",
+        "scope": "Khám phá AuraMart",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/policies/shipping",
+        "target_id": "n-36"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Bảo hành",
+        "scope": "Khám phá AuraMart",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/policies/warranty",
+        "target_id": "n-37"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Đổi trả",
+        "scope": "Khám phá AuraMart",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/policies/returns",
+        "target_id": "n-38"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Quyền riêng tư",
+        "scope": "Khám phá AuraMart",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/policies/privacy",
+        "target_id": "n-39"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Điều khoản sử dụng",
+        "scope": "Khám phá AuraMart",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/policies/terms",
+        "target_id": "n-40"
+      },
+      {
+        "tag": "strong",
+        "role": "text",
+        "name": "Mua sắm rõ ràng. An tâm mỗi ngày.",
+        "scope": "Khám phá AuraMart",
+        "value": "Mua sắm rõ ràng. An tâm mỗi ngày.",
+        "actions": [],
+        "target_id": "n-41"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Danh mục phát triển · Hình ảnh sản phẩm minh họa",
+        "scope": "Khám phá AuraMart",
+        "value": "Danh mục phát triển · Hình ảnh sản phẩm minh họa",
+        "actions": [],
+        "target_id": "n-42"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "© 2026 AuraMart. Mở thêm khả năng cho mỗi ngày.",
+        "scope": "Khám phá AuraMart",
+        "value": "© 2026 AuraMart. Mở thêm khả năng cho mỗi ngày.",
+        "actions": [],
+        "target_id": "n-43"
+      },
+      {
+        "tag": "span",
+        "role": "text",
+        "name": "Vietnam · VND",
+        "scope": "Khám phá AuraMart",
+        "value": "Vietnam · VND",
+        "actions": [],
+        "target_id": "n-44"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Mua ngay",
+        "scope": "Mua sắm và liên hệ",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/products",
+        "target_id": "n-45"
+      },
+      {
+        "tag": "button",
+        "role": "button",
+        "name": "Ẩn gợi ý mua sắm",
+        "scope": "Mua sắm và liên hệ",
+        "value": "",
+        "actions": [
+          "click"
+        ],
+        "target_id": "n-46"
+      },
+      {
+        "tag": "a",
+        "role": "link",
+        "name": "Liên hệ",
+        "scope": "Mua sắm và liên hệ",
+        "value": null,
+        "actions": [
+          "click"
+        ],
+        "href": "http://127.0.0.1:3338/vi/contact",
+        "target_id": "n-47"
+      },
+      {
+        "tag": "button",
+        "role": "button",
+        "name": "Ẩn nút liên hệ",
+        "scope": "Mua sắm và liên hệ",
+        "value": "",
+        "actions": [
+          "click"
+        ],
+        "target_id": "n-48"
+      },
+      {
+        "tag": "meta",
+        "role": "text",
+        "name": "Đường dẫn trang",
+        "value": "/vi/cart",
+        "scope": "",
+        "actions": [],
+        "target_object": "page_path",
+        "present": true,
+        "target_id": "n-49"
+      }
+    ],
+    "signals": {
+      "crash": false,
+      "pageerror": false
+    }
+  }
+]

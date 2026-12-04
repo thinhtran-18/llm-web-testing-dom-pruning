@@ -1,0 +1,27 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "expected": 58000000,
+        "displayed": 58000000
+      }
+    },
+    {
+      "variant": "L-07",
+      "observation": {
+        "expected": 58000000,
+        "displayed": 40010000
+      }
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "expected": 58000000,
+        "displayed": 58000000
+      }
+    }
+  ]
+}

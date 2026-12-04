@@ -1,0 +1,38 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "results": [
+    {
+      "variant": "normal",
+      "before": {
+        "Điện thoại Samsung Galaxy S24 Ultra": 1,
+        "Điện thoại Apple iPhone 16": 1
+      },
+      "after": {
+        "Điện thoại Samsung Galaxy S24 Ultra": 2,
+        "Điện thoại Apple iPhone 16": 1
+      }
+    },
+    {
+      "variant": "L-03",
+      "before": {
+        "Điện thoại Samsung Galaxy S24 Ultra": 1,
+        "Điện thoại Apple iPhone 16": 1
+      },
+      "after": {
+        "Điện thoại Samsung Galaxy S24 Ultra": 1,
+        "Điện thoại Apple iPhone 16": 1
+      }
+    },
+    {
+      "variant": "normal",
+      "before": {
+        "Điện thoại Samsung Galaxy S24 Ultra": 1,
+        "Điện thoại Apple iPhone 16": 1
+      },
+      "after": {
+        "Điện thoại Samsung Galaxy S24 Ultra": 2,
+        "Điện thoại Apple iPhone 16": 1
+      }
+    }
+  ]
+}

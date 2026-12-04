@@ -1,0 +1,37 @@
+{
+  "verdict": "NLE",
+  "reason": "wrong_stable_path",
+  "condition_id": "tt03_path",
+  "case_id": "TT-03",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 1,
+  "count_calls": 2,
+  "elapsed_s": 12.7112,
+  "before": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-73",
+      "value": "/vi/checkout"
+    }
+  },
+  "after": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-49",
+      "value": "/vi/cart"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "review-order",
+      "verdict": "NLE",
+      "reason": "wrong_stable_path",
+      "condition_id": "tt03_path"
+    }
+  ],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

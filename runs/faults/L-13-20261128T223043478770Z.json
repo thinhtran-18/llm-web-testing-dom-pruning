@@ -1,0 +1,25 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi/orders/cmx0zhpwi00dq9o24iajbwhoy"
+      }
+    },
+    {
+      "variant": "L-13",
+      "observation": {
+        "screen": "fatal",
+        "heading": "Lỗi máy chủ thử nghiệm"
+      }
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi/orders/cmx0zhs2900ed9o24yommmcuy"
+      }
+    }
+  ]
+}

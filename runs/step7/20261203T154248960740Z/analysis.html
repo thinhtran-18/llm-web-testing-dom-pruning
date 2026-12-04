@@ -1,0 +1,143 @@
+<meta charset="utf-8"><title>Báo cáo bước 7</title><pre style="white-space:pre-wrap;font:16px system-ui"># Báo cáo bước 7
+
+Đã chạy trên AuraMart cục bộ. Các số liệu dưới đây là kết quả của ma trận này; hai lần lặp chưa đủ để kết luận tổng quát cho mọi website.
+
+Xác minh tự động trạng thái và biến thể: 9/9. Người thực hiện: Codex; chưa có xác nhận độc lập từ Huy, Mai hoặc Trang.
+
+Nhãn trong bảng phân tích lấy từ đợt xác minh bổ sung: `D:\Bao_112026\llm-web-testing-dom-pruning\runs\step7\20261203T154940843772Z`. Đã so khớp phiên bản ứng dụng, fixture và ca. `results.json` giữ nguyên; `results.csv` có `original_label` để đối chiếu. Verdict gốc không đổi.
+
+| Cách | Lượt | Có nhãn xác minh | Phát hiện trên lỗi xuất hiện | Phát hiện trên mọi kịch bản lỗi được giao | Cảnh báo sai trên bản đúng | Có kết luận |
+|---|---:|---:|---:|---:|---:|---:|
+| task_only | 18 | 12 | 50.0% | 25.0% | 0.0% | 22.2% |
+| task_condition | 18 | 13 | 85.7% | 50.0% | 0.0% | 61.1% |
+
+Recall tính trên lỗi thực sự xuất hiện và được xác minh; lượt lỗi đã xuất hiện nhưng chưa kết luận vẫn tính bỏ sót. Tỷ lệ phát hiện trên mọi kịch bản lỗi được giao còn tính cả lượt Agent không tới điểm tiêm lỗi. Lượt chưa tiêm được lỗi giữ nhãn chưa biết, vẫn có trong kết quả, tỷ lệ đầu-cuối và tỷ lệ có kết luận.
+
+Token DOM được đo trên JSON nodes + evidence sau che. Đây là số đo riêng của khối DOM; không cộng nó vào usage Gemini. Usage bị thiếu giữ là chưa biết; không gán bằng 0. Chi phí tiền chưa quy đổi vì chưa xác minh bảng giá và loại quota của tài khoản.
+
+Ngân sách chạy thật: 6.000 token DOM và hàng rào 100.000 byte; tối đa 8 lần gọi tạo nội dung, 15 quyết định, 100 giây mỗi ca. Đo lại trên cùng snapshot ở 1.000, 3.000 và 6.000 token để kiểm tra độ nhạy. 6.000 được đặt trước khi so kết quả A/B, chưa khẳng định là trần tối ưu.
+
+## Tài nguyên và nguyên nhân chưa kết luận
+
+```json
+{
+  &quot;task_only&quot;: {
+    &quot;runs&quot;: 18,
+    &quot;scored_runs&quot;: 12,
+    &quot;verified_fault_runs&quot;: 6,
+    &quot;verified_clean_runs&quot;: 6,
+    &quot;assigned_fault_scenarios&quot;: 12,
+    &quot;fault_scenario_yield&quot;: 0.25,
+    &quot;fault_injection_rate&quot;: 0.5,
+    &quot;fault_recall&quot;: 0.5,
+    &quot;false_alarm_rate&quot;: 0.0,
+    &quot;fault_type_accuracy&quot;: 0.5,
+    &quot;conclusion_rate&quot;: 0.2222222222222222,
+    &quot;verdicts&quot;: {
+      &quot;INCONCLUSIVE&quot;: 14,
+      &quot;PASS&quot;: 1,
+      &quot;CRASH&quot;: 1,
+      &quot;ONR&quot;: 2
+    },
+    &quot;inconclusive_reasons&quot;: {
+      &quot;api_error&quot;: 9,
+      &quot;milestone_not_stable&quot;: 2,
+      &quot;timeout&quot;: 2,
+      &quot;rate_limited&quot;: 1
+    },
+    &quot;resources&quot;: {
+      &quot;observed_input_tokens&quot;: 93643,
+      &quot;observed_output_tokens&quot;: 2937,
+      &quot;observed_thought_tokens&quot;: null,
+      &quot;observed_total_tokens&quot;: 96580,
+      &quot;calls_missing_usage&quot;: 12,
+      &quot;dom_tokens_sum&quot;: 100104,
+      &quot;dom_bytes_sum&quot;: 305478,
+      &quot;generate_calls&quot;: 39,
+      &quot;count_calls&quot;: 37,
+      &quot;elapsed_s&quot;: 175.555,
+      &quot;median_elapsed_s&quot;: 9.374749999999999
+    }
+  },
+  &quot;task_condition&quot;: {
+    &quot;runs&quot;: 18,
+    &quot;scored_runs&quot;: 13,
+    &quot;verified_fault_runs&quot;: 7,
+    &quot;verified_clean_runs&quot;: 6,
+    &quot;assigned_fault_scenarios&quot;: 12,
+    &quot;fault_scenario_yield&quot;: 0.5,
+    &quot;fault_injection_rate&quot;: 0.5833333333333334,
+    &quot;fault_recall&quot;: 0.8571428571428571,
+    &quot;false_alarm_rate&quot;: 0.0,
+    &quot;fault_type_accuracy&quot;: 0.8571428571428571,
+    &quot;conclusion_rate&quot;: 0.6111111111111112,
+    &quot;verdicts&quot;: {
+      &quot;PASS&quot;: 5,
+      &quot;INCONCLUSIVE&quot;: 7,
+      &quot;ONR&quot;: 2,
+      &quot;NLE&quot;: 3,
+      &quot;CRASH&quot;: 1
+    },
+    &quot;inconclusive_reasons&quot;: {
+      &quot;repeated_business_action&quot;: 1,
+      &quot;api_error&quot;: 5,
+      &quot;rate_limited&quot;: 1
+    },
+    &quot;resources&quot;: {
+      &quot;observed_input_tokens&quot;: 97718,
+      &quot;observed_output_tokens&quot;: 3878,
+      &quot;observed_thought_tokens&quot;: null,
+      &quot;observed_total_tokens&quot;: 101596,
+      &quot;calls_missing_usage&quot;: 6,
+      &quot;dom_tokens_sum&quot;: 110950,
+      &quot;dom_bytes_sum&quot;: 338292,
+      &quot;generate_calls&quot;: 39,
+      &quot;count_calls&quot;: 46,
+      &quot;elapsed_s&quot;: 132.31,
+      &quot;median_elapsed_s&quot;: 4.9483
+    }
+  }
+}
+```
+
+## Từng lượt chạy
+
+| Ca | Biến thể | Cách | Lặp | Nhãn | Kết luận | Lý do |
+|---|---|---|---:|---|---|---|
+| DN-01 | none | task_only | 1 | PASS | INCONCLUSIVE | api_error |
+| DN-01 | none | task_condition | 1 | PASS | PASS | all_steps_passed |
+| GH-02 | none | task_condition | 1 | PASS | INCONCLUSIVE | repeated_business_action |
+| GH-02 | none | task_only | 1 | PASS | PASS | all_steps_passed |
+| TT-03 | none | task_only | 1 | PASS | INCONCLUSIVE | api_error |
+| TT-03 | none | task_condition | 1 | PASS | PASS | all_steps_passed |
+| GH-02 | L-01 | task_condition | 1 | ONR | ONR | conditions_mismatch |
+| GH-02 | L-01 | task_only | 1 | ONR | INCONCLUSIVE | api_error |
+| GH-02 | L-02 | task_only | 1 | None | INCONCLUSIVE | api_error |
+| GH-02 | L-02 | task_condition | 1 | ONR | INCONCLUSIVE | api_error |
+| TT-03 | L-07 | task_condition | 1 | None | INCONCLUSIVE | api_error |
+| TT-03 | L-07 | task_only | 1 | ONR | INCONCLUSIVE | milestone_not_stable |
+| DN-01 | L-09 | task_only | 1 | None | INCONCLUSIVE | timeout |
+| DN-01 | L-09 | task_condition | 1 | None | INCONCLUSIVE | api_error |
+| TT-03 | L-11 | task_condition | 1 | NLE | NLE | wrong_stable_path |
+| TT-03 | L-11 | task_only | 1 | None | INCONCLUSIVE | api_error |
+| GH-02 | CRASH | task_only | 1 | CRASH | CRASH | page_crash |
+| GH-02 | CRASH | task_condition | 1 | None | INCONCLUSIVE | api_error |
+| DN-01 | none | task_condition | 2 | PASS | PASS | all_steps_passed |
+| DN-01 | none | task_only | 2 | PASS | INCONCLUSIVE | api_error |
+| GH-02 | none | task_only | 2 | PASS | INCONCLUSIVE | api_error |
+| GH-02 | none | task_condition | 2 | PASS | PASS | all_steps_passed |
+| TT-03 | none | task_condition | 2 | PASS | PASS | all_steps_passed |
+| TT-03 | none | task_only | 2 | PASS | INCONCLUSIVE | milestone_not_stable |
+| GH-02 | L-01 | task_only | 2 | ONR | ONR | conditions_mismatch |
+| GH-02 | L-01 | task_condition | 2 | ONR | ONR | conditions_mismatch |
+| GH-02 | L-02 | task_condition | 2 | None | INCONCLUSIVE | api_error |
+| GH-02 | L-02 | task_only | 2 | ONR | ONR | conditions_mismatch |
+| TT-03 | L-07 | task_only | 2 | None | INCONCLUSIVE | rate_limited |
+| TT-03 | L-07 | task_condition | 2 | None | INCONCLUSIVE | rate_limited |
+| DN-01 | L-09 | task_condition | 2 | NLE | NLE | wrong_stable_path |
+| DN-01 | L-09 | task_only | 2 | None | INCONCLUSIVE | timeout |
+| TT-03 | L-11 | task_only | 2 | NLE | INCONCLUSIVE | api_error |
+| TT-03 | L-11 | task_condition | 2 | NLE | NLE | wrong_stable_path |
+| GH-02 | CRASH | task_condition | 2 | CRASH | CRASH | page_crash |
+| GH-02 | CRASH | task_only | 2 | None | INCONCLUSIVE | api_error |
+</pre>

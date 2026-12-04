@@ -1,0 +1,231 @@
+[
+  {
+    "case_id": "DN-01",
+    "role": "guest",
+    "url": "http://127.0.0.1:3338/vi/sign-in",
+    "cart": null,
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "DN-02",
+    "role": "guest",
+    "url": "http://127.0.0.1:3338/vi/sign-in",
+    "cart": null,
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "DN-03",
+    "role": "guest",
+    "url": "http://127.0.0.1:3338/vi/sign-in",
+    "cart": null,
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "TK-01",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/products",
+    "cart": {},
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "TK-02",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/products",
+    "cart": {},
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "TK-03",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/products",
+    "cart": {},
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "TK-04",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/products",
+    "cart": {},
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "SP-01",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/categories/mobile",
+    "cart": {},
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "SP-02",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/products/demo-galaxy-s24-ultra",
+    "cart": {},
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "GH-01",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/products/demo-galaxy-s24-ultra",
+    "cart": {},
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "GH-02",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/cart",
+    "cart": {
+      "PHOTO-GALAXY-S24-ULTRA": 1,
+      "PHOTO-IPHONE-16": 1
+    },
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "GH-03",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/products/demo-iphone-16",
+    "cart": {
+      "PHOTO-GALAXY-S24-ULTRA": 1
+    },
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "GH-04",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/cart",
+    "cart": {
+      "PHOTO-GALAXY-S24-ULTRA": 1,
+      "PHOTO-IPHONE-16": 1
+    },
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "GH-05",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/cart",
+    "cart": {
+      "PHOTO-GALAXY-S24-ULTRA": 3,
+      "PHOTO-IPHONE-16": 1
+    },
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "GH-06",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/cart",
+    "cart": {
+      "PHOTO-GALAXY-S24-ULTRA": 1,
+      "PHOTO-IPHONE-16": 1
+    },
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "GH-07",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/cart",
+    "cart": {
+      "PHOTO-GALAXY-S24-ULTRA": 1
+    },
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "GH-08",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/cart",
+    "cart": {
+      "PHOTO-GALAXY-S24-ULTRA": 2
+    },
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "TT-01",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/checkout",
+    "cart": {
+      "PHOTO-GALAXY-S24-ULTRA": 1
+    },
+    "checkout_state": "blank",
+    "status": "prepared"
+  },
+  {
+    "case_id": "TT-02",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/checkout",
+    "cart": {
+      "PHOTO-GALAXY-S24-ULTRA": 1
+    },
+    "checkout_state": "blank",
+    "status": "prepared"
+  },
+  {
+    "case_id": "TT-03",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/checkout",
+    "cart": {
+      "PHOTO-GALAXY-S24-ULTRA": 2,
+      "PHOTO-IPHONE-16": 1
+    },
+    "checkout_state": "filled",
+    "status": "prepared"
+  },
+  {
+    "case_id": "TT-04",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/checkout",
+    "cart": {
+      "PHOTO-GALAXY-S24-ULTRA": 1
+    },
+    "checkout_state": "review",
+    "status": "prepared"
+  },
+  {
+    "case_id": "TT-05",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/cart",
+    "cart": {},
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "CH-01",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/products/demo-galaxy-s24-ultra",
+    "cart": {},
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "CH-02",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/products",
+    "cart": {},
+    "checkout_state": null,
+    "status": "prepared"
+  },
+  {
+    "case_id": "CH-03",
+    "role": "user",
+    "url": "http://127.0.0.1:3338/vi/checkout",
+    "cart": {
+      "PHOTO-GALAXY-S24-ULTRA": 1
+    },
+    "checkout_state": "review",
+    "status": "prepared"
+  }
+]

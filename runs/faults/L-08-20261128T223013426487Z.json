@@ -1,0 +1,27 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "selected": "Thiết bị di động",
+        "first": "Xiaomi\nThiết bị di động"
+      }
+    },
+    {
+      "variant": "L-08",
+      "observation": {
+        "selected": "Thiết bị di động",
+        "first": "DriveMaster\nDụng cụ kỹ thuật"
+      }
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "selected": "Thiết bị di động",
+        "first": "Xiaomi\nThiết bị di động"
+      }
+    }
+  ]
+}

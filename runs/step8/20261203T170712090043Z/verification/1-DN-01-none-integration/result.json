@@ -1,0 +1,54 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "DN-01",
+  "decisions": 3,
+  "decision_attempts": 3,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 6.5481,
+  "before": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-18",
+      "value": "/vi/sign-in"
+    }
+  },
+  "after": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-60",
+      "value": "/vi/account"
+    },
+    "account_logged_in": {
+      "present": true,
+      "source_id": "n-61",
+      "value": true
+    }
+  },
+  "steps": [
+    {
+      "step_id": "sign-in",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "dn01_path",
+          "target_object": "page_path",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "dn01_session",
+          "target_object": "account_logged_in",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "integration",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

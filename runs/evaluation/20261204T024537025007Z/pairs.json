@@ -1,0 +1,817 @@
+{
+  "pairs": [
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "DN-01",
+        "none",
+        1
+      ],
+      "A": "20261203T154248960740Z/llm/DN-01/none/task_only/1",
+      "B": "20261203T154248960740Z/llm/DN-01/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "GH-02",
+        "none",
+        1
+      ],
+      "A": "20261203T154248960740Z/llm/GH-02/none/task_only/1",
+      "B": "20261203T154248960740Z/llm/GH-02/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "TT-03",
+        "none",
+        1
+      ],
+      "A": "20261203T154248960740Z/llm/TT-03/none/task_only/1",
+      "B": "20261203T154248960740Z/llm/TT-03/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "GH-02",
+        "L-01",
+        1
+      ],
+      "A": "20261203T154248960740Z/llm/GH-02/L-01/task_only/1",
+      "B": "20261203T154248960740Z/llm/GH-02/L-01/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "GH-02",
+        "L-02",
+        1
+      ],
+      "A": "20261203T154248960740Z/llm/GH-02/L-02/task_only/1",
+      "B": "20261203T154248960740Z/llm/GH-02/L-02/task_condition/1",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "TT-03",
+        "L-07",
+        1
+      ],
+      "A": "20261203T154248960740Z/llm/TT-03/L-07/task_only/1",
+      "B": "20261203T154248960740Z/llm/TT-03/L-07/task_condition/1",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "DN-01",
+        "L-09",
+        1
+      ],
+      "A": "20261203T154248960740Z/llm/DN-01/L-09/task_only/1",
+      "B": "20261203T154248960740Z/llm/DN-01/L-09/task_condition/1",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "TT-03",
+        "L-11",
+        1
+      ],
+      "A": "20261203T154248960740Z/llm/TT-03/L-11/task_only/1",
+      "B": "20261203T154248960740Z/llm/TT-03/L-11/task_condition/1",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "GH-02",
+        "CRASH",
+        1
+      ],
+      "A": "20261203T154248960740Z/llm/GH-02/CRASH/task_only/1",
+      "B": "20261203T154248960740Z/llm/GH-02/CRASH/task_condition/1",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "DN-01",
+        "none",
+        2
+      ],
+      "A": "20261203T154248960740Z/llm/DN-01/none/task_only/2",
+      "B": "20261203T154248960740Z/llm/DN-01/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "GH-02",
+        "none",
+        2
+      ],
+      "A": "20261203T154248960740Z/llm/GH-02/none/task_only/2",
+      "B": "20261203T154248960740Z/llm/GH-02/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "TT-03",
+        "none",
+        2
+      ],
+      "A": "20261203T154248960740Z/llm/TT-03/none/task_only/2",
+      "B": "20261203T154248960740Z/llm/TT-03/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "GH-02",
+        "L-01",
+        2
+      ],
+      "A": "20261203T154248960740Z/llm/GH-02/L-01/task_only/2",
+      "B": "20261203T154248960740Z/llm/GH-02/L-01/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "GH-02",
+        "L-02",
+        2
+      ],
+      "A": "20261203T154248960740Z/llm/GH-02/L-02/task_only/2",
+      "B": "20261203T154248960740Z/llm/GH-02/L-02/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "TT-03",
+        "L-07",
+        2
+      ],
+      "A": "20261203T154248960740Z/llm/TT-03/L-07/task_only/2",
+      "B": "20261203T154248960740Z/llm/TT-03/L-07/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "DN-01",
+        "L-09",
+        2
+      ],
+      "A": "20261203T154248960740Z/llm/DN-01/L-09/task_only/2",
+      "B": "20261203T154248960740Z/llm/DN-01/L-09/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "TT-03",
+        "L-11",
+        2
+      ],
+      "A": "20261203T154248960740Z/llm/TT-03/L-11/task_only/2",
+      "B": "20261203T154248960740Z/llm/TT-03/L-11/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step7_main",
+        "20261203T154248960740Z",
+        "llm",
+        "GH-02",
+        "CRASH",
+        2
+      ],
+      "A": "20261203T154248960740Z/llm/GH-02/CRASH/task_only/2",
+      "B": "20261203T154248960740Z/llm/GH-02/CRASH/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "scripted",
+        "DN-01",
+        "none",
+        1
+      ],
+      "A": "20261203T171610367744Z/scripted/DN-01/none/task_only/1",
+      "B": "20261203T171610367744Z/scripted/DN-01/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "scripted",
+        "GH-02",
+        "none",
+        1
+      ],
+      "A": "20261203T171610367744Z/scripted/GH-02/none/task_only/1",
+      "B": "20261203T171610367744Z/scripted/GH-02/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "scripted",
+        "TT-03",
+        "none",
+        1
+      ],
+      "A": "20261203T171610367744Z/scripted/TT-03/none/task_only/1",
+      "B": "20261203T171610367744Z/scripted/TT-03/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "scripted",
+        "GH-06",
+        "none",
+        1
+      ],
+      "A": "20261203T171610367744Z/scripted/GH-06/none/task_only/1",
+      "B": "20261203T171610367744Z/scripted/GH-06/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "scripted",
+        "TK-03",
+        "none",
+        1
+      ],
+      "A": "20261203T171610367744Z/scripted/TK-03/none/task_only/1",
+      "B": "20261203T171610367744Z/scripted/TK-03/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "scripted",
+        "GH-06",
+        "DELETE_NO_EFFECT",
+        1
+      ],
+      "A": "20261203T171610367744Z/scripted/GH-06/DELETE_NO_EFFECT/task_only/1",
+      "B": "20261203T171610367744Z/scripted/GH-06/DELETE_NO_EFFECT/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "scripted",
+        "GH-06",
+        "FILTERED",
+        1
+      ],
+      "A": "20261203T171610367744Z/scripted/GH-06/FILTERED/task_only/1",
+      "B": "20261203T171610367744Z/scripted/GH-06/FILTERED/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "scripted",
+        "GH-06",
+        "FATAL_SCREEN",
+        1
+      ],
+      "A": "20261203T171610367744Z/scripted/GH-06/FATAL_SCREEN/task_only/1",
+      "B": "20261203T171610367744Z/scripted/GH-06/FATAL_SCREEN/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "scripted",
+        "GH-06",
+        "PAGEERROR_ONLY",
+        1
+      ],
+      "A": "20261203T171610367744Z/scripted/GH-06/PAGEERROR_ONLY/task_only/1",
+      "B": "20261203T171610367744Z/scripted/GH-06/PAGEERROR_ONLY/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "scripted",
+        "GH-06",
+        "CRASH",
+        1
+      ],
+      "A": "20261203T171610367744Z/scripted/GH-06/CRASH/task_only/1",
+      "B": "20261203T171610367744Z/scripted/GH-06/CRASH/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "scripted",
+        "TK-03",
+        "LAST_ROW_WRONG",
+        1
+      ],
+      "A": "20261203T171610367744Z/scripted/TK-03/LAST_ROW_WRONG/task_only/1",
+      "B": "20261203T171610367744Z/scripted/TK-03/LAST_ROW_WRONG/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "scripted",
+        "TK-03",
+        "EMPTY_RESULTS",
+        1
+      ],
+      "A": "20261203T171610367744Z/scripted/TK-03/EMPTY_RESULTS/task_only/1",
+      "B": "20261203T171610367744Z/scripted/TK-03/EMPTY_RESULTS/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "DN-01",
+        "none",
+        1
+      ],
+      "A": "20261203T171610367744Z/llm/DN-01/none/task_only/1",
+      "B": "20261203T171610367744Z/llm/DN-01/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-02",
+        "none",
+        1
+      ],
+      "A": "20261203T171610367744Z/llm/GH-02/none/task_only/1",
+      "B": "20261203T171610367744Z/llm/GH-02/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "TT-03",
+        "none",
+        1
+      ],
+      "A": "20261203T171610367744Z/llm/TT-03/none/task_only/1",
+      "B": "20261203T171610367744Z/llm/TT-03/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-06",
+        "none",
+        1
+      ],
+      "A": "20261203T171610367744Z/llm/GH-06/none/task_only/1",
+      "B": "20261203T171610367744Z/llm/GH-06/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "TK-03",
+        "none",
+        1
+      ],
+      "A": "20261203T171610367744Z/llm/TK-03/none/task_only/1",
+      "B": "20261203T171610367744Z/llm/TK-03/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-06",
+        "DELETE_NO_EFFECT",
+        1
+      ],
+      "A": "20261203T171610367744Z/llm/GH-06/DELETE_NO_EFFECT/task_only/1",
+      "B": "20261203T171610367744Z/llm/GH-06/DELETE_NO_EFFECT/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-06",
+        "FILTERED",
+        1
+      ],
+      "A": "20261203T171610367744Z/llm/GH-06/FILTERED/task_only/1",
+      "B": "20261203T171610367744Z/llm/GH-06/FILTERED/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-06",
+        "FATAL_SCREEN",
+        1
+      ],
+      "A": "20261203T171610367744Z/llm/GH-06/FATAL_SCREEN/task_only/1",
+      "B": "20261203T171610367744Z/llm/GH-06/FATAL_SCREEN/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-06",
+        "PAGEERROR_ONLY",
+        1
+      ],
+      "A": "20261203T171610367744Z/llm/GH-06/PAGEERROR_ONLY/task_only/1",
+      "B": "20261203T171610367744Z/llm/GH-06/PAGEERROR_ONLY/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-06",
+        "CRASH",
+        1
+      ],
+      "A": "20261203T171610367744Z/llm/GH-06/CRASH/task_only/1",
+      "B": "20261203T171610367744Z/llm/GH-06/CRASH/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "TK-03",
+        "LAST_ROW_WRONG",
+        1
+      ],
+      "A": "20261203T171610367744Z/llm/TK-03/LAST_ROW_WRONG/task_only/1",
+      "B": "20261203T171610367744Z/llm/TK-03/LAST_ROW_WRONG/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "TK-03",
+        "EMPTY_RESULTS",
+        1
+      ],
+      "A": "20261203T171610367744Z/llm/TK-03/EMPTY_RESULTS/task_only/1",
+      "B": "20261203T171610367744Z/llm/TK-03/EMPTY_RESULTS/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "DN-01",
+        "none",
+        2
+      ],
+      "A": "20261203T171610367744Z/llm/DN-01/none/task_only/2",
+      "B": "20261203T171610367744Z/llm/DN-01/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-02",
+        "none",
+        2
+      ],
+      "A": "20261203T171610367744Z/llm/GH-02/none/task_only/2",
+      "B": "20261203T171610367744Z/llm/GH-02/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "TT-03",
+        "none",
+        2
+      ],
+      "A": "20261203T171610367744Z/llm/TT-03/none/task_only/2",
+      "B": "20261203T171610367744Z/llm/TT-03/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-06",
+        "none",
+        2
+      ],
+      "A": "20261203T171610367744Z/llm/GH-06/none/task_only/2",
+      "B": "20261203T171610367744Z/llm/GH-06/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "TK-03",
+        "none",
+        2
+      ],
+      "A": "20261203T171610367744Z/llm/TK-03/none/task_only/2",
+      "B": "20261203T171610367744Z/llm/TK-03/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-06",
+        "DELETE_NO_EFFECT",
+        2
+      ],
+      "A": "20261203T171610367744Z/llm/GH-06/DELETE_NO_EFFECT/task_only/2",
+      "B": "20261203T171610367744Z/llm/GH-06/DELETE_NO_EFFECT/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-06",
+        "FILTERED",
+        2
+      ],
+      "A": "20261203T171610367744Z/llm/GH-06/FILTERED/task_only/2",
+      "B": "20261203T171610367744Z/llm/GH-06/FILTERED/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-06",
+        "FATAL_SCREEN",
+        2
+      ],
+      "A": "20261203T171610367744Z/llm/GH-06/FATAL_SCREEN/task_only/2",
+      "B": "20261203T171610367744Z/llm/GH-06/FATAL_SCREEN/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-06",
+        "PAGEERROR_ONLY",
+        2
+      ],
+      "A": "20261203T171610367744Z/llm/GH-06/PAGEERROR_ONLY/task_only/2",
+      "B": "20261203T171610367744Z/llm/GH-06/PAGEERROR_ONLY/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "GH-06",
+        "CRASH",
+        2
+      ],
+      "A": "20261203T171610367744Z/llm/GH-06/CRASH/task_only/2",
+      "B": "20261203T171610367744Z/llm/GH-06/CRASH/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "TK-03",
+        "LAST_ROW_WRONG",
+        2
+      ],
+      "A": "20261203T171610367744Z/llm/TK-03/LAST_ROW_WRONG/task_only/2",
+      "B": "20261203T171610367744Z/llm/TK-03/LAST_ROW_WRONG/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step8_main",
+        "20261203T171610367744Z",
+        "llm",
+        "TK-03",
+        "EMPTY_RESULTS",
+        2
+      ],
+      "A": "20261203T171610367744Z/llm/TK-03/EMPTY_RESULTS/task_only/2",
+      "B": "20261203T171610367744Z/llm/TK-03/EMPTY_RESULTS/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step8_supp_last_row",
+        "20261204T014722943112Z",
+        "llm",
+        "TK-03",
+        "LAST_ROW_WRONG",
+        1
+      ],
+      "A": "20261204T014722943112Z/llm/TK-03/LAST_ROW_WRONG/task_only/1",
+      "B": "20261204T014722943112Z/llm/TK-03/LAST_ROW_WRONG/task_condition/1",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step8_supp_last_row",
+        "20261204T014722943112Z",
+        "llm",
+        "TK-03",
+        "LAST_ROW_WRONG",
+        2
+      ],
+      "A": "20261204T014722943112Z/llm/TK-03/LAST_ROW_WRONG/task_only/2",
+      "B": "20261204T014722943112Z/llm/TK-03/LAST_ROW_WRONG/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "step8_supp_empty",
+        "20261204T014940087172Z",
+        "llm",
+        "TK-03",
+        "EMPTY_RESULTS",
+        1
+      ],
+      "A": "20261204T014940087172Z/llm/TK-03/EMPTY_RESULTS/task_only/1",
+      "B": "20261204T014940087172Z/llm/TK-03/EMPTY_RESULTS/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "step8_supp_empty",
+        "20261204T014940087172Z",
+        "llm",
+        "TK-03",
+        "EMPTY_RESULTS",
+        2
+      ],
+      "A": "20261204T014940087172Z/llm/TK-03/EMPTY_RESULTS/task_only/2",
+      "B": "20261204T014940087172Z/llm/TK-03/EMPTY_RESULTS/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    }
+  ],
+  "unpaired": []
+}

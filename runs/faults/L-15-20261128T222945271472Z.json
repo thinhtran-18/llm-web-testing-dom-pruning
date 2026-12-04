@@ -1,0 +1,27 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi/products?q=Samsung",
+        "results_visible": true
+      }
+    },
+    {
+      "variant": "L-15",
+      "observation": {
+        "event": "page.crash",
+        "cause": "harness_triggered_chrome_crash"
+      }
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi/products?q=Samsung",
+        "results_visible": true
+      }
+    }
+  ]
+}

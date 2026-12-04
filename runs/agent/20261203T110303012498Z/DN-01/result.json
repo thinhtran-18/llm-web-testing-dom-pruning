@@ -1,0 +1,17 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "target_detached",
+  "case_id": "DN-01",
+  "decisions": 4,
+  "decision_attempts": 4,
+  "generate_calls": 4,
+  "count_calls": 4,
+  "elapsed_s": 14.1241,
+  "before": {},
+  "after": {},
+  "steps": [],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

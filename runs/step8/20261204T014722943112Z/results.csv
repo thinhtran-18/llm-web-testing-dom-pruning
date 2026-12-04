@@ -1,0 +1,6 @@
+﻿stage,case_id,variant,mode,repeat,expected_oracle,verdict,reason,application_observed,audit_verified,matches_expected,elapsed_s,total_with_setup_s,generate_calls,count_calls,observed_total_tokens,calls_missing_usage,directory
+verification,TK-03,LAST_ROW_WRONG,integration,1,ONR,ONR,conditions_mismatch,ONR,True,True,20.9719,34.60868530000005,0,0,,2,verification\1-TK-03-LAST_ROW_WRONG-integration
+llm,TK-03,LAST_ROW_WRONG,task_only,1,ONR,INCONCLUSIVE,missing_evidence,ONR,True,False,31.4193,33.46754610000005,2,3,13087,0,llm\1-TK-03-LAST_ROW_WRONG-task_only
+llm,TK-03,LAST_ROW_WRONG,task_condition,1,ONR,INCONCLUSIVE,api_error,,False,False,4.6384,6.3736900000000105,1,2,,1,llm\1-TK-03-LAST_ROW_WRONG-task_condition
+llm,TK-03,LAST_ROW_WRONG,task_condition,2,ONR,INCONCLUSIVE,timeout,,False,False,14.8018,16.519908600000008,1,2,,1,llm\2-TK-03-LAST_ROW_WRONG-task_condition
+llm,TK-03,LAST_ROW_WRONG,task_only,2,ONR,INCONCLUSIVE,missing_evidence,ONR,True,False,30.1428,31.871606900000074,2,3,13118,0,llm\2-TK-03-LAST_ROW_WRONG-task_only

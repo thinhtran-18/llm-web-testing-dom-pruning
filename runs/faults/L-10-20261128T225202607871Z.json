@@ -1,0 +1,34 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "evidence_dir": "D:\\Bao_112026\\llm-web-testing-dom-pruning\\runs\\faults\\L-10-20261128T225202607871Z",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "clicked": "Điện thoại Samsung Galaxy S24 Ultra",
+        "heading": "Điện thoại Samsung Galaxy S24 Ultra",
+        "url": "http://127.0.0.1:3338/vi/products/demo-galaxy-s24-ultra"
+      },
+      "screenshot": "1.png"
+    },
+    {
+      "variant": "L-10",
+      "observation": {
+        "clicked": "Điện thoại Samsung Galaxy S24 Ultra",
+        "heading": "Điện thoại Apple iPhone 16",
+        "url": "http://127.0.0.1:3338/vi/products/demo-iphone-16"
+      },
+      "screenshot": "2.png"
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "clicked": "Điện thoại Samsung Galaxy S24 Ultra",
+        "heading": "Điện thoại Samsung Galaxy S24 Ultra",
+        "url": "http://127.0.0.1:3338/vi/products/demo-galaxy-s24-ultra"
+      },
+      "screenshot": "3.png"
+    }
+  ]
+}

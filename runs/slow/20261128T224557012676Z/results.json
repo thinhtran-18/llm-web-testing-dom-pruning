@@ -1,0 +1,16 @@
+[
+  {
+    "case_id": "CH-01",
+    "verdict": "PASS",
+    "delay_seconds": 4,
+    "elapsed_seconds": 7.477,
+    "deadline_seconds": 10,
+    "observation": {
+      "cart_before": {},
+      "cart_after": {
+        "PHOTO-GALAXY-S24-ULTRA": 1
+      },
+      "signal": "Đã thêm"
+    }
+  }
+]

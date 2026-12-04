@@ -1,0 +1,42 @@
+<meta charset="utf-8"><title>Bước 7</title><h1>Kết quả bước 7</h1><p>Nhãn kiểm tra tự động; chưa có xác nhận độc lập của thành viên.</p><pre>{
+  &quot;task_only&quot;: {
+    &quot;runs&quot;: 18,
+    &quot;scored_runs&quot;: 9,
+    &quot;fault_recall&quot;: 0.6,
+    &quot;false_alarm_rate&quot;: 0.0,
+    &quot;fault_type_accuracy&quot;: 0.6,
+    &quot;conclusion_rate&quot;: 0.2222222222222222,
+    &quot;verdicts&quot;: {
+      &quot;INCONCLUSIVE&quot;: 14,
+      &quot;PASS&quot;: 1,
+      &quot;CRASH&quot;: 1,
+      &quot;ONR&quot;: 2
+    },
+    &quot;inconclusive_reasons&quot;: {
+      &quot;api_error&quot;: 9,
+      &quot;milestone_not_stable&quot;: 2,
+      &quot;timeout&quot;: 2,
+      &quot;rate_limited&quot;: 1
+    }
+  },
+  &quot;task_condition&quot;: {
+    &quot;runs&quot;: 18,
+    &quot;scored_runs&quot;: 11,
+    &quot;fault_recall&quot;: 0.8571428571428571,
+    &quot;false_alarm_rate&quot;: 0.0,
+    &quot;fault_type_accuracy&quot;: 0.8571428571428571,
+    &quot;conclusion_rate&quot;: 0.6111111111111112,
+    &quot;verdicts&quot;: {
+      &quot;PASS&quot;: 5,
+      &quot;INCONCLUSIVE&quot;: 7,
+      &quot;ONR&quot;: 2,
+      &quot;NLE&quot;: 3,
+      &quot;CRASH&quot;: 1
+    },
+    &quot;inconclusive_reasons&quot;: {
+      &quot;repeated_business_action&quot;: 1,
+      &quot;api_error&quot;: 5,
+      &quot;rate_limited&quot;: 1
+    }
+  }
+}</pre><table border="1"><tr><th>Ca</th><th>Biến thể</th><th>Cách</th><th>Lặp</th><th>Nhãn</th><th>Kết luận</th><th>Lý do</th><th>Giây</th></tr><tr><td>DN-01</td><td>none</td><td>task_only</td><td>1</td><td>PASS</td><td>INCONCLUSIVE</td><td>api_error</td><td>3.6149</td></tr><tr><td>DN-01</td><td>none</td><td>task_condition</td><td>1</td><td>PASS</td><td>PASS</td><td>all_steps_passed</td><td>18.7506</td></tr><tr><td>GH-02</td><td>none</td><td>task_condition</td><td>1</td><td>PASS</td><td>INCONCLUSIVE</td><td>repeated_business_action</td><td>17.8642</td></tr><tr><td>GH-02</td><td>none</td><td>task_only</td><td>1</td><td>PASS</td><td>PASS</td><td>all_steps_passed</td><td>25.0286</td></tr><tr><td>TT-03</td><td>none</td><td>task_only</td><td>1</td><td>None</td><td>INCONCLUSIVE</td><td>api_error</td><td>10.805</td></tr><tr><td>TT-03</td><td>none</td><td>task_condition</td><td>1</td><td>None</td><td>PASS</td><td>all_steps_passed</td><td>2.36</td></tr><tr><td>GH-02</td><td>L-01</td><td>task_condition</td><td>1</td><td>ONR</td><td>ONR</td><td>conditions_mismatch</td><td>18.015</td></tr><tr><td>GH-02</td><td>L-01</td><td>task_only</td><td>1</td><td>ONR</td><td>INCONCLUSIVE</td><td>api_error</td><td>15.4264</td></tr><tr><td>GH-02</td><td>L-02</td><td>task_only</td><td>1</td><td>None</td><td>INCONCLUSIVE</td><td>api_error</td><td>3.0384</td></tr><tr><td>GH-02</td><td>L-02</td><td>task_condition</td><td>1</td><td>ONR</td><td>INCONCLUSIVE</td><td>api_error</td><td>4.7102</td></tr><tr><td>TT-03</td><td>L-07</td><td>task_condition</td><td>1</td><td>None</td><td>INCONCLUSIVE</td><td>api_error</td><td>0.8399</td></tr><tr><td>TT-03</td><td>L-07</td><td>task_only</td><td>1</td><td>None</td><td>INCONCLUSIVE</td><td>milestone_not_stable</td><td>3.1097</td></tr><tr><td>DN-01</td><td>L-09</td><td>task_only</td><td>1</td><td>None</td><td>INCONCLUSIVE</td><td>timeout</td><td>12.9394</td></tr><tr><td>DN-01</td><td>L-09</td><td>task_condition</td><td>1</td><td>None</td><td>INCONCLUSIVE</td><td>api_error</td><td>4.9063</td></tr><tr><td>TT-03</td><td>L-11</td><td>task_condition</td><td>1</td><td>NLE</td><td>NLE</td><td>wrong_stable_path</td><td>2.3253</td></tr><tr><td>TT-03</td><td>L-11</td><td>task_only</td><td>1</td><td>None</td><td>INCONCLUSIVE</td><td>api_error</td><td>0.806</td></tr><tr><td>GH-02</td><td>CRASH</td><td>task_only</td><td>1</td><td>CRASH</td><td>CRASH</td><td>page_crash</td><td>16.135</td></tr><tr><td>GH-02</td><td>CRASH</td><td>task_condition</td><td>1</td><td>None</td><td>INCONCLUSIVE</td><td>api_error</td><td>4.9903</td></tr><tr><td>DN-01</td><td>none</td><td>task_condition</td><td>2</td><td>PASS</td><td>PASS</td><td>all_steps_passed</td><td>13.0664</td></tr><tr><td>DN-01</td><td>none</td><td>task_only</td><td>2</td><td>PASS</td><td>INCONCLUSIVE</td><td>api_error</td><td>1.4783</td></tr><tr><td>GH-02</td><td>none</td><td>task_only</td><td>2</td><td>PASS</td><td>INCONCLUSIVE</td><td>api_error</td><td>10.7279</td></tr><tr><td>GH-02</td><td>none</td><td>task_condition</td><td>2</td><td>PASS</td><td>PASS</td><td>all_steps_passed</td><td>7.5625</td></tr><tr><td>TT-03</td><td>none</td><td>task_condition</td><td>2</td><td>None</td><td>PASS</td><td>all_steps_passed</td><td>2.6207</td></tr><tr><td>TT-03</td><td>none</td><td>task_only</td><td>2</td><td>None</td><td>INCONCLUSIVE</td><td>milestone_not_stable</td><td>5.5278</td></tr><tr><td>GH-02</td><td>L-01</td><td>task_only</td><td>2</td><td>ONR</td><td>ONR</td><td>conditions_mismatch</td><td>16.3886</td></tr><tr><td>GH-02</td><td>L-01</td><td>task_condition</td><td>2</td><td>ONR</td><td>ONR</td><td>conditions_mismatch</td><td>6.494</td></tr><tr><td>GH-02</td><td>L-02</td><td>task_condition</td><td>2</td><td>None</td><td>INCONCLUSIVE</td><td>api_error</td><td>4.5794</td></tr><tr><td>GH-02</td><td>L-02</td><td>task_only</td><td>2</td><td>ONR</td><td>ONR</td><td>conditions_mismatch</td><td>8.0216</td></tr><tr><td>TT-03</td><td>L-07</td><td>task_only</td><td>2</td><td>None</td><td>INCONCLUSIVE</td><td>rate_limited</td><td>0.2507</td></tr><tr><td>TT-03</td><td>L-07</td><td>task_condition</td><td>2</td><td>None</td><td>INCONCLUSIVE</td><td>rate_limited</td><td>0.3152</td></tr><tr><td>DN-01</td><td>L-09</td><td>task_condition</td><td>2</td><td>NLE</td><td>NLE</td><td>wrong_stable_path</td><td>15.4118</td></tr><tr><td>DN-01</td><td>L-09</td><td>task_only</td><td>2</td><td>None</td><td>INCONCLUSIVE</td><td>timeout</td><td>25.4097</td></tr><tr><td>TT-03</td><td>L-11</td><td>task_only</td><td>2</td><td>NLE</td><td>INCONCLUSIVE</td><td>api_error</td><td>3.684</td></tr><tr><td>TT-03</td><td>L-11</td><td>task_condition</td><td>2</td><td>NLE</td><td>NLE</td><td>wrong_stable_path</td><td>2.4326</td></tr><tr><td>GH-02</td><td>CRASH</td><td>task_condition</td><td>2</td><td>CRASH</td><td>CRASH</td><td>page_crash</td><td>5.0656</td></tr><tr><td>GH-02</td><td>CRASH</td><td>task_only</td><td>2</td><td>None</td><td>INCONCLUSIVE</td><td>api_error</td><td>13.163</td></tr></table>

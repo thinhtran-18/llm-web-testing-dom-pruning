@@ -19,7 +19,7 @@ Mã nguồn đã có các mô-đun tích hợp, ca mẫu và kiểm thử tự �
 
 Các kết quả pilot và nhãn tự động **chưa thay thế xác minh độc lập** của Trang, Huy, Mai và Vân; nhóm chưa hoàn tất nghiệm thu giai đoạn 1–2. Không dùng các lượt thử để khẳng định phương pháp B luôn tốt hơn A. Tình trạng và phần việc còn lại nằm trong [tổng hợp công việc](docs/thinh_gd_1+2.md) và [biên bản nghiệm thu](docs/bien-ban-nghiem-thu-giai-doan-1-2.md).
 
-AuraMart là ứng dụng thử **riêng**, không nằm trong repository này. Các thư mục `runs/` và `.local/`, file Word, dữ liệu phiên và khóa không được Git chia sẻ. Chỉ clone/pull repo sẽ chưa có ứng dụng AuraMart, cơ sở dữ liệu, tài khoản thử hay log thực nghiệm lịch sử.
+AuraMart là ứng dụng thử **riêng**, không nằm trong repository này. Các kết quả thực nghiệm đã bàn giao nằm trong `runs/` để thành viên đối chiếu; file mới tự sinh trong `runs/` vẫn bị Git bỏ qua cho đến khi được chọn bổ sung. `.local/`, file Word, dữ liệu phiên và khóa không được Git chia sẻ. Clone/pull repo chưa có ứng dụng AuraMart, cơ sở dữ liệu hay tài khoản thử.
 
 ## Cấu trúc chính
 
@@ -70,7 +70,7 @@ python -m venv .venv
 - `python run_demo.py` mở demo Oracle trên TodoMVC công khai; đây là demo độc lập, không phải lượt Agent A/B.
 - `.\.venv\Scripts\python.exe -X utf8 run_agent.py --help` liệt kê tùy chọn chạy Agent; `-X utf8` giúp hiển thị tiếng Việt trên Windows. Để thực hiện ca AuraMart cần nhận và dựng đúng phiên bản ứng dụng, cơ sở dữ liệu, fixture và tài khoản thử từ nhóm. Chế độ LLM còn cần cấu hình khóa Gemini riêng và kết nối dịch vụ; không lưu khóa vào repo.
 - `run_step7.py` và `run_step8.py` phục vụ đo token và kiểm Oracle trên AuraMart đã chuẩn bị. Xem [báo cáo đo token](docs/bao-cao-do-token-dom.md) và [báo cáo Oracle](docs/bao-cao-kiem-tra-oracle.md) để hiểu cấu hình, phạm vi và các lượt thử.
-- `run_step9.py` phân tích lại log đã có, không gọi Gemini hay mở ứng dụng. Cần đúng các thư mục nguồn trong `SOURCES` và phiên bản tệp phù hợp; nếu chưa được bàn giao `runs/`, lệnh không thể tái tạo số liệu lịch sử. Xem [báo cáo đối soát](docs/bao-cao-doi-soat-va-chi-so.md).
+- `run_step9.py` phân tích lại log đã có, không gọi Gemini hay mở ứng dụng. Cần đúng các thư mục nguồn trong `SOURCES` và phiên bản tệp phù hợp; các thư mục nguồn đã được bàn giao trong `runs/`. Nếu thiếu nguồn hoặc phiên bản không khớp, lệnh sẽ dừng. Xem [báo cáo đối soát](docs/bao-cao-doi-soat-va-chi-so.md). Từ gốc repo, chạy `.\.venv\Scripts\python.exe -X utf8 run_step9.py`; khi thành công, chương trình in đường dẫn báo cáo, `records: 130`, `pairs: 58`, `unpaired: 0` và `source_inputs_unchanged: true`. Lượt phân tích mới được tạo riêng; dữ liệu cũ không bị ghi đè.
 
 Gói dựng môi trường sạch và việc người khác tái lập toàn bộ pipeline vẫn đang chờ nghiệm thu. Không chia sẻ mật khẩu, API key, cookie, phiên đăng nhập hoặc trace riêng tư qua Git.
 

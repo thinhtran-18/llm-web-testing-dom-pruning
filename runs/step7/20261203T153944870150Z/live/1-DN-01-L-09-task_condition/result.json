@@ -1,0 +1,37 @@
+{
+  "verdict": "NLE",
+  "reason": "wrong_stable_path",
+  "condition_id": "dn01_path",
+  "case_id": "DN-01",
+  "decisions": 3,
+  "decision_attempts": 3,
+  "generate_calls": 3,
+  "count_calls": 4,
+  "elapsed_s": 34.2488,
+  "before": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-18",
+      "value": "/vi/sign-in"
+    }
+  },
+  "after": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-49",
+      "value": "/vi/cart"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "sign-in",
+      "verdict": "NLE",
+      "reason": "wrong_stable_path",
+      "condition_id": "dn01_path"
+    }
+  ],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

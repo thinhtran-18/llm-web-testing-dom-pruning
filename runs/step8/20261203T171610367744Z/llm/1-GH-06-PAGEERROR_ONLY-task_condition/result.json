@@ -1,0 +1,94 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "GH-06",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 1,
+  "count_calls": 2,
+  "elapsed_s": 9.2666,
+  "before": {
+    "cart_heading": {
+      "present": true,
+      "source_id": "n-25",
+      "value": "Giỏ hàng"
+    },
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "1"
+    },
+    "cart_item_presence_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-74",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-e55df875f5644947af17ed8d6a71b013"
+      },
+      "source_observation_id": "obs-e55df875f5644947af17ed8d6a71b013"
+    },
+    "cart_item_quantity_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-30",
+      "value": "1"
+    }
+  },
+  "after": {
+    "cart_heading": {
+      "present": true,
+      "source_id": "n-25",
+      "value": "Giỏ hàng"
+    },
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-30",
+      "value": "1"
+    },
+    "cart_item_presence_samsung_s24_ultra": {
+      "present": false,
+      "source_id": "n-66",
+      "visible": false,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-173bfb411b6d403b82e0edb19895d5bd"
+      },
+      "source_observation_id": "obs-173bfb411b6d403b82e0edb19895d5bd"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "remove-samsung",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "remove",
+          "target_object": "cart_item_presence_samsung_s24_ultra",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "keep",
+          "target_object": "cart_item_quantity_iphone_16",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "cart-available",
+          "target_object": "cart_heading",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

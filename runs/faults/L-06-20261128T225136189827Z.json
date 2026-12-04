@@ -1,0 +1,34 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "evidence_dir": "D:\\Bao_112026\\llm-web-testing-dom-pruning\\runs\\faults\\L-06-20261128T225136189827Z",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "quantity": 2,
+        "line_before": "19.990.000 ₫",
+        "line_after": "39.980.000 ₫"
+      },
+      "screenshot": "1.png"
+    },
+    {
+      "variant": "L-06",
+      "observation": {
+        "quantity": 2,
+        "line_before": "19.990.000 ₫",
+        "line_after": "19.990.000 ₫"
+      },
+      "screenshot": "2.png"
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "quantity": 2,
+        "line_before": "19.990.000 ₫",
+        "line_after": "39.980.000 ₫"
+      },
+      "screenshot": "3.png"
+    }
+  ]
+}

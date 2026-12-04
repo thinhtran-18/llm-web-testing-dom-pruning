@@ -1,0 +1,31 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "evidence_dir": "D:\\Bao_112026\\llm-web-testing-dom-pruning\\runs\\faults\\L-15-20261128T225237929448Z",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi/products?q=Samsung",
+        "results_visible": true
+      },
+      "screenshot": "1.png"
+    },
+    {
+      "variant": "L-15",
+      "observation": {
+        "event": "page.crash",
+        "cause": "harness_triggered_chrome_crash"
+      },
+      "screenshot": null
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi/products?q=Samsung",
+        "results_visible": true
+      },
+      "screenshot": "3.png"
+    }
+  ]
+}

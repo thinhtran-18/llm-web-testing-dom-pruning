@@ -1,0 +1,31 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "evidence_dir": "D:\\Bao_112026\\llm-web-testing-dom-pruning\\runs\\faults\\L-13-20261128T225226788773Z",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi/orders/cmx109r7c00uq9o246mz1p9de",
+        "test_order_cancelled": true
+      },
+      "screenshot": "1.png"
+    },
+    {
+      "variant": "L-13",
+      "observation": {
+        "screen": "fatal",
+        "heading": "Lỗi máy chủ thử nghiệm"
+      },
+      "screenshot": "2.png"
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi/orders/cmx109tky00vg9o24pgqinb3f",
+        "test_order_cancelled": true
+      },
+      "screenshot": "3.png"
+    }
+  ]
+}
