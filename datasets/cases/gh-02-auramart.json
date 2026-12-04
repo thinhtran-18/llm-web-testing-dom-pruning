@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.2",
+  "case_id": "GH-02",
+  "goal": "Thêm một Samsung Galaxy S24 Ultra và kiểm tra số lượng của cả hai sản phẩm trong giỏ.",
+  "initial": {
+    "path": "/vi/cart",
+    "fixture_id": "auramart-samsung-iphone-one-each"
+  },
+  "steps": [
+    {
+      "step_id": "add-samsung",
+      "task": "Từ giỏ hàng, mở trang Samsung Galaxy S24 Ultra, chọn số lượng 1 và bấm Thêm vào giỏ. Sau đó mở lại giỏ hàng để đối chiếu.",
+      "target": {
+        "entity": "Điện thoại Samsung Galaxy S24 Ultra",
+        "role": "button",
+        "name": "Thêm vào giỏ",
+        "scope": "Trang chi tiết sản phẩm"
+      },
+      "wait": {
+        "timeout_ms": 10000,
+        "settle_ms": 200
+      },
+      "conditions": [
+        {
+          "condition_id": "gh02_01",
+          "target_object": "cart_item_quantity_samsung_s24_ultra",
+          "comparison_operator": "increase",
+          "expected_value": 1,
+          "observation_milestone": "cart_stable",
+          "initial_value": "1"
+        },
+        {
+          "condition_id": "gh02_02",
+          "target_object": "cart_item_quantity_iphone_16",
+          "comparison_operator": "text_exact_match",
+          "expected_value": "1",
+          "observation_milestone": "cart_stable",
+          "initial_value": "1"
+        }
+      ]
+    }
+  ]
+}

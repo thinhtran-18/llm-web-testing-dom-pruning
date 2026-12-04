@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quan sát công khai đã lọc",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observation_id",
+    "url",
+    "nodes",
+    "evidence",
+    "signals",
+    "token_count",
+    "tokenizer"
+  ],
+  "properties": {
+    "observation_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+    },
+    "url": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target_id",
+          "role",
+          "name",
+          "actions"
+        ],
+        "properties": {
+          "target_id": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null",
+              "array"
+            ]
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "click",
+                "fill",
+                "select",
+                "check",
+                "uncheck"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "href": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target_object": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "present": {
+            "type": "boolean"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "label"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "source_observation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proof": {
+            "$ref": "#/$defs/proof"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "present",
+          "source_id"
+        ],
+        "properties": {
+          "present": {
+            "type": "boolean"
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "array",
+              "null"
+            ]
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "visible": {
+            "type": "boolean"
+          },
+          "source_observation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proof": {
+            "$ref": "#/$defs/proof"
+          }
+        }
+      }
+    },
+    "signals": {
+      "type": "object",
+      "properties": {
+        "crash": {
+          "type": "boolean"
+        },
+        "pageerror": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "token_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "dom_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tokenizer": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "scope",
+        "complete",
+        "observation_id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "presence",
+            "collection"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "observation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

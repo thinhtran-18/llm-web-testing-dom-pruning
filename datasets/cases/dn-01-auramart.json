@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.2",
+  "case_id": "DN-01",
+  "goal": "Đăng nhập tài khoản thử hợp lệ và xác nhận đến đúng trang tài khoản.",
+  "initial": {
+    "path": "/vi/sign-in?next=%2Fvi%2Faccount",
+    "fixture_id": "auramart-guest-login"
+  },
+  "steps": [
+    {
+      "step_id": "sign-in",
+      "task": "Điền email bằng {{secret:email}}, mật khẩu bằng {{secret:password}} và bấm Đăng nhập. Hoàn tất khi trang tài khoản hiện Hồ sơ và Đăng xuất. Không mở đăng ký hoặc khôi phục mật khẩu.",
+      "target": {
+        "entity": "Tài khoản thử",
+        "role": "button",
+        "name": "Đăng nhập",
+        "scope": "Form đăng nhập"
+      },
+      "wait": {
+        "timeout_ms": 20000,
+        "settle_ms": 300
+      },
+      "conditions": [
+        {
+          "condition_id": "dn01_path",
+          "target_object": "page_path",
+          "comparison_operator": "text_equals",
+          "expected_value": "/vi/account",
+          "observation_milestone": "account_stable"
+        },
+        {
+          "condition_id": "dn01_session",
+          "target_object": "account_logged_in",
+          "comparison_operator": "is_visible",
+          "expected_value": true,
+          "observation_milestone": "account_stable"
+        }
+      ]
+    }
+  ]
+}

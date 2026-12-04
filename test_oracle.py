@@ -23,20 +23,20 @@ class TestOracle:
         self.ACTION_WAIT: int = 5000
         self.ORACLE_WAIT: int = 10000
         self.NAVIGATION_WAIT: int = 30000
-        
+
         self.trace_logs: List[TraceLog] = []
 
-    # ==========================================
     # PHẦN 1: GHI SỰ KIỆN CỦA TRANG (EVENT LISTENERS)
-    # ==========================================
-    
     def attach_event_listeners(self) -> None:
-        # Bắt lỗi sập trang (Crash)
+        # Ngoại lệ JavaScript được ghi riêng với sự kiện trang sập.
         def handle_page_error(exception: Exception) -> None:
             self.trace_logs.append({
-                "type": "Crash",
-                "message": f"Page crashed: {str(exception)}"
+                "type": "PageError",
+                "message": str(exception)
             })
+
+        def handle_crash(*_args: Any) -> None:
+            self.trace_logs.append({"type": "Crash", "message": "Trang trình duyệt bị sập"})
 
         # Bắt lỗi Console
         def handle_console(msg: ConsoleMessage) -> None:
@@ -56,15 +56,15 @@ class TestOracle:
                 })
 
         self.page.on("pageerror", handle_page_error)
+        self.page.on("crash", handle_crash)
         self.page.on("console", handle_console)
         self.page.on("response", handle_response)
 
     def get_traces(self) -> List[TraceLog]:
         return self.trace_logs
 
-    # ==========================================
+
     # PHẦN 2: CÁC HÀM ORACLE ĐỐI CHIẾU TRẠNG THÁI
-    # ==========================================
 
     def oracle_presence(self, selector: str, expect_visible: bool = True) -> str:
         """
@@ -73,7 +73,7 @@ class TestOracle:
         try:
             locator: Locator = self.page.locator(selector).first
             state = "visible" if expect_visible else "hidden"
-            
+
             locator.wait_for(state=state, timeout=self.ORACLE_WAIT)
             return "PASS"
         except TimeoutError:
@@ -86,10 +86,10 @@ class TestOracle:
         try:
             locator: Locator = self.page.locator(selector).first
             locator.wait_for(state="visible", timeout=self.ORACLE_WAIT)
-            
+
             actual_text = locator.inner_text().strip()
             is_match = (actual_text == expected_text) if exact_match else (expected_text in actual_text)
-            
+
             if is_match:
                 return "PASS"
             else:
@@ -109,7 +109,7 @@ class TestOracle:
         try:
             locator: Locator = self.page.locator(selector)
             locator.first.wait_for(state="visible", timeout=self.ORACLE_WAIT)
-            
+
             all_texts = [t.strip() for t in locator.all_inner_texts()]
             if not all_texts:
                 return "ONR"
@@ -135,16 +135,16 @@ class TestOracle:
         try:
             locator: Locator = self.page.locator(selector).first
             locator.wait_for(state="visible", timeout=self.ORACLE_WAIT)
-            
+
             actual_text = locator.inner_text().strip()
             numbers = re.findall(r"\d+", actual_text)
-            
+
             if not numbers:
                 return "ONR"
-            
+
             after_value = int(numbers[0])
             expected_after = before_value + expected_diff
-            
+
             if after_value == expected_after:
                 return "PASS"
             else:
@@ -164,7 +164,7 @@ class TestOracle:
         try:
             self.page.wait_for_load_state("networkidle", timeout=self.NAVIGATION_WAIT)
             current_url = self.page.url
-            
+
             if expected_path in current_url:
                 return "PASS"
             else:
@@ -176,12 +176,12 @@ class TestOracle:
                 return "NLE"
         except TimeoutError:
             has_crash = any(
-                log.get("type") == "Crash" or (log.get("type") == "NetworkError" and log.get("status", 0) >= 500)
+                log.get("type") == "Crash"
                 for log in self.trace_logs
             )
             if has_crash:
                 return "Crash"
-                
+
             self.trace_logs.append({
                 "type": "NavigationTimeout",
                 "message": "Hết hạn Navigation Wait (30s) nhưng trang chưa đạt trạng thái ổn định",
@@ -189,13 +189,12 @@ class TestOracle:
             })
             return "INCONCLUSIVE"
 
-    # ==========================================
+
     # PHẦN 3: CHẤM CA NHIỀU ĐIỀU KIỆN & GHI LỖI HỆ THỐNG (ĐỐI SOÁT GĐ 3 & 4)
-    # ==========================================
 
     def record_system_issue(self, issue_type: str, expected: Any = None, actual: Any = None, message: str = "") -> str:
         """
-        Ghi nhận các lượt Agent bấm sai phần tử ('AgentWrongAction') 
+        Ghi nhận các lượt Agent bấm sai phần tử ('AgentWrongAction')
         hoặc bộ lọc DOM cắt mất bằng chứng ('MissingEvidence').
         """
         self.trace_logs.append({
@@ -209,62 +208,20 @@ class TestOracle:
     def evaluate_conditions(
         self,
         conditions: List[Dict[str, Any]],
-        pruned_dom_targets: Optional[List[str]] = None
+        pruned_dom_targets: Optional[List[str]] = None,
+        *,
+        before: Optional[Dict[str, Dict[str, Any]]] = None,
+        after: Optional[Dict[str, Dict[str, Any]]] = None,
+        action_ok: Optional[bool] = None,
     ) -> str:
-        """
-        Chấm một ca kiểm thử có 1 hoặc nhiều điều kiện JSON:
-        - Ca chỉ PASS khi MỌI điều kiện đều PASS.
-        - Điều kiện nào trượt trước sẽ dừng ngay và lấy nhãn của điều kiện đó.
-        - Nếu truyền danh sách phần tử giữ lại sau cắt tỉa (pruned_dom_targets) mà thiếu target_object,
-          hệ thống tự động ghi nhận MissingEvidence và trả về INCONCLUSIVE.
-        """
-        # Nếu trước đó trang đã sập (Crash) thì chốt Crash ngay
-        if any(log.get("type") == "Crash" for log in self.trace_logs):
-            return "Crash"
-
-        for cond in conditions:
-            cond_id = cond.get("condition_id", "")
-            target = cond.get("target_object", "")
-            operator = cond.get("comparison_operator", "")
-            expected = cond.get("expected_value")
-            before_val = cond.get("before_value", 0)
-
-            # Kiểm tra bằng chứng tối thiểu trong DOM đã cắt tỉa (nếu có truyền vào)
-            if pruned_dom_targets is not None and target != "page_url":
-                if target not in pruned_dom_targets:
-                    return self.record_system_issue(
-                        issue_type="MissingEvidence",
-                        expected=target,
-                        actual="Bị cắt khỏi DOM",
-                        message=f"Bộ cắt tỉa DOM làm mất phần tử đích của điều kiện {cond_id}"
-                    )
-
-            # Gọi hàm Oracle tương ứng với phép so sánh (comparison_operator)
-            result = "INCONCLUSIVE"
-            if operator == "url_contains":
-                result = self.oracle_url(str(expected))
-            elif operator == "is_visible":
-                result = self.oracle_presence(target, True)
-            elif operator == "is_hidden":
-                result = self.oracle_presence(target, False)
-            elif operator == "text_exact_match":
-                result = self.oracle_text_match(target, str(expected), exact_match=True)
-            elif operator == "text_contains":
-                result = self.oracle_text_match(target, str(expected), exact_match=False)
-            elif operator == "text_match_all":
-                result = self.oracle_text_match_all(target, str(expected), exact_match=False)
-            elif operator == "increase":
-                result = self.oracle_increase_decrease(target, int(before_val), int(expected))
-            elif operator == "decrease":
-                result = self.oracle_increase_decrease(target, int(before_val), -abs(int(expected)))
-
-            # Nếu điều kiện hiện tại trượt -> dừng ngay và lấy nhãn của điều kiện đó
-            if result != "PASS":
-                self.trace_logs.append({
-                    "type": "FailedCondition",
-                    "condition_id": cond_id,
-                    "message": f"Trượt tại điều kiện {cond_id} với nhãn {result}"
-                })
-                return result
-
-        return "PASS"
+        """Ủy quyền cùng Oracle chính; đường gọi cũ được hiểu là đã hết cửa sổ chờ."""
+        from src.webtest.runner.oracle_adapter import evaluate_step
+        result = evaluate_step({'conditions': conditions},
+                               {'before': before or {}, 'after': after or {}},
+                               {'action_ok': action_ok, 'stable': True, 'milestone_reached': True,
+                                'deadline_exhausted': True,
+                                'signals': {'crash': any(log.get('type') == 'Crash' for log in self.trace_logs)}})
+        self.trace_logs.extend(result.get('details', []))
+        if result['verdict'] == 'INCONCLUSIVE':
+            self.record_system_issue('MissingEvidence', message=result['reason'])
+        return 'Crash' if result['verdict'] == 'CRASH' else result['verdict']

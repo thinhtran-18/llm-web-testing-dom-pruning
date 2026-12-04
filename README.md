@@ -12,11 +12,11 @@
 
 Bộ lọc hiện có các chế độ `full`, `tag_filter`, `task_only` và `task_condition`. Bộ đếm regex mặc định **chỉ là ước lượng**, không phải tokenizer Gemini. Trước khi thực nghiệm, cần cung cấp và kiểm chứng bộ đếm phù hợp mô hình trên cùng cách tuần tự hóa DOM cho cả A và B.
 
-## Tình trạng mã trên nhánh main
+## Tình trạng mã và dữ liệu
 
-Repo hiện có hợp đồng JSON, demo HTML cục bộ, bộ thu DOM/Playwright, ánh xạ đích, bốn chế độ lọc và mã Oracle ban đầu. Agent LLM, runner và tích hợp đầy đủ đang phát triển; các thư mục tương ứng chưa phải hệ thống chạy đầu-cuối. Oracle hiện có còn cần được điều chỉnh để chấm bằng chứng trước–sau từ DOM đã lọc và kiểm chứng chính sách chờ chung.
+Repo gồm hợp đồng JSON, Playwright, bốn chế độ lọc DOM, Agent, runner, Oracle và mã phân tích. Kiểm thử tự động kiểm tra các mô-đun; kết quả pilot chưa thay thế xác minh độc lập của nhóm hoặc kết luận thực nghiệm chính.
 
-Các kiểm thử và demo hiện có phục vụ phát triển. Chúng chưa phải kết quả thực nghiệm A/B đã khóa nhãn. AuraMart là ứng dụng thử riêng; repo này hiện không bao gồm mã AuraMart hoặc các script thử cục bộ của bước 6.
+AuraMart là ứng dụng thử riêng, không có trong repo. Cần ứng dụng, cơ sở dữ liệu và tài khoản thử riêng để chạy các kịch bản AuraMart. Thư mục `runs/` và `.local/` không được chia sẻ qua Git; phân tích dữ liệu cũ cần bộ log và đúng phiên bản nguồn bàn giao riêng. Không đưa khóa API hoặc phiên đăng nhập lên Git.
 
 ## Cấu trúc
 
@@ -28,9 +28,9 @@ demo/store.html            Trang demo cục bộ
 docs/                      Đặc tả và báo cáo của nhóm
 src/webtest/browser/       Playwright, snapshot và ánh xạ phần tử
 src/webtest/pruning/       Bốn chế độ lọc và bộ đếm token
-src/webtest/agent/         Chỗ dành cho Agent đang phát triển
+src/webtest/agent/         Agent viết sẵn và Agent LLM
 src/webtest/oracle/        Chỗ dành cho mô-đun Oracle
-src/webtest/runner/        Chỗ dành cho runner đang phát triển
+src/webtest/runner/        Điều phối, thực thi, Oracle và log
 test_oracle.py             Oracle ban đầu và ghi sự kiện
 run_demo.py                Demo Oracle trên TodoMVC công khai
 tests/                     Kiểm thử hợp đồng, trình duyệt và bộ lọc

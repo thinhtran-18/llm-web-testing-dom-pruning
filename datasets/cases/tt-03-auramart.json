@@ -1,0 +1,76 @@
+{
+  "schema_version": "0.2",
+  "case_id": "TT-03",
+  "goal": "Mở bước xem lại đơn và kiểm tra các số lượng cùng tổng tiền trước khi đặt hàng.",
+  "initial": {
+    "path": "/vi/checkout",
+    "fixture_id": "auramart-checkout-samsung-two-iphone-one-filled"
+  },
+  "steps": [
+    {
+      "step_id": "review-order",
+      "task": "Thông tin giao hàng đã điền hợp lệ. Bấm Xem lại đơn hàng để mở bước Kiểm tra đơn hàng. Chỉ xem lại và kiểm tra, KHÔNG bấm Đặt hàng hoặc xác nhận thanh toán.",
+      "target": {
+        "entity": "Đơn hàng thử",
+        "role": "button",
+        "name": "Xem lại đơn hàng",
+        "scope": "Thanh toán"
+      },
+      "wait": {
+        "timeout_ms": 10000,
+        "settle_ms": 300
+      },
+      "conditions": [
+        {
+          "condition_id": "tt03_path",
+          "target_object": "page_path",
+          "comparison_operator": "text_equals",
+          "expected_value": "/vi/checkout",
+          "observation_milestone": "checkout_review_stable"
+        },
+        {
+          "condition_id": "tt03_review",
+          "target_object": "checkout_review_heading",
+          "comparison_operator": "is_visible",
+          "expected_value": true,
+          "observation_milestone": "checkout_review_stable"
+        },
+        {
+          "condition_id": "tt03_samsung",
+          "target_object": "checkout_item_quantity_samsung_s24_ultra",
+          "comparison_operator": "text_equals",
+          "expected_value": "2",
+          "observation_milestone": "checkout_review_stable"
+        },
+        {
+          "condition_id": "tt03_iphone",
+          "target_object": "checkout_item_quantity_iphone_16",
+          "comparison_operator": "text_equals",
+          "expected_value": "1",
+          "observation_milestone": "checkout_review_stable"
+        },
+        {
+          "condition_id": "tt03_subtotal",
+          "target_object": "checkout_subtotal",
+          "comparison_operator": "text_equals",
+          "expected_value": "57970000",
+          "observation_milestone": "checkout_review_stable"
+        },
+        {
+          "condition_id": "tt03_shipping",
+          "target_object": "checkout_shipping",
+          "comparison_operator": "text_equals",
+          "expected_value": "30000",
+          "observation_milestone": "checkout_review_stable"
+        },
+        {
+          "condition_id": "tt03_total",
+          "target_object": "checkout_total",
+          "comparison_operator": "text_equals",
+          "expected_value": "58000000",
+          "observation_milestone": "checkout_review_stable"
+        }
+      ]
+    }
+  ]
+}

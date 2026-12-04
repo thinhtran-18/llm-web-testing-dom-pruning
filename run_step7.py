@@ -1,0 +1,265 @@
+"""Đo DOM và chạy A/B có lặp trên AuraMart cục bộ; không chứa khóa trong cấu hình."""
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import html
+import json
+from pathlib import Path
+import sys
+import time
+import platform
+from importlib.metadata import version
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'src'))
+from run_agent import (CASE_FILES, ensure_user_session, guard_navigation, scripted_agent,
+                       save_screenshot)
+from demo.agent_auramart import authenticate_local, prepare_case, install_fault
+from demo.auramart_gh02 import SAMSUNG, IPHONE, SAMSUNG_NAME, IPHONE_NAME
+from webtest.agent.llm import LLMAgent, AgentError
+from webtest.browser.session import BrowserSession
+from webtest.pruning.adapter import SnapshotPruner, serialize_dom
+from webtest.runner.cases import load_case
+from webtest.runner.logging import RunLogger
+from webtest.runner.loop import run_case
+from webtest.runner.measurement import summarize
+from webtest.runner.oracle_adapter import evaluate_step
+from webtest.runner.security import load_api_key, redact
+
+SCENARIOS = [('DN-01', 'none', 'PASS'), ('GH-02', 'none', 'PASS'), ('TT-03', 'none', 'PASS'),
+             ('GH-02', 'L-01', 'ONR'), ('GH-02', 'L-02', 'ONR'), ('TT-03', 'L-07', 'ONR'),
+             ('DN-01', 'L-09', 'NLE'), ('TT-03', 'L-11', 'NLE'), ('GH-02', 'CRASH', 'CRASH')]
+MODES = ('task_only', 'task_condition')
+
+
+def save(path, value):
+    """Lưu JSON có định dạng để nhóm xem và phân tích lại."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
+
+
+def checkout_label(rows, subtotal, shipping, total):
+    """Chỉ chấm khi đúng danh tính, số lượng và cấu hình tiền của fixture."""
+    expected = {SAMSUNG_NAME: '2', IPHONE_NAME: '1'}
+    actual = {name: quantity.split('×')[0].strip() for name, quantity in rows}
+    if len(rows) != 2 or actual != expected or subtotal != 57970000 or shipping != 30000:
+        return None
+    return 'PASS' if total == subtotal + shipping else 'ONR'
+
+
+def audit_label(page, context, origin, case_id, fault, execution, metadata=None):
+    """Đối chiếu trạng thái trực tiếp ngoài DOM lọc, không sửa kết luận Oracle."""
+    if fault == 'CRASH':
+        return 'CRASH' if (metadata or {}).get('injected') is True else None
+    path = urlsplit(page.url).path.rstrip('/')
+    if case_id == 'DN-01':
+        if context.request.get(origin + '/api/cart?locale=vi').status != 200:
+            return None
+        return 'PASS' if path == '/vi/account' else 'NLE' if path == '/vi/cart' else None
+    if case_id == 'GH-02':
+        if path != '/vi/cart':
+            return None
+        response = context.request.get(origin + '/api/cart?locale=vi')
+        if not response.ok:
+            return None
+        items = {i['sku']: i['quantity'] for i in response.json().get('items', [])}
+        return 'PASS' if items == {SAMSUNG: 2, IPHONE: 1} else 'ONR'
+    if path == '/vi/cart':
+        return 'NLE'
+    if path != '/vi/checkout' or not page.locator('.order-items').is_visible():
+        return None
+    def amount(locator):
+        """Đọc tiền từ giao diện để kiểm phép cộng độc lập với Oracle."""
+        return int(''.join(c for c in locator.inner_text() if c.isdigit()))
+    summary = page.locator('aside.summary')
+    lines = page.locator('.order-item')
+    observed_rows = [(lines.nth(i).locator('strong').inner_text(), lines.nth(i).locator('span').inner_text())
+                     for i in range(lines.count())]
+    subtotal = sum(amount(lines.nth(i).locator('div').last) for i in range(lines.count()))
+    shipping = amount(summary.locator('.summary-row').nth(1).locator('span').last)
+    total = amount(summary.locator('.summary-row.total span').last)
+    displayed_subtotal = amount(summary.locator('.summary-row').first.locator('strong'))
+    if displayed_subtotal != subtotal:
+        return None
+    return checkout_label(observed_rows, subtotal, shipping, total)
+
+
+class RecordedSession:
+    """Giữ snapshot đã che cho phép đo bộ lọc trên cùng dữ liệu."""
+
+    def __init__(self, session, secrets):
+        """Bọc phiên thật, không lưu handle hoặc dữ liệu xác thực."""
+        self.session, self.secrets, self.frames = session, secrets, []
+
+    def observe(self, **kwargs):
+        """Lưu dữ liệu công khai trước khi lọc A/B."""
+        raw, targets = self.session.observe(**kwargs)
+        self.frames.append(redact(raw, self.secrets, preserve_references=True))
+        return raw, targets
+
+    def execute(self, *args):
+        """Ghi snapshot sau thao tác nếu trình duyệt còn hoạt động."""
+        result = self.session.execute(*args)
+        if result.get('post_snapshot'):
+            self.frames.append(redact(result['post_snapshot'], self.secrets, preserve_references=True))
+        return result
+
+
+def main():
+    """Xác minh trước, đo bộ lọc, rồi chạy ma trận theo cấu hình đã lưu."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--headless', action='store_true')
+    parser.add_argument('--repetitions', type=int, default=2)
+    parser.add_argument('--verification-only', action='store_true', help='Chỉ đối chiếu trạng thái trực tiếp, không gọi Gemini.')
+    args = parser.parse_args()
+    if args.repetitions < 2:
+        parser.error('Cần ít nhất hai lần lặp để cân bằng thứ tự A/B.')
+    origin = 'http://127.0.0.1:3338'
+    runtime = ROOT / '.local/auramart-step6'
+    login = json.loads((runtime / 'auramart-research-login.json').read_text('utf-8'))
+    key = load_api_key()
+    if not key:
+        raise ValueError('api_key_unavailable')
+    secrets = tuple(v for v in (key, login.get('email'), login.get('password')) if v)
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    out = ROOT / 'runs/step7' / stamp
+    out.mkdir(parents=True)
+    from google import genai
+    from google.genai import types
+    from playwright.sync_api import sync_playwright
+    client = genai.Client(api_key=key, http_options=types.HttpOptions(
+        timeout=10000, retry_options=types.HttpRetryOptions(attempts=1)))
+    config = {'model': 'gemini-3.5-flash-lite', 'prompt_version': LLMAgent.prompt_version,
+              'byte_limit': 100000, 'dom_token_budget': 6000, 'replay_budgets': [1000, 3000, 6000],
+              'max_calls': 8, 'max_decisions': 15, 'case_timeout_s': 100,
+              'repetitions': args.repetitions, 'order': 'AB then BA, alternating by scenario',
+              'label_verifier': 'automated direct-state audit by Codex; no human member sign-off',
+              'trace': 'not recorded in step7; screenshots masked',
+              'versions': {'python': platform.python_version(), 'google-genai': version('google-genai'),
+                           'playwright': version('playwright')},
+              'files_sha256': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+                               for base in ('src', 'contracts', 'datasets/cases', 'demo') for p in (ROOT / base).rglob('*')
+                               if p.suffix in {'.py', '.json'}},
+              'run_agent_sha256': hashlib.sha256((ROOT / 'run_agent.py').read_bytes()).hexdigest(),
+              'entry_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    save(out / 'configuration.json', config)
+    rows, verification, replay = [], [], []
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=args.headless)
+        config['versions']['chromium'] = browser.version
+        app = runtime / 'app'
+        config['app_source_sha256'] = {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest()
+                                      for base in ('src', 'app', 'prisma') for p in (app / base).rglob('*')
+                                      if p.suffix in {'.ts', '.tsx', '.prisma', '.sql'}}
+        save(out / 'configuration.json', config)
+
+        def execute(case_id, variant, mode, agent, directory, capture=False):
+            """Reset ca độc lập và luôn đóng tab khi đã lưu log và ảnh."""
+            state = runtime / 'auramart-research-state.json'
+            context = browser.new_context(**({'storage_state': str(state)} if case_id != 'DN-01' and state.exists() else {}))
+            context.route('**/*', lambda route: guard_navigation(route, origin))
+            page = context.new_page()
+            logger = RunLogger(directory, secrets=secrets)
+            frames = []
+            fault = None
+            try:
+                if case_id != 'DN-01':
+                    if ensure_user_session(context, origin, login, authenticate_local):
+                        context.storage_state(path=str(state))
+                fixture = prepare_case(context, page, origin, case_id)
+                case = load_case(ROOT / 'datasets/cases' / CASE_FILES[case_id])
+                fault = install_fault(page, context, origin, variant)
+                session = RecordedSession(BrowserSession(page, case_id, secrets=login, fault_controller=fault,
+                                          settle_ms=case['steps'][0]['wait']['settle_ms'], expected_origin=origin), secrets)
+                counter = agent.count_tokens if isinstance(agent, LLMAgent) else None
+                pruner = SnapshotPruner(mode=mode, token_budget=config['byte_limit'], counter=counter,
+                                        model_token_budget=config['dom_token_budget'] if counter else None, secrets=secrets)
+                logger.write({'event': 'configuration', 'fixture': fixture, 'mode': mode, **config})
+                result = run_case(case, agent, session, pruner, evaluate_step, {**config, 'logger': logger})
+                frames = session.frames
+                label = audit_label(page, context, origin, case_id, variant, result, fault.metadata()) if capture else None
+                save_screenshot(page, directory / 'final.png', login)
+                return result, fault.metadata(), label, frames
+            except Exception as error:
+                result = {'case_id': case_id, 'verdict': 'INCONCLUSIVE', 'reason': 'setup_or_audit_error',
+                          'error_type': type(error).__name__}
+                save(directory / 'failure.json', result)
+                return result, fault.metadata() if fault else {}, None, frames
+            finally:
+                context.close()
+
+        # Thao tác viết sẵn giúp kiểm tra nhãn trước khi chạy Agent LLM.
+        for index, (case_id, variant, expected) in enumerate(SCENARIOS):
+            directory = out / 'verification' / f'{case_id}-{variant}'
+            result, metadata, observed, frames = execute(case_id, variant, 'integration', scripted_agent(case_id), directory, True)
+            verified = observed == expected and (variant == 'none' or metadata.get('injected') is True)
+            item = {'case_id': case_id, 'variant': variant, 'expected': expected, 'observed': observed,
+                    'verified': verified, 'fault': metadata, 'result': result}
+            verification.append(item)
+            save(out / 'verification.json', verification)
+            save(directory / 'snapshots.json', frames)
+            print(json.dumps({'stage': 'verify', 'case': case_id, 'variant': variant, 'verified': verified,
+                              'observed': observed, 'reason': result.get('reason')}, ensure_ascii=False), flush=True)
+            # Hai snapshot đầu/cuối của bản chuẩn là tập phát triển đã công bố.
+            if variant == 'none' and frames and not args.verification_only:
+                step = load_case(ROOT / 'datasets/cases' / CASE_FILES[case_id])['steps'][0]
+                for phase, frame in [('before', frames[0]), ('after', frames[-1])]:
+                    for budget in config['replay_budgets']:
+                        for mode in MODES:
+                            agent = LLMAgent(client, config['model'], secrets=secrets, timeout_s=10)
+                            pruner = SnapshotPruner(mode, config['byte_limit'], agent.count_tokens, budget, secrets)
+                            row = {'case_id': case_id, 'phase': phase, 'mode': mode, 'budget': budget,
+                                   'snapshot_sha256': hashlib.sha256(json.dumps(frame, ensure_ascii=False, sort_keys=True).encode()).hexdigest()}
+                            started = time.monotonic()
+                            try:
+                                obs = pruner.prune(frame, step, remaining_s=20)
+                                required = {c['target_object'] for c in step['conditions']}
+                                row.update(status='ok', **pruner.last_pruning,
+                                           evidence_objects=sorted(obs['evidence']),
+                                           evidence_coverage=len(required & obs['evidence'].keys()) / len(required))
+                            except AgentError as error:
+                                row.update(status=error.code)
+                            row.update(elapsed_s=time.monotonic() - started, count_calls=agent.count_calls)
+                            replay.append(row)
+                            save(out / 'replay.json', replay)
+
+        save(out / 'frozen-configuration.json', config)
+        if args.verification_only:
+            browser.close()
+            client.close()
+            print('VERIFICATION=' + str(out), flush=True)
+            return
+        for repeat in range(args.repetitions):
+            for index, (case_id, variant, expected) in enumerate(SCENARIOS):
+                order = MODES if (repeat + index) % 2 == 0 else MODES[::-1]
+                for mode in order:
+                    directory = out / 'live' / f'{repeat + 1}-{case_id}-{variant}-{mode}'
+                    agent = LLMAgent(client, config['model'], max_calls=8, secrets=secrets, timeout_s=15)
+                    result, metadata, _, _ = execute(case_id, variant, mode, agent, directory)
+                    checked = verification[index]['verified']
+                    label = expected if checked and result.get('reason') != 'setup_or_audit_error' and (variant == 'none' or metadata.get('injected')) else None
+                    row = {**result, 'case_id': case_id, 'variant': variant, 'mode': mode, 'repeat': repeat + 1,
+                           'label': label, 'intended_label': expected, 'fault': metadata,
+                           'verification_passed': checked, 'directory': str(directory.relative_to(out))}
+                    rows.append(row)
+                    save(out / 'results.json', rows)
+                    print(json.dumps({k: row.get(k) for k in ('case_id', 'variant', 'mode', 'repeat', 'verdict', 'reason', 'label')}, ensure_ascii=False), flush=True)
+        report = {mode: summarize([r for r in rows if r['mode'] == mode]) for mode in MODES}
+        save(out / 'metrics.json', report)
+        cells = ''.join('<tr>' + ''.join('<td>' + html.escape(str(r.get(k))) + '</td>' for k in
+                        ('case_id', 'variant', 'mode', 'repeat', 'label', 'verdict', 'reason', 'elapsed_s')) + '</tr>' for r in rows)
+        document = '<meta charset="utf-8"><title>Bước 7</title><h1>Kết quả bước 7</h1><p>Nhãn kiểm tra tự động; chưa có xác nhận độc lập của thành viên.</p><pre>' + html.escape(json.dumps(report, ensure_ascii=False, indent=2)) + '</pre><table border="1"><tr><th>Ca</th><th>Biến thể</th><th>Cách</th><th>Lặp</th><th>Nhãn</th><th>Kết luận</th><th>Lý do</th><th>Giây</th></tr>' + cells + '</table>'
+        (out / 'summary.html').write_text(document, encoding='utf-8')
+        print('REPORT=' + str(out), flush=True)
+        if not args.headless:
+            page = browser.new_page()
+            page.set_content(document)
+            while browser.is_connected() and not page.is_closed():
+                page.wait_for_timeout(1000)
+    client.close()
+
+
+if __name__ == '__main__':
+    main()

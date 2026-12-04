@@ -1,0 +1,261 @@
+"""Chạy đối chiếu Oracle bước 8 trên AuraMart cục bộ, giữ riêng kết luận và hậu kiểm."""
+
+import argparse
+from copy import deepcopy
+from datetime import datetime, timezone
+import hashlib
+import html
+from importlib.metadata import version
+import json
+from pathlib import Path
+import platform
+import sys
+import time
+import zipfile
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / 'src'))
+from run_agent import CASE_FILES, scripted_agent, ensure_user_session, guard_navigation, save_screenshot
+from run_step7 import audit_label as audit_legacy, save
+from report_step7 import resource_totals
+from demo.step8_auramart import prepare, install_fault
+from demo.agent_auramart import authenticate_local
+from demo.auramart_gh02 import SAMSUNG, IPHONE, SAMSUNG_NAME, IPHONE_NAME
+from webtest.agent.llm import LLMAgent
+from webtest.browser.session import BrowserSession
+from webtest.pruning.adapter import SnapshotPruner
+from webtest.runner.cases import load_case
+from webtest.runner.loop import run_case, is_business_action
+from webtest.runner.logging import RunLogger
+from webtest.runner.oracle_adapter import evaluate_step
+from webtest.runner.security import load_api_key, redact
+
+# Tên biến thể và đáp án chỉ dành cho harness; không đưa vào prompt Agent.
+SCENARIOS = [('DN-01', 'none', 'PASS'), ('GH-02', 'none', 'PASS'), ('TT-03', 'none', 'PASS'),
+             ('GH-06', 'none', 'PASS'), ('TK-03', 'none', 'PASS'),
+             ('GH-06', 'DELETE_NO_EFFECT', 'ONR'), ('GH-06', 'FILTERED', 'INCONCLUSIVE'),
+             ('GH-06', 'FATAL_SCREEN', 'CRASH'), ('GH-06', 'PAGEERROR_ONLY', 'PASS'),
+             ('GH-06', 'CRASH', 'CRASH'), ('TK-03', 'LAST_ROW_WRONG', 'ONR'),
+             ('TK-03', 'EMPTY_RESULTS', 'ONR')]
+MODES = ('task_only', 'task_condition')
+
+
+class AuditController:
+    """Ghi đã yêu cầu đúng thao tác chính để không gán lỗi cho trạng thái chưa thao tác."""
+
+    def __init__(self, inner, case_id):
+        """Giữ controller của đúng ca và đúng tab."""
+        self.inner, self.case_id, self.primary_requested = inner, case_id, False
+
+    def after_action(self, page, action, observation, *, deadline=None):
+        """Ghi thao tác đã dispatch rồi ủy quyền móc gây lỗi trong cùng hạn."""
+        node = next((n for n in observation['nodes'] if n['target_id'] == action.get('target_id')), {})
+        if node and is_business_action(self.case_id, action, node, observation):
+            self.primary_requested = True
+        self.inner.after_action(page, action, observation, deadline=deadline)
+
+    def metadata(self):
+        """Trả trạng thái thực tế của móc và thao tác, không gửi cho mô hình."""
+        return {**self.inner.metadata(), 'primary_requested': self.primary_requested}
+
+
+class EvidencePruner(SnapshotPruner):
+    """Thử thiếu bằng chứng bằng cách bỏ witness trước khi lọc và đếm."""
+
+    def __init__(self, *args, drop_evidence=False, **kwargs):
+        """Chỉ bật biến thể mất bằng chứng khi harness yêu cầu."""
+        super().__init__(*args, **kwargs)
+        self.drop_evidence = drop_evidence
+        self.dropped = False
+
+    def prune(self, snapshot, step, **kwargs):
+        """Giữ dữ liệu nguồn nguyên vẹn; mọi thay đổi đều đi qua bộ đếm/hash."""
+        if self.drop_evidence:
+            snapshot = deepcopy(snapshot)
+            before = len(snapshot['nodes'])
+            snapshot['nodes'] = [n for n in snapshot['nodes']
+                                 if n.get('target_object') != 'cart_item_presence_samsung_s24_ultra']
+            self.dropped = self.dropped or len(snapshot['nodes']) != before
+        return super().prune(snapshot, step, **kwargs)
+
+
+def audit_state(page, context, origin, case_id, variant, result, metadata):
+    """Đọc trạng thái trực tiếp sau khi đã lưu verdict; không đưa vào Oracle chính."""
+    if not metadata.get('primary_requested'):
+        return None, {'reason': 'primary_action_not_requested'}
+    if variant == 'CRASH':
+        return ('CRASH' if metadata.get('injected') else None), {'crash_event': metadata.get('injected')}
+    if variant == 'FATAL_SCREEN':
+        visible = page.locator('[data-app-fatal=true]').is_visible()
+        return ('CRASH' if visible else None), {'fatal_screen': visible}
+    if case_id in {'DN-01', 'GH-02', 'TT-03'}:
+        return audit_legacy(page, context, origin, case_id, 'none', result, metadata), {}
+    if case_id == 'GH-06':
+        response = context.request.get(origin + '/api/cart?locale=vi')
+        if not response.ok:
+            return None, {'reason': 'audit_cart_api_unavailable'}
+        items = {i['sku']: i['quantity'] for i in response.json().get('items', [])}
+        names = page.locator('article.cart-row h3').all_inner_texts()
+        actual = ('PASS' if items == {IPHONE: 1} and len(names) == 1 and IPHONE_NAME in names[0]
+                  else 'ONR' if items == {SAMSUNG: 1, IPHONE: 1} and len(names) == 2 else None)
+        return actual, {'cart_items': items, 'visible_rows': names}
+    catalog = page.locator('.catalog-products')
+    if not catalog.locator('.product-grid').count() or catalog.locator('.loading-state').is_visible():
+        return None, {'reason': 'catalog_not_loaded'}
+    values = catalog.locator('.product-card .product-meta').all_inner_texts()
+    bad = [i for i, text in enumerate(values) if 'Thiết bị di động' not in text]
+    return ('PASS' if values and not bad else 'ONR'), {'rows': len(values), 'wrong_category_indices': bad}
+
+
+def audit_safely(result, audit):
+    """Lỗi hậu kiểm chỉ làm mất nhãn đối chiếu, không thay verdict đã lưu."""
+    try:
+        truth, details = audit()
+    except Exception as error:
+        truth, details = None, {'audit_error_type': type(error).__name__}
+    return result, truth, details
+
+
+def main():
+    """Xác minh Oracle không LLM trước, rồi chạy Gemini A/B có lặp."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--agent', choices=['scripted', 'llm', 'both'], default='both')
+    parser.add_argument('--repetitions', type=int, default=2)
+    parser.add_argument('--headless', action='store_true')
+    parser.add_argument('--scenario', help='Chạy một ca/biến thể, ví dụ GH-06:none.')
+    args = parser.parse_args()
+    if args.repetitions < 1:
+        parser.error('repetitions must be positive')
+    scenarios = [s for s in SCENARIOS if args.scenario is None or f'{s[0]}:{s[1]}' == args.scenario]
+    if not scenarios:
+        parser.error('unknown scenario')
+    runtime, origin = ROOT / '.local/auramart-step6', 'http://127.0.0.1:3338'
+    login = json.loads((runtime / 'auramart-research-login.json').read_text('utf-8'))
+    key = load_api_key() if args.agent != 'scripted' else None
+    if args.agent != 'scripted' and not key:
+        raise ValueError('api_key_unavailable')
+    secrets = tuple(v for v in (key, login.get('email'), login.get('password')) if v)
+    out = ROOT / 'runs/step8' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    out.mkdir(parents=True)
+    config = {'model': 'gemini-3.5-flash-lite', 'prompt_version': LLMAgent.prompt_version,
+              'byte_limit': 100000, 'dom_token_budget': 6000, 'max_calls': 8, 'max_decisions': 15,
+              'case_timeout_s': 100, 'repetitions': args.repetitions,
+              'versions': {name: version(name) for name in ('playwright', 'google-genai')},
+              'python': platform.python_version(), 'oracle_evidence': 'step8-proof-v1',
+              'files_sha256': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+                               for base in ('src', 'contracts', 'datasets/cases', 'demo')
+                               for p in (ROOT / base).rglob('*') if p.suffix in {'.py', '.json'}},
+              'entry_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              'entrypoints_sha256': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                                    for name in ('run_step8.py', 'report_step8.py', 'run_agent.py', 'run_step7.py', 'report_step7.py', 'test_oracle.py')},
+              'legacy_oracle_sha256': hashlib.sha256((ROOT / 'test_oracle.py').read_bytes()).hexdigest(),
+              'scenarios': scenarios, 'order': 'AB/BA alternating, reverse for repeat2',
+              'trace': 'not recorded; screenshots masked'}
+    app = runtime / 'app'
+    config['app_source_sha256'] = {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest()
+                                  for p in (app / 'src').rglob('*') if p.suffix in {'.ts', '.tsx'}}
+    from playwright.sync_api import sync_playwright
+    client = None
+    if key:
+        from google import genai
+        from google.genai import types
+        client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=15000,
+                              retry_options=types.HttpRetryOptions(attempts=1)))
+    rows = []
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=args.headless)
+        config['versions']['chromium'] = browser.version
+        # Lưu nguồn đúng thời điểm chạy để vẫn tái lập được khi tệp làm việc đổi sau này.
+        with zipfile.ZipFile(out / 'source.zip', 'w', compression=zipfile.ZIP_DEFLATED) as archive:
+            for relative in list(config['files_sha256']) + list(config['entrypoints_sha256']):
+                archive.write(ROOT / relative, arcname=relative)
+        save(out / 'configuration.json', config)
+        stages = [('verification', 'scripted', ('integration',), 1)]
+        if args.agent in {'scripted', 'both'}:
+            stages.append(('scripted', 'scripted', MODES, 1))
+        if client:
+            stages.append(('llm', 'llm', MODES, args.repetitions))
+        for stage, kind, modes, repeats in stages:
+            for repeat in range(repeats):
+                for index, (case_id, variant, expected) in enumerate(scenarios):
+                    order = modes if (repeat + index) % 2 == 0 else modes[::-1]
+                    for mode in order:
+                        directory = out / stage / f'{repeat + 1}-{case_id}-{variant}-{mode}'
+                        logger = RunLogger(directory, secrets=secrets)
+                        state = runtime / 'auramart-research-state.json'
+                        context = browser.new_context(**({'storage_state': str(state)}
+                                    if case_id != 'DN-01' and state.exists() else {}))
+                        context.route('**/*', lambda route: guard_navigation(route, origin))
+                        page = context.new_page()
+                        metadata, truth, details = {}, None, {}
+                        result = None
+                        started = time.monotonic()
+                        phase = 'authentication'
+                        try:
+                            if case_id != 'DN-01' and ensure_user_session(context, origin, login, authenticate_local):
+                                context.storage_state(path=str(state))
+                            phase = 'fixture'
+                            fixture = prepare(context, page, origin, case_id)
+                            phase = 'case_and_fault'
+                            controller = AuditController(install_fault(page, context, origin, case_id,
+                                                         'none' if variant == 'FILTERED' else variant), case_id)
+                            case = load_case(ROOT / 'datasets/cases' / CASE_FILES[case_id])
+                            session = BrowserSession(page, case_id, secrets=login, fault_controller=controller,
+                                      settle_ms=case['steps'][0]['wait']['settle_ms'], expected_origin=origin)
+                            agent = (LLMAgent(client, config['model'], secrets=secrets, max_calls=8, timeout_s=15)
+                                     if kind == 'llm' else scripted_agent(case_id))
+                            pruner = EvidencePruner(mode, config['byte_limit'],
+                                      agent.count_tokens if kind == 'llm' else None,
+                                      config['dom_token_budget'] if kind == 'llm' else None, secrets,
+                                      drop_evidence=variant == 'FILTERED')
+                            logger.write({'event': 'configuration', 'fixture': fixture, 'mode': mode,
+                                          'stage': stage, 'configuration': 'configuration.json'})
+                            phase = 'runner'
+                            result = run_case(case, agent, session, pruner, evaluate_step, {**config, 'logger': logger})
+                            phase = 'audit'
+                            metadata = controller.metadata()
+                            if variant == 'FILTERED':
+                                metadata['injected'] = pruner.dropped
+                            save(directory / 'signals.json', dict(session._signals))
+                            result, truth, details = audit_safely(result, lambda: audit_state(page, context, origin, case_id, variant, result, metadata))
+                            save_screenshot(page, directory / 'final.png', login)
+                        except Exception as error:
+                            if result is not None:
+                                truth, details = None, {'audit_error_type': type(error).__name__}
+                            else:
+                                result = {'case_id': case_id, 'verdict': 'INCONCLUSIVE', 'reason': 'setup_or_audit_error',
+                                          'error_type': type(error).__name__, 'phase': phase}
+                            with (ROOT / '.local/step8-debug.log').open('a', encoding='utf-8') as debug:
+                                debug.write(json.dumps(redact({'phase': phase, 'detail': str(error)}, secrets), ensure_ascii=False) + '\n')
+                            save(directory / 'failure.json', result)
+                        finally:
+                            context.close()
+                        application_expected = 'PASS' if variant == 'FILTERED' else expected
+                        verified = truth == application_expected and (variant == 'none' or metadata.get('injected') is True)
+                        row = {**result, 'case_id': case_id, 'variant': variant, 'stage': stage,
+                               'agent': kind, 'mode': mode, 'repeat': repeat + 1,
+                               'expected_oracle': expected, 'expected_application': application_expected,
+                               'application_observed': truth, 'audit_verified': verified, 'fault': metadata,
+                               'matches_expected': verified and result['verdict'] == expected,
+                               'audit_details': details, 'total_with_setup_s': time.monotonic() - started,
+                               'directory': str(directory.relative_to(out))}
+                        events = [json.loads(line) for line in logger.events_path.read_text('utf-8').splitlines()] if logger.events_path.exists() else []
+                        row.update(resource_totals(events))
+                        rows.append(row)
+                        save(out / 'results.json', redact(rows, secrets))
+                        print(json.dumps({k: row.get(k) for k in ('stage', 'case_id', 'variant', 'mode', 'repeat',
+                                                                  'verdict', 'reason', 'audit_verified')}, ensure_ascii=False), flush=True)
+        from report_step8 import write_report
+        document = write_report(out)
+        print('REPORT=' + str(out), flush=True)
+        if not args.headless:
+            page = browser.new_page()
+            page.set_content(document)
+            while browser.is_connected() and not page.is_closed():
+                page.wait_for_timeout(1000)
+    if client:
+        client.close()
+
+
+if __name__ == '__main__':
+    main()

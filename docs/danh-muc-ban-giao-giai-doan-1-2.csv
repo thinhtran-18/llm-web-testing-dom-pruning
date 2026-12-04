@@ -1,0 +1,9 @@
+﻿Hạng mục,Đường dẫn,Phụ trách,Tình trạng
+Đặc tả,docs/giai-doan-1.md,Thịnh,"Có, cần xác nhận nhóm"
+Ca JSON,datasets/cases,Trang / Thịnh,"Có, nhãn chờ xác minh"
+Ánh xạ demo,src/webtest/browser/target_mapper.py,Huy,"Có, cần xác nhận thực tế"
+Thu snapshot AuraMart,src/webtest/browser/snapshot.py,Huy,"Có, cần đối chiếu mapping"
+Oracle,src/webtest/runner/oracle_adapter.py,Mai,"Có, đã chạy kiểm thử tự động"
+Agent và runner,src/webtest/runner/loop.py,Thịnh,"Có, đã chạy kiểm thử tự động"
+Quy tắc chỉ số,docs/quy-tac-danh-gia.md,Vân / Mai,"Có, chờ xác nhận"
+Log và phân tích,runs/evaluation/20261204T031719432362Z,Vân / Thịnh,Tính lại khớp; chờ người khác tái lập

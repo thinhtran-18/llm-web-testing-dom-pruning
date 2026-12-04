@@ -5,7 +5,10 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "0.1"
+      "enum": [
+        "0.1",
+        "0.2"
+      ]
     },
     "case_id": {
       "type": "string",
@@ -37,169 +40,7 @@
       "type": "array",
       "minItems": 1,
       "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "step_id": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
-          },
-          "task": {
-            "type": "string",
-            "minLength": 1
-          },
-          "target": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "entity": {
-                "type": "string",
-                "minLength": 1
-              },
-              "role": {
-                "enum": [
-                  "button",
-                  "link",
-                  "textbox",
-                  "combobox",
-                  "checkbox"
-                ]
-              },
-              "name": {
-                "type": "string",
-                "minLength": 1
-              },
-              "scope": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "required": [
-              "entity",
-              "role",
-              "name"
-            ]
-          },
-          "wait": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "timeout_ms": {
-                "type": "integer",
-                "minimum": 100,
-                "maximum": 60000
-              },
-              "settle_ms": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 60000
-              }
-            },
-            "required": [
-              "timeout_ms",
-              "settle_ms"
-            ]
-          },
-          "check": {
-            "oneOf": [
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "op": {
-                    "const": "number_delta"
-                  },
-                  "ref": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                      "scope": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "entity": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "field": {
-                        "type": "string",
-                        "minLength": 1
-                      }
-                    },
-                    "required": [
-                      "scope",
-                      "entity",
-                      "field"
-                    ]
-                  },
-                  "delta": {
-                    "type": "integer"
-                  }
-                },
-                "required": [
-                  "op",
-                  "ref",
-                  "delta"
-                ]
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "op": {
-                    "const": "page_is"
-                  },
-                  "path": {
-                    "type": "string",
-                    "pattern": "^/"
-                  },
-                  "landmark": {
-                    "type": "string",
-                    "minLength": 1
-                  }
-                },
-                "required": [
-                  "op",
-                  "path",
-                  "landmark"
-                ]
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "op": {
-                    "const": "ui_available"
-                  },
-                  "landmark": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "fatal_markers": {
-                    "type": "array",
-                    "items": {
-                      "type": "string",
-                      "minLength": 1
-                    },
-                    "uniqueItems": true
-                  }
-                },
-                "required": [
-                  "op",
-                  "landmark",
-                  "fatal_markers"
-                ]
-              }
-            ]
-          }
-        },
-        "required": [
-          "step_id",
-          "task",
-          "target",
-          "wait",
-          "check"
-        ]
+        "type": "object"
       }
     }
   },
@@ -209,5 +50,363 @@
     "goal",
     "initial",
     "steps"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "0.1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "steps": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "step_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+                },
+                "task": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "entity": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "role": {
+                      "enum": [
+                        "button",
+                        "link",
+                        "textbox",
+                        "combobox",
+                        "checkbox"
+                      ]
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "scope": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "entity",
+                    "role",
+                    "name"
+                  ]
+                },
+                "wait": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "timeout_ms": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 60000
+                    },
+                    "settle_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 60000
+                    }
+                  },
+                  "required": [
+                    "timeout_ms",
+                    "settle_ms"
+                  ]
+                },
+                "check": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "op": {
+                          "const": "number_delta"
+                        },
+                        "ref": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "scope": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "entity": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "field": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "scope",
+                            "entity",
+                            "field"
+                          ]
+                        },
+                        "delta": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "op",
+                        "ref",
+                        "delta"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "op": {
+                          "const": "page_is"
+                        },
+                        "path": {
+                          "type": "string",
+                          "pattern": "^/"
+                        },
+                        "landmark": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "op",
+                        "path",
+                        "landmark"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "op": {
+                          "const": "ui_available"
+                        },
+                        "landmark": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "fatal_markers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "uniqueItems": true
+                        }
+                      },
+                      "required": [
+                        "op",
+                        "landmark",
+                        "fatal_markers"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "step_id",
+                "task",
+                "target",
+                "wait",
+                "check"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "0.2"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "steps": {
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "step_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+                },
+                "task": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "target": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "entity": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "role": {
+                      "enum": [
+                        "button",
+                        "link",
+                        "textbox",
+                        "combobox",
+                        "checkbox"
+                      ]
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "scope": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "entity",
+                    "role",
+                    "name"
+                  ]
+                },
+                "wait": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "timeout_ms": {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 60000
+                    },
+                    "settle_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 60000
+                    }
+                  },
+                  "required": [
+                    "timeout_ms",
+                    "settle_ms"
+                  ]
+                },
+                "conditions": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "condition_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "target_object": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "comparison_operator": {
+                        "enum": [
+                          "increase",
+                          "decrease",
+                          "text_exact_match",
+                          "text_equals",
+                          "text_contains",
+                          "text_match_all",
+                          "is_visible",
+                          "is_hidden",
+                          "presence",
+                          "url_contains",
+                          "is_absent",
+                          "is_present",
+                          "ui_available",
+                          "page_is"
+                        ]
+                      },
+                      "expected_value": {
+                        "type": [
+                          "integer",
+                          "string",
+                          "boolean"
+                        ]
+                      },
+                      "observation_milestone": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "initial_value": {
+                        "type": [
+                          "integer",
+                          "string",
+                          "boolean"
+                        ]
+                      },
+                      "min_count": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "match_mode": {
+                        "enum": [
+                          "contains",
+                          "exact"
+                        ]
+                      },
+                      "scope": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "landmark": {
+                        "type": "string"
+                      },
+                      "fatal_markers": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "initial_present": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "condition_id",
+                      "target_object",
+                      "comparison_operator",
+                      "expected_value",
+                      "observation_milestone"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "step_id",
+                "task",
+                "target",
+                "wait",
+                "conditions"
+              ]
+            }
+          }
+        }
+      }
+    }
   ]
 }

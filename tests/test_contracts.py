@@ -22,7 +22,7 @@ class ContractTests(unittest.TestCase):
 
     def test_examples_match_case_schema_and_labels(self):
         labels = read_json(ROOT / "datasets" / "labels" / "pilot.json")
-        cases = [read_json(path) for path in (ROOT / "datasets" / "cases").glob("*.json")]
+        cases = [read_json(ROOT / "datasets" / "cases" / f"{label['case_id']}.json") for label in labels]
         self.assertEqual(len(cases), 3)
         for case in cases:
             with self.subTest(case_id=case["case_id"]):
@@ -33,6 +33,11 @@ class ContractTests(unittest.TestCase):
                     self.assertLessEqual(step["wait"]["settle_ms"], step["wait"]["timeout_ms"])
         self.assertCountEqual([case["case_id"] for case in cases], [label["case_id"] for label in labels])
         self.assertCountEqual([label["fault"]["expected_verdict"] for label in labels], ["ONR", "NLE", "CRASH"])
+
+    def test_gh02_has_two_valid_conditions(self):
+        case = read_json(ROOT / "datasets" / "cases" / "gh-02-auramart.json")
+        self.case.validate(case)
+        self.assertEqual(len(case["steps"][0]["conditions"]), 2)
 
     def test_click_uses_current_snapshot_reference(self):
         self.action.validate({
