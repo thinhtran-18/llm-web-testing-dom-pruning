@@ -1,0 +1,4 @@
+﻿stage,case_id,variant,mode,repeat,expected_oracle,verdict,reason,application_observed,audit_verified,matches_expected,elapsed_s,total_with_setup_s,generate_calls,count_calls,observed_total_tokens,calls_missing_usage,directory
+verification,GH-06,none,integration,1,PASS,INCONCLUSIVE,setup_or_audit_error,,False,False,,0.012279500002478017,,,,0,verification\1-GH-06-none-integration
+scripted,GH-06,none,task_only,1,PASS,INCONCLUSIVE,setup_or_audit_error,,False,False,,0.006343699998978991,,,,0,scripted\1-GH-06-none-task_only
+scripted,GH-06,none,task_condition,1,PASS,INCONCLUSIVE,setup_or_audit_error,,False,False,,0.006117100001574727,,,,0,scripted\1-GH-06-none-task_condition

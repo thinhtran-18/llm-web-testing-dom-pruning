@@ -1,0 +1,39 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "evidence_dir": "D:\\Bao_112026\\llm-web-testing-dom-pruning\\runs\\gh02\\20261128T225048656079Z",
+  "results": [
+    {
+      "variant": "normal",
+      "before": {
+        "Điện thoại Samsung Galaxy S24 Ultra": 1,
+        "Điện thoại Apple iPhone 16": 1
+      },
+      "after": {
+        "Điện thoại Samsung Galaxy S24 Ultra": 2,
+        "Điện thoại Apple iPhone 16": 1
+      }
+    },
+    {
+      "variant": "L-02",
+      "before": {
+        "Điện thoại Samsung Galaxy S24 Ultra": 1,
+        "Điện thoại Apple iPhone 16": 1
+      },
+      "after": {
+        "Điện thoại Samsung Galaxy S24 Ultra": 1,
+        "Điện thoại Apple iPhone 16": 2
+      }
+    },
+    {
+      "variant": "normal",
+      "before": {
+        "Điện thoại Samsung Galaxy S24 Ultra": 1,
+        "Điện thoại Apple iPhone 16": 1
+      },
+      "after": {
+        "Điện thoại Samsung Galaxy S24 Ultra": 2,
+        "Điện thoại Apple iPhone 16": 1
+      }
+    }
+  ]
+}

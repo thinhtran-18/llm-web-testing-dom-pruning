@@ -1,0 +1,67 @@
+{
+  "verdict": "CRASH",
+  "reason": "defined_fatal_marker",
+  "condition_id": "cart-available",
+  "case_id": "GH-06",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 1,
+  "count_calls": 2,
+  "elapsed_s": 2.0674,
+  "before": {
+    "cart_heading": {
+      "present": true,
+      "source_id": "n-25",
+      "value": "Giỏ hàng"
+    },
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "1"
+    },
+    "cart_item_presence_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-74",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-924879999ad94682ad151476556d4a50"
+      },
+      "source_observation_id": "obs-924879999ad94682ad151476556d4a50"
+    },
+    "cart_item_quantity_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-30",
+      "value": "1"
+    }
+  },
+  "after": {
+    "application_fatal": {
+      "present": true,
+      "source_id": "n-2",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:application",
+        "complete": true,
+        "observation_id": "obs-b27dbcb00dcc4ab7b6b00449b795f505"
+      },
+      "source_observation_id": "obs-b27dbcb00dcc4ab7b6b00449b795f505",
+      "value": "Lỗi máy chủ thử nghiệm"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "remove-samsung",
+      "verdict": "CRASH",
+      "reason": "defined_fatal_marker",
+      "condition_id": "cart-available"
+    }
+  ],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

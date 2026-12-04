@@ -1,0 +1,1575 @@
+[
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "DN-01",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 6.5481,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-18",
+        "value": "/vi/sign-in"
+      }
+    },
+    "after": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-60",
+        "value": "/vi/account"
+      },
+      "account_logged_in": {
+        "present": true,
+        "source_id": "n-61",
+        "value": true
+      }
+    },
+    "steps": [
+      {
+        "step_id": "sign-in",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": [
+          {
+            "condition_id": "dn01_path",
+            "target_object": "page_path",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "dn01_session",
+            "target_object": "account_logged_in",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          }
+        ]
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "none",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "PASS",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "none",
+      "injected": false,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {},
+    "total_with_setup_s": 10.577411199999915,
+    "directory": "verification\\1-DN-01-none-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 3,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 18928,
+    "observations": 4,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "GH-02",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 5.1403,
+    "before": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      },
+      "cart_item_presence_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-74",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-dc8af4d9ee42470b86f4ddbd8c09e5a7"
+        },
+        "source_observation_id": "obs-dc8af4d9ee42470b86f4ddbd8c09e5a7"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-75",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-dc8af4d9ee42470b86f4ddbd8c09e5a7"
+        },
+        "source_observation_id": "obs-dc8af4d9ee42470b86f4ddbd8c09e5a7"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-76",
+        "value": "/vi/cart"
+      }
+    },
+    "after": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "2"
+      },
+      "cart_item_presence_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-74",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-5bfbff5742614c87ad33232046bea92a"
+        },
+        "source_observation_id": "obs-5bfbff5742614c87ad33232046bea92a"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-75",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-5bfbff5742614c87ad33232046bea92a"
+        },
+        "source_observation_id": "obs-5bfbff5742614c87ad33232046bea92a"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-76",
+        "value": "/vi/cart"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "add-samsung",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": [
+          {
+            "condition_id": "gh02_01",
+            "target_object": "cart_item_quantity_samsung_s24_ultra",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "gh02_02",
+            "target_object": "cart_item_quantity_iphone_16",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          }
+        ]
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "none",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "PASS",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "none",
+      "injected": false,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {},
+    "total_with_setup_s": 7.26593259999936,
+    "directory": "verification\\1-GH-02-none-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 3,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 62566,
+    "observations": 4,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 0.7062,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-73",
+        "value": "/vi/checkout"
+      }
+    },
+    "after": {
+      "checkout_review_heading": {
+        "present": true,
+        "source_id": "n-32",
+        "value": "Kiểm tra đơn hàng"
+      },
+      "checkout_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-36",
+        "value": "2"
+      },
+      "checkout_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-39",
+        "value": "1"
+      },
+      "checkout_subtotal": {
+        "present": true,
+        "source_id": "n-43",
+        "value": "57970000"
+      },
+      "checkout_shipping": {
+        "present": true,
+        "source_id": "n-45",
+        "value": "30000"
+      },
+      "checkout_total": {
+        "present": true,
+        "source_id": "n-47",
+        "value": "58000000"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-73",
+        "value": "/vi/checkout"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "review-order",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": [
+          {
+            "condition_id": "tt03_path",
+            "target_object": "page_path",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_review",
+            "target_object": "checkout_review_heading",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_samsung",
+            "target_object": "checkout_item_quantity_samsung_s24_ultra",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_iphone",
+            "target_object": "checkout_item_quantity_iphone_16",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_subtotal",
+            "target_object": "checkout_subtotal",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_shipping",
+            "target_object": "checkout_shipping",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_total",
+            "target_object": "checkout_total",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          }
+        ]
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "none",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "PASS",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "none",
+      "injected": false,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {},
+    "total_with_setup_s": 6.5985209999998915,
+    "directory": "verification\\1-TT-03-none-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 1,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 26250,
+    "observations": 2,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "GH-06",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 0.6798,
+    "before": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      },
+      "cart_item_presence_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-74",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-634d766bd38e488489e0e59e008fbd60"
+        },
+        "source_observation_id": "obs-634d766bd38e488489e0e59e008fbd60"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-75",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-634d766bd38e488489e0e59e008fbd60"
+        },
+        "source_observation_id": "obs-634d766bd38e488489e0e59e008fbd60"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-76",
+        "value": "/vi/cart"
+      }
+    },
+    "after": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_presence_samsung_s24_ultra": {
+        "present": false,
+        "source_id": "n-66",
+        "visible": false,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-cf5dbbe716b64f5bb62ba8ae7a89d1c0"
+        },
+        "source_observation_id": "obs-cf5dbbe716b64f5bb62ba8ae7a89d1c0"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-67",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-cf5dbbe716b64f5bb62ba8ae7a89d1c0"
+        },
+        "source_observation_id": "obs-cf5dbbe716b64f5bb62ba8ae7a89d1c0"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-68",
+        "value": "/vi/cart"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "remove-samsung",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": [
+          {
+            "condition_id": "remove",
+            "target_object": "cart_item_presence_samsung_s24_ultra",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "keep",
+            "target_object": "cart_item_quantity_iphone_16",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "cart-available",
+            "target_object": "cart_heading",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          }
+        ]
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "none",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "PASS",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "none",
+      "injected": false,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "cart_items": {
+        "PHOTO-IPHONE-16": 1
+      },
+      "visible_rows": [
+        "Điện thoại Apple iPhone 16"
+      ]
+    },
+    "total_with_setup_s": 2.628373499999725,
+    "directory": "verification\\1-GH-06-none-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 1,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 27983,
+    "observations": 2,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "TK-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 2.1011,
+    "before": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-163",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-454b086176814a08a8c11dd6a891f1f3",
+          "total": 12,
+          "ids": [
+            "http://127.0.0.1:3338/vi/products/demo-b000hdmu9e",
+            "http://127.0.0.1:3338/vi/products/demo-b07sv45hry",
+            "http://127.0.0.1:3338/vi/products/demo-b07v912pbd",
+            "http://127.0.0.1:3338/vi/products/demo-b07v3tf841",
+            "http://127.0.0.1:3338/vi/products/demo-b07v5wyxp5",
+            "http://127.0.0.1:3338/vi/products/demo-b07st25wdg",
+            "http://127.0.0.1:3338/vi/products/demo-b07v843t2d",
+            "http://127.0.0.1:3338/vi/products/demo-b07tlyk7bb",
+            "http://127.0.0.1:3338/vi/products/demo-b07w4kxhfw",
+            "http://127.0.0.1:3338/vi/products/demo-b015x2ni3k",
+            "http://127.0.0.1:3338/vi/products/demo-b074mfygsf",
+            "http://127.0.0.1:3338/vi/products/demo-b07sxc7673"
+          ]
+        },
+        "source_observation_id": "obs-454b086176814a08a8c11dd6a891f1f3",
+        "value": [
+          "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+        ]
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-164",
+        "value": "/vi/products"
+      }
+    },
+    "after": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-163",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-56c8176c802840f3827f3ad1291ea86f",
+          "total": 12,
+          "ids": [
+            "http://127.0.0.1:3338/vi/products/demo-xiaomi-14-pro",
+            "http://127.0.0.1:3338/vi/products/demo-pixel-8-pro",
+            "http://127.0.0.1:3338/vi/products/demo-galaxy-s23-ultra",
+            "http://127.0.0.1:3338/vi/products/demo-galaxy-s24-ultra",
+            "http://127.0.0.1:3338/vi/products/demo-ipad-mini-6",
+            "http://127.0.0.1:3338/vi/products/demo-iphone-16-pro",
+            "http://127.0.0.1:3338/vi/products/demo-iphone-16",
+            "http://127.0.0.1:3338/vi/products/demo-iphone-15",
+            "http://127.0.0.1:3338/vi/products/demo-b0151jf8zq",
+            "http://127.0.0.1:3338/vi/products/demo-b089mq165z",
+            "http://127.0.0.1:3338/vi/products/demo-b00l21kj20",
+            "http://127.0.0.1:3338/vi/products/demo-b082vpqtcn"
+          ]
+        },
+        "source_observation_id": "obs-56c8176c802840f3827f3ad1291ea86f",
+        "value": [
+          "Xiaomi Thiết bị di động Điện thoại Xiaomi 14 Pro 14.990.000 ₫ Còn hàng",
+          "Google Thiết bị di động Điện thoại Google Pixel 8 Pro 13.490.000 ₫ Còn hàng",
+          "Samsung Thiết bị di động Điện thoại Samsung Galaxy S23 Ultra 15.990.000 ₫ Còn hàng",
+          "Samsung Thiết bị di động Điện thoại Samsung Galaxy S24 Ultra 19.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Máy tính bảng Apple iPad mini thế hệ 6 9.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Điện thoại Apple iPhone 16 Pro 22.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Điện thoại Apple iPhone 16 17.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Điện thoại Apple iPhone 15 13.990.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Bộ túi, bàn phím không dây và bút máy tính bảng 549.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Cáp USB-C sang Lightning bọc nylon 290.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Bút cảm ứng điện dung 159.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Cáp USB-A sang Lightning bọc nylon 239.000 ₫ Còn hàng"
+        ]
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-164",
+        "value": "/vi/products"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "filter-mobile",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": [
+          {
+            "condition_id": "all-mobile",
+            "target_object": "search_results",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          }
+        ]
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "none",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "PASS",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "none",
+      "injected": false,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "rows": 12,
+      "wrong_category_indices": []
+    },
+    "total_with_setup_s": 5.9426626000022225,
+    "directory": "verification\\1-TK-03-none-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 2,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 105363,
+    "observations": 3,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "ONR",
+    "reason": "conditions_mismatch",
+    "condition_id": "remove",
+    "details": [
+      {
+        "condition_id": "remove",
+        "target_object": "cart_item_presence_samsung_s24_ultra",
+        "verdict": "ONR",
+        "reason": "condition_mismatch"
+      },
+      {
+        "condition_id": "keep",
+        "target_object": "cart_item_quantity_iphone_16",
+        "verdict": "PASS",
+        "reason": "condition_matches"
+      },
+      {
+        "condition_id": "cart-available",
+        "target_object": "cart_heading",
+        "verdict": "PASS",
+        "reason": "condition_matches"
+      }
+    ],
+    "case_id": "GH-06",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 10.121,
+    "before": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      },
+      "cart_item_presence_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-74",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-5490042aa9124b5bae2a4aa7313bff02"
+        },
+        "source_observation_id": "obs-5490042aa9124b5bae2a4aa7313bff02"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-75",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-5490042aa9124b5bae2a4aa7313bff02"
+        },
+        "source_observation_id": "obs-5490042aa9124b5bae2a4aa7313bff02"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-76",
+        "value": "/vi/cart"
+      }
+    },
+    "after": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      },
+      "cart_item_presence_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-74",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-a2fe6463cae548e28ba16a474b820a08"
+        },
+        "source_observation_id": "obs-a2fe6463cae548e28ba16a474b820a08"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-75",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-a2fe6463cae548e28ba16a474b820a08"
+        },
+        "source_observation_id": "obs-a2fe6463cae548e28ba16a474b820a08"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-76",
+        "value": "/vi/cart"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "remove-samsung",
+        "verdict": "ONR",
+        "reason": "conditions_mismatch",
+        "condition_id": "remove",
+        "details": [
+          {
+            "condition_id": "remove",
+            "target_object": "cart_item_presence_samsung_s24_ultra",
+            "verdict": "ONR",
+            "reason": "condition_mismatch"
+          },
+          {
+            "condition_id": "keep",
+            "target_object": "cart_item_quantity_iphone_16",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "cart-available",
+            "target_object": "cart_heading",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          }
+        ]
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "DELETE_NO_EFFECT",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "ONR",
+    "expected_application": "ONR",
+    "application_observed": "ONR",
+    "audit_verified": true,
+    "fault": {
+      "fault": "DELETE_NO_EFFECT",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "cart_items": {
+        "PHOTO-GALAXY-S24-ULTRA": 1,
+        "PHOTO-IPHONE-16": 1
+      },
+      "visible_rows": [
+        "Điện thoại Samsung Galaxy S24 Ultra",
+        "Điện thoại Apple iPhone 16"
+      ]
+    },
+    "total_with_setup_s": 12.118207700001221,
+    "directory": "verification\\1-GH-06-DELETE_NO_EFFECT-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 1,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 29552,
+    "observations": 2,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "missing_before",
+    "condition_id": "remove",
+    "details": [],
+    "case_id": "GH-06",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 10.1118,
+    "before": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-75",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-11b662e41b4f43c2828226307084b276"
+        },
+        "source_observation_id": "obs-11b662e41b4f43c2828226307084b276"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-76",
+        "value": "/vi/cart"
+      }
+    },
+    "after": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-67",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-db844523718b478aa61caf88ca0a9d36"
+        },
+        "source_observation_id": "obs-db844523718b478aa61caf88ca0a9d36"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-68",
+        "value": "/vi/cart"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "remove-samsung",
+        "verdict": "INCONCLUSIVE",
+        "reason": "missing_before",
+        "condition_id": "remove",
+        "details": []
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "FILTERED",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "INCONCLUSIVE",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "none",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "cart_items": {
+        "PHOTO-IPHONE-16": 1
+      },
+      "visible_rows": [
+        "Điện thoại Apple iPhone 16"
+      ]
+    },
+    "total_with_setup_s": 11.94811970000228,
+    "directory": "verification\\1-GH-06-FILTERED-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 1,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 26593,
+    "observations": 2,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "CRASH",
+    "reason": "defined_fatal_marker",
+    "condition_id": "cart-available",
+    "case_id": "GH-06",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 0.4521,
+    "before": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      },
+      "cart_item_presence_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-74",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-afe903d60537489b98be02e3f2891a2a"
+        },
+        "source_observation_id": "obs-afe903d60537489b98be02e3f2891a2a"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-75",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-afe903d60537489b98be02e3f2891a2a"
+        },
+        "source_observation_id": "obs-afe903d60537489b98be02e3f2891a2a"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-76",
+        "value": "/vi/cart"
+      }
+    },
+    "after": {
+      "application_fatal": {
+        "present": true,
+        "source_id": "n-2",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:application",
+          "complete": true,
+          "observation_id": "obs-9f77b4e3aacd4d0bb1b2ea3efe01f8d6"
+        },
+        "source_observation_id": "obs-9f77b4e3aacd4d0bb1b2ea3efe01f8d6",
+        "value": "Lỗi máy chủ thử nghiệm"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-3",
+        "value": "/vi/cart"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "remove-samsung",
+        "verdict": "CRASH",
+        "reason": "defined_fatal_marker",
+        "condition_id": "cart-available"
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "FATAL_SCREEN",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "CRASH",
+    "expected_application": "CRASH",
+    "application_observed": "CRASH",
+    "audit_verified": true,
+    "fault": {
+      "fault": "FATAL_SCREEN",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "fatal_screen": true
+    },
+    "total_with_setup_s": 2.1909540999986348,
+    "directory": "verification\\1-GH-06-FATAL_SCREEN-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 1,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 15969,
+    "observations": 2,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "GH-06",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 0.6601,
+    "before": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      },
+      "cart_item_presence_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-74",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-7196659add6c4e969cfb82e71f776c13"
+        },
+        "source_observation_id": "obs-7196659add6c4e969cfb82e71f776c13"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-75",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-7196659add6c4e969cfb82e71f776c13"
+        },
+        "source_observation_id": "obs-7196659add6c4e969cfb82e71f776c13"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-76",
+        "value": "/vi/cart"
+      }
+    },
+    "after": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_presence_samsung_s24_ultra": {
+        "present": false,
+        "source_id": "n-66",
+        "visible": false,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-708963345c0449d7a925ffb5ba540cf9"
+        },
+        "source_observation_id": "obs-708963345c0449d7a925ffb5ba540cf9"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-67",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-708963345c0449d7a925ffb5ba540cf9"
+        },
+        "source_observation_id": "obs-708963345c0449d7a925ffb5ba540cf9"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-68",
+        "value": "/vi/cart"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "remove-samsung",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": [
+          {
+            "condition_id": "remove",
+            "target_object": "cart_item_presence_samsung_s24_ultra",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "keep",
+            "target_object": "cart_item_quantity_iphone_16",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "cart-available",
+            "target_object": "cart_heading",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          }
+        ]
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "PAGEERROR_ONLY",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "PASS",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "PAGEERROR_ONLY",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "cart_items": {
+        "PHOTO-IPHONE-16": 1
+      },
+      "visible_rows": [
+        "Điện thoại Apple iPhone 16"
+      ]
+    },
+    "total_with_setup_s": 2.451624900000752,
+    "directory": "verification\\1-GH-06-PAGEERROR_ONLY-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 1,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 27983,
+    "observations": 2,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "CRASH",
+    "reason": "page_crash",
+    "case_id": "GH-06",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 0.3609,
+    "before": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      },
+      "cart_item_presence_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-74",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-7f5e33bbd7c94447bee3a56e1c281f48"
+        },
+        "source_observation_id": "obs-7f5e33bbd7c94447bee3a56e1c281f48"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-75",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-7f5e33bbd7c94447bee3a56e1c281f48"
+        },
+        "source_observation_id": "obs-7f5e33bbd7c94447bee3a56e1c281f48"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-76",
+        "value": "/vi/cart"
+      }
+    },
+    "after": {
+      "cart_heading": {
+        "present": true,
+        "source_id": "n-25",
+        "value": "Giỏ hàng"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      },
+      "cart_item_presence_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-74",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-7f5e33bbd7c94447bee3a56e1c281f48"
+        },
+        "source_observation_id": "obs-7f5e33bbd7c94447bee3a56e1c281f48"
+      },
+      "cart_item_presence_iphone_16": {
+        "present": true,
+        "source_id": "n-75",
+        "visible": true,
+        "proof": {
+          "kind": "presence",
+          "scope": "current_page:cart",
+          "complete": true,
+          "observation_id": "obs-7f5e33bbd7c94447bee3a56e1c281f48"
+        },
+        "source_observation_id": "obs-7f5e33bbd7c94447bee3a56e1c281f48"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-76",
+        "value": "/vi/cart"
+      }
+    },
+    "steps": [],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "CRASH",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "CRASH",
+    "expected_application": "CRASH",
+    "application_observed": "CRASH",
+    "audit_verified": true,
+    "fault": {
+      "fault": "CRASH",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "crash_event": true
+    },
+    "total_with_setup_s": 2.181094999999914,
+    "directory": "verification\\1-GH-06-CRASH-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 1,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 14776,
+    "observations": 1,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "ONR",
+    "reason": "conditions_mismatch",
+    "condition_id": "all-mobile",
+    "details": [
+      {
+        "condition_id": "all-mobile",
+        "target_object": "search_results",
+        "verdict": "ONR",
+        "reason": "condition_mismatch"
+      }
+    ],
+    "case_id": "TK-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 20.9334,
+    "before": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-163",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-3b284ea297624a7aba47c61d4630b42f",
+          "total": 12,
+          "ids": [
+            "http://127.0.0.1:3338/vi/products/demo-b000hdmu9e",
+            "http://127.0.0.1:3338/vi/products/demo-b07sv45hry",
+            "http://127.0.0.1:3338/vi/products/demo-b07v912pbd",
+            "http://127.0.0.1:3338/vi/products/demo-b07v3tf841",
+            "http://127.0.0.1:3338/vi/products/demo-b07v5wyxp5",
+            "http://127.0.0.1:3338/vi/products/demo-b07st25wdg",
+            "http://127.0.0.1:3338/vi/products/demo-b07v843t2d",
+            "http://127.0.0.1:3338/vi/products/demo-b07tlyk7bb",
+            "http://127.0.0.1:3338/vi/products/demo-b07w4kxhfw",
+            "http://127.0.0.1:3338/vi/products/demo-b015x2ni3k",
+            "http://127.0.0.1:3338/vi/products/demo-b074mfygsf",
+            "http://127.0.0.1:3338/vi/products/demo-b07sxc7673"
+          ]
+        },
+        "source_observation_id": "obs-3b284ea297624a7aba47c61d4630b42f",
+        "value": [
+          "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+        ]
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-164",
+        "value": "/vi/products"
+      }
+    },
+    "after": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-163",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-47ec4fd27f2f434e9d74bf07f52f16ca",
+          "total": 12,
+          "ids": [
+            "http://127.0.0.1:3338/vi/products/demo-xiaomi-14-pro",
+            "http://127.0.0.1:3338/vi/products/demo-pixel-8-pro",
+            "http://127.0.0.1:3338/vi/products/demo-galaxy-s23-ultra",
+            "http://127.0.0.1:3338/vi/products/demo-galaxy-s24-ultra",
+            "http://127.0.0.1:3338/vi/products/demo-ipad-mini-6",
+            "http://127.0.0.1:3338/vi/products/demo-iphone-16-pro",
+            "http://127.0.0.1:3338/vi/products/demo-iphone-16",
+            "http://127.0.0.1:3338/vi/products/demo-iphone-15",
+            "http://127.0.0.1:3338/vi/products/demo-b0151jf8zq",
+            "http://127.0.0.1:3338/vi/products/demo-b089mq165z",
+            "http://127.0.0.1:3338/vi/products/demo-b00l21kj20",
+            "http://127.0.0.1:3338/vi/products/demo-b082vpqtcn"
+          ]
+        },
+        "source_observation_id": "obs-47ec4fd27f2f434e9d74bf07f52f16ca",
+        "value": [
+          "Xiaomi Thiết bị di động Điện thoại Xiaomi 14 Pro 14.990.000 ₫ Còn hàng",
+          "Google Thiết bị di động Điện thoại Google Pixel 8 Pro 13.490.000 ₫ Còn hàng",
+          "Samsung Thiết bị di động Điện thoại Samsung Galaxy S23 Ultra 15.990.000 ₫ Còn hàng",
+          "Samsung Thiết bị di động Điện thoại Samsung Galaxy S24 Ultra 19.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Máy tính bảng Apple iPad mini thế hệ 6 9.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Điện thoại Apple iPhone 16 Pro 22.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Điện thoại Apple iPhone 16 17.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Điện thoại Apple iPhone 15 13.990.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Bộ túi, bàn phím không dây và bút máy tính bảng 549.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Cáp USB-C sang Lightning bọc nylon 290.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Bút cảm ứng điện dung 159.000 ₫ Còn hàng",
+          "Amazon Basics Sai danh mục nghiên cứu Cáp USB-A sang Lightning bọc nylon 239.000 ₫ Còn hàng"
+        ]
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-164",
+        "value": "/vi/products"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "filter-mobile",
+        "verdict": "ONR",
+        "reason": "conditions_mismatch",
+        "condition_id": "all-mobile",
+        "details": [
+          {
+            "condition_id": "all-mobile",
+            "target_object": "search_results",
+            "verdict": "ONR",
+            "reason": "condition_mismatch"
+          }
+        ]
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "LAST_ROW_WRONG",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "ONR",
+    "expected_application": "ONR",
+    "application_observed": "ONR",
+    "audit_verified": true,
+    "fault": {
+      "fault": "LAST_ROW_WRONG",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "rows": 12,
+      "wrong_category_indices": [
+        11
+      ]
+    },
+    "total_with_setup_s": 22.773304099999223,
+    "directory": "verification\\1-TK-03-LAST_ROW_WRONG-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 2,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 105383,
+    "observations": 3,
+    "dom_token_max": 0
+  }
+]

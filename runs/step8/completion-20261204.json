@@ -1,0 +1,21 @@
+{
+  "runs": [
+    "20261203T171610367744Z",
+    "20261204T014722943112Z",
+    "20261204T014940087172Z"
+  ],
+  "total_rows": 94,
+  "stages": {
+    "verification": 14,
+    "scripted": 24,
+    "llm": 56
+  },
+  "verification_matches": 14,
+  "verification_total": 14,
+  "supplemental_target_closed_errors": 0,
+  "text_files_scanned": 294,
+  "known_secret_matches": 0,
+  "archive_hashes_valid": true,
+  "same_experiment_configuration": true,
+  "report_source_sha256": "9cfcddc7cfb993943180c58d24233a9b8fa35c1bbb61e4c9136747d34f1a46a6"
+}

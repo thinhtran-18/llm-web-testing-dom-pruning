@@ -1,0 +1,537 @@
+[
+  {
+    "verdict": "ONR",
+    "reason": "conditions_mismatch",
+    "condition_id": "all-mobile",
+    "details": [
+      {
+        "condition_id": "all-mobile",
+        "target_object": "search_results",
+        "verdict": "ONR",
+        "reason": "condition_mismatch"
+      }
+    ],
+    "case_id": "TK-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 20.7863,
+    "before": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-163",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-082affb0ada84c7f81c338408d9caa73",
+          "total": 12,
+          "ids": [
+            "http://127.0.0.1:3338/vi/products/demo-b000hdmu9e",
+            "http://127.0.0.1:3338/vi/products/demo-b07sv45hry",
+            "http://127.0.0.1:3338/vi/products/demo-b07v912pbd",
+            "http://127.0.0.1:3338/vi/products/demo-b07v3tf841",
+            "http://127.0.0.1:3338/vi/products/demo-b07v5wyxp5",
+            "http://127.0.0.1:3338/vi/products/demo-b07st25wdg",
+            "http://127.0.0.1:3338/vi/products/demo-b07v843t2d",
+            "http://127.0.0.1:3338/vi/products/demo-b07tlyk7bb",
+            "http://127.0.0.1:3338/vi/products/demo-b07w4kxhfw",
+            "http://127.0.0.1:3338/vi/products/demo-b015x2ni3k",
+            "http://127.0.0.1:3338/vi/products/demo-b074mfygsf",
+            "http://127.0.0.1:3338/vi/products/demo-b07sxc7673"
+          ]
+        },
+        "source_observation_id": "obs-082affb0ada84c7f81c338408d9caa73",
+        "value": [
+          "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+        ]
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-164",
+        "value": "/vi/products"
+      }
+    },
+    "after": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-66",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-2c590dd7ee184cb9984975565a8bc4a2",
+          "total": 0,
+          "ids": []
+        },
+        "source_observation_id": "obs-2c590dd7ee184cb9984975565a8bc4a2",
+        "value": []
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-67",
+        "value": "/vi/products"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "filter-mobile",
+        "verdict": "ONR",
+        "reason": "conditions_mismatch",
+        "condition_id": "all-mobile",
+        "details": [
+          {
+            "condition_id": "all-mobile",
+            "target_object": "search_results",
+            "verdict": "ONR",
+            "reason": "condition_mismatch"
+          }
+        ]
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "EMPTY_RESULTS",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "ONR",
+    "expected_application": "ONR",
+    "application_observed": "ONR",
+    "audit_verified": true,
+    "fault": {
+      "fault": "EMPTY_RESULTS",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "rows": 0,
+      "wrong_category_indices": []
+    },
+    "total_with_setup_s": 22.54194789999997,
+    "directory": "verification\\1-TK-03-EMPTY_RESULTS-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 2,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 83698,
+    "observations": 3,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "missing_evidence",
+    "condition_id": "all-mobile",
+    "details": [
+      {
+        "condition_id": "all-mobile",
+        "target_object": "search_results",
+        "verdict": "INCONCLUSIVE",
+        "reason": "missing_evidence"
+      }
+    ],
+    "case_id": "TK-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 3,
+    "elapsed_s": 28.9151,
+    "before": {},
+    "after": {},
+    "steps": [
+      {
+        "step_id": "filter-mobile",
+        "verdict": "INCONCLUSIVE",
+        "reason": "missing_evidence",
+        "condition_id": "all-mobile",
+        "details": [
+          {
+            "condition_id": "all-mobile",
+            "target_object": "search_results",
+            "verdict": "INCONCLUSIVE",
+            "reason": "missing_evidence"
+          }
+        ]
+      }
+    ],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "EMPTY_RESULTS",
+    "stage": "llm",
+    "agent": "llm",
+    "repeat": 1,
+    "expected_oracle": "ONR",
+    "expected_application": "ONR",
+    "application_observed": "ONR",
+    "audit_verified": true,
+    "fault": {
+      "fault": "EMPTY_RESULTS",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": false,
+    "audit_details": {
+      "rows": 0,
+      "wrong_category_indices": []
+    },
+    "total_with_setup_s": 30.60484789999998,
+    "directory": "llm\\1-TK-03-EMPTY_RESULTS-task_only",
+    "observed_input_tokens": 12889,
+    "observed_output_tokens": 233,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": 13122,
+    "calls_missing_usage": 0,
+    "dom_tokens_sum": 14576,
+    "dom_bytes_sum": 43397,
+    "observations": 3,
+    "dom_token_max": 5817
+  },
+  {
+    "verdict": "ONR",
+    "reason": "conditions_mismatch",
+    "condition_id": "all-mobile",
+    "details": [
+      {
+        "condition_id": "all-mobile",
+        "target_object": "search_results",
+        "verdict": "ONR",
+        "reason": "condition_mismatch"
+      }
+    ],
+    "case_id": "TK-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 5,
+    "elapsed_s": 28.7335,
+    "before": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-163",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-b7a189295c3440359eb3b37193a7adaf",
+          "total": 12,
+          "ids": [
+            "http://127.0.0.1:3338/vi/products/demo-b000hdmu9e",
+            "http://127.0.0.1:3338/vi/products/demo-b07sv45hry",
+            "http://127.0.0.1:3338/vi/products/demo-b07v912pbd",
+            "http://127.0.0.1:3338/vi/products/demo-b07v3tf841",
+            "http://127.0.0.1:3338/vi/products/demo-b07v5wyxp5",
+            "http://127.0.0.1:3338/vi/products/demo-b07st25wdg",
+            "http://127.0.0.1:3338/vi/products/demo-b07v843t2d",
+            "http://127.0.0.1:3338/vi/products/demo-b07tlyk7bb",
+            "http://127.0.0.1:3338/vi/products/demo-b07w4kxhfw",
+            "http://127.0.0.1:3338/vi/products/demo-b015x2ni3k",
+            "http://127.0.0.1:3338/vi/products/demo-b074mfygsf",
+            "http://127.0.0.1:3338/vi/products/demo-b07sxc7673"
+          ]
+        },
+        "source_observation_id": "obs-b7a189295c3440359eb3b37193a7adaf",
+        "value": [
+          "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+        ]
+      }
+    },
+    "after": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-66",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-73f72668388f4f86b68cfd15b8e9cab5",
+          "total": 0,
+          "ids": []
+        },
+        "source_observation_id": "obs-73f72668388f4f86b68cfd15b8e9cab5",
+        "value": []
+      }
+    },
+    "steps": [
+      {
+        "step_id": "filter-mobile",
+        "verdict": "ONR",
+        "reason": "conditions_mismatch",
+        "condition_id": "all-mobile",
+        "details": [
+          {
+            "condition_id": "all-mobile",
+            "target_object": "search_results",
+            "verdict": "ONR",
+            "reason": "condition_mismatch"
+          }
+        ]
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "EMPTY_RESULTS",
+    "stage": "llm",
+    "agent": "llm",
+    "repeat": 1,
+    "expected_oracle": "ONR",
+    "expected_application": "ONR",
+    "application_observed": "ONR",
+    "audit_verified": true,
+    "fault": {
+      "fault": "EMPTY_RESULTS",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "rows": 0,
+      "wrong_category_indices": []
+    },
+    "total_with_setup_s": 30.4259998,
+    "directory": "llm\\1-TK-03-EMPTY_RESULTS-task_condition",
+    "observed_input_tokens": 10421,
+    "observed_output_tokens": 235,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": 10656,
+    "calls_missing_usage": 0,
+    "dom_tokens_sum": 12383,
+    "dom_bytes_sum": 35619,
+    "observations": 3,
+    "dom_token_max": 4583
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "TK-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 2,
+    "elapsed_s": 1.4748,
+    "before": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-163",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-3d8cdcbc727d45cea5ef99c2bd40b1df",
+          "total": 12,
+          "ids": [
+            "http://127.0.0.1:3338/vi/products/demo-b000hdmu9e",
+            "http://127.0.0.1:3338/vi/products/demo-b07sv45hry",
+            "http://127.0.0.1:3338/vi/products/demo-b07v912pbd",
+            "http://127.0.0.1:3338/vi/products/demo-b07v3tf841",
+            "http://127.0.0.1:3338/vi/products/demo-b07v5wyxp5",
+            "http://127.0.0.1:3338/vi/products/demo-b07st25wdg",
+            "http://127.0.0.1:3338/vi/products/demo-b07v843t2d",
+            "http://127.0.0.1:3338/vi/products/demo-b07tlyk7bb",
+            "http://127.0.0.1:3338/vi/products/demo-b07w4kxhfw",
+            "http://127.0.0.1:3338/vi/products/demo-b015x2ni3k",
+            "http://127.0.0.1:3338/vi/products/demo-b074mfygsf",
+            "http://127.0.0.1:3338/vi/products/demo-b07sxc7673"
+          ]
+        },
+        "source_observation_id": "obs-3d8cdcbc727d45cea5ef99c2bd40b1df",
+        "value": [
+          "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+        ]
+      }
+    },
+    "after": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-163",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-3d8cdcbc727d45cea5ef99c2bd40b1df",
+          "total": 12,
+          "ids": [
+            "http://127.0.0.1:3338/vi/products/demo-b000hdmu9e",
+            "http://127.0.0.1:3338/vi/products/demo-b07sv45hry",
+            "http://127.0.0.1:3338/vi/products/demo-b07v912pbd",
+            "http://127.0.0.1:3338/vi/products/demo-b07v3tf841",
+            "http://127.0.0.1:3338/vi/products/demo-b07v5wyxp5",
+            "http://127.0.0.1:3338/vi/products/demo-b07st25wdg",
+            "http://127.0.0.1:3338/vi/products/demo-b07v843t2d",
+            "http://127.0.0.1:3338/vi/products/demo-b07tlyk7bb",
+            "http://127.0.0.1:3338/vi/products/demo-b07w4kxhfw",
+            "http://127.0.0.1:3338/vi/products/demo-b015x2ni3k",
+            "http://127.0.0.1:3338/vi/products/demo-b074mfygsf",
+            "http://127.0.0.1:3338/vi/products/demo-b07sxc7673"
+          ]
+        },
+        "source_observation_id": "obs-3d8cdcbc727d45cea5ef99c2bd40b1df",
+        "value": [
+          "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+        ]
+      }
+    },
+    "steps": [],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "EMPTY_RESULTS",
+    "stage": "llm",
+    "agent": "llm",
+    "repeat": 2,
+    "expected_oracle": "ONR",
+    "expected_application": "ONR",
+    "application_observed": null,
+    "audit_verified": false,
+    "fault": {
+      "fault": "EMPTY_RESULTS",
+      "injected": false,
+      "primary_requested": false
+    },
+    "matches_expected": false,
+    "audit_details": {
+      "reason": "primary_action_not_requested"
+    },
+    "total_with_setup_s": 3.126531699999987,
+    "directory": "llm\\2-TK-03-EMPTY_RESULTS-task_condition",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 1,
+    "dom_tokens_sum": 4563,
+    "dom_bytes_sum": 12854,
+    "observations": 1,
+    "dom_token_max": 4563
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "missing_evidence",
+    "condition_id": "all-mobile",
+    "details": [
+      {
+        "condition_id": "all-mobile",
+        "target_object": "search_results",
+        "verdict": "INCONCLUSIVE",
+        "reason": "missing_evidence"
+      }
+    ],
+    "case_id": "TK-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 3,
+    "elapsed_s": 29.7923,
+    "before": {},
+    "after": {},
+    "steps": [
+      {
+        "step_id": "filter-mobile",
+        "verdict": "INCONCLUSIVE",
+        "reason": "missing_evidence",
+        "condition_id": "all-mobile",
+        "details": [
+          {
+            "condition_id": "all-mobile",
+            "target_object": "search_results",
+            "verdict": "INCONCLUSIVE",
+            "reason": "missing_evidence"
+          }
+        ]
+      }
+    ],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "EMPTY_RESULTS",
+    "stage": "llm",
+    "agent": "llm",
+    "repeat": 2,
+    "expected_oracle": "ONR",
+    "expected_application": "ONR",
+    "application_observed": "ONR",
+    "audit_verified": true,
+    "fault": {
+      "fault": "EMPTY_RESULTS",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": false,
+    "audit_details": {
+      "rows": 0,
+      "wrong_category_indices": []
+    },
+    "total_with_setup_s": 31.49356309999996,
+    "directory": "llm\\2-TK-03-EMPTY_RESULTS-task_only",
+    "observed_input_tokens": 12893,
+    "observed_output_tokens": 238,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": 13131,
+    "calls_missing_usage": 0,
+    "dom_tokens_sum": 14576,
+    "dom_bytes_sum": 43397,
+    "observations": 3,
+    "dom_token_max": 5817
+  }
+]

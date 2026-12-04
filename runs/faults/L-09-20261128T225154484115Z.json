@@ -1,0 +1,31 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "evidence_dir": "D:\\Bao_112026\\llm-web-testing-dom-pruning\\runs\\faults\\L-09-20261128T225154484115Z",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "destination": "/vi/account",
+        "url": "http://127.0.0.1:3338/vi/account"
+      },
+      "screenshot": "1.png"
+    },
+    {
+      "variant": "L-09",
+      "observation": {
+        "destination": "/vi/cart",
+        "url": "http://127.0.0.1:3338/vi/cart"
+      },
+      "screenshot": "2.png"
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "destination": "/vi/account",
+        "url": "http://127.0.0.1:3338/vi/account"
+      },
+      "screenshot": "3.png"
+    }
+  ]
+}

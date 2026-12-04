@@ -1,0 +1,17 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "infrastructure_error",
+  "case_id": "TK-03",
+  "decisions": 2,
+  "decision_attempts": 2,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 20.8302,
+  "before": {},
+  "after": {},
+  "steps": [],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

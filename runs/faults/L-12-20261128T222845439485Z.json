@@ -1,0 +1,24 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi/orders/cmx0zf487007p9o24ksidja1q"
+      }
+    },
+    {
+      "variant": "L-12",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi"
+      }
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi/orders/cmx0zf8zc008p9o243ggbpm10"
+      }
+    }
+  ]
+}

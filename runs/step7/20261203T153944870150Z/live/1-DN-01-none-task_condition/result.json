@@ -1,0 +1,29 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "observation_timeout",
+  "case_id": "DN-01",
+  "decisions": 3,
+  "decision_attempts": 3,
+  "generate_calls": 3,
+  "count_calls": 3,
+  "elapsed_s": 25.3344,
+  "before": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-18",
+      "value": "/vi/sign-in"
+    }
+  },
+  "after": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-18",
+      "value": "/vi/sign-in"
+    }
+  },
+  "steps": [],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

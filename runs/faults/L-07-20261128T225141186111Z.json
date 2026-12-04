@@ -1,0 +1,31 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "evidence_dir": "D:\\Bao_112026\\llm-web-testing-dom-pruning\\runs\\faults\\L-07-20261128T225141186111Z",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "expected": 58000000,
+        "displayed": 58000000
+      },
+      "screenshot": "1.png"
+    },
+    {
+      "variant": "L-07",
+      "observation": {
+        "expected": 58000000,
+        "displayed": 40010000
+      },
+      "screenshot": "2.png"
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "expected": 58000000,
+        "displayed": 58000000
+      },
+      "screenshot": "3.png"
+    }
+  ]
+}

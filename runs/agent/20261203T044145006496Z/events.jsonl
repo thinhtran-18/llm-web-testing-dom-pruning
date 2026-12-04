@@ -1,0 +1,1 @@
+{"event": "case_finished", "result": {"case_id": "GH-02", "verdict": "INCONCLUSIVE", "reason": "setup_error", "error_type": "RuntimeError", "decisions": 0, "agent": "llm", "variant": "L-02"}}

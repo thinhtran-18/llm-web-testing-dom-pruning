@@ -1,0 +1,24 @@
+[
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 1,
+    "elapsed_s": 1.1521,
+    "before": {},
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "agent": "llm",
+    "variant": "L-11",
+    "trace_status": "encrypted_local",
+    "fault_injected": false,
+    "pilot_valid": false
+  }
+]

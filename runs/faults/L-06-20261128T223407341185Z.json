@@ -1,0 +1,30 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "quantity": 2,
+        "line_before": "19.990.000 ₫",
+        "line_after": "39.980.000 ₫"
+      }
+    },
+    {
+      "variant": "L-06",
+      "observation": {
+        "quantity": 2,
+        "line_before": "19.990.000 ₫",
+        "line_after": "19.990.000 ₫"
+      }
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "quantity": 2,
+        "line_before": "19.990.000 ₫",
+        "line_after": "39.980.000 ₫"
+      }
+    }
+  ]
+}

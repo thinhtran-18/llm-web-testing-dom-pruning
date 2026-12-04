@@ -1,0 +1,27 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi/orders/cmx0zk72p00fo9o249zc5as7x",
+        "test_order_cancelled": true
+      }
+    },
+    {
+      "variant": "L-12",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi",
+        "test_order_cancelled": true
+      }
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "url": "http://127.0.0.1:3338/vi/orders/cmx0zkc1s00gu9o245835ml2d",
+        "test_order_cancelled": true
+      }
+    }
+  ]
+}

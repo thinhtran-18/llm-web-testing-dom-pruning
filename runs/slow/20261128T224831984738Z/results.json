@@ -1,0 +1,41 @@
+[
+  {
+    "case_id": "CH-01",
+    "verdict": "PASS",
+    "delay_seconds": 4,
+    "elapsed_seconds": 5.246,
+    "deadline_seconds": 10,
+    "observation": {
+      "cart_before": {},
+      "cart_after": {
+        "PHOTO-GALAXY-S24-ULTRA": 1
+      },
+      "signal": "Đã thêm"
+    }
+  },
+  {
+    "case_id": "CH-02",
+    "verdict": "PASS",
+    "delay_seconds": 4,
+    "elapsed_seconds": 5.348,
+    "deadline_seconds": 20,
+    "observation": {
+      "query": "Samsung",
+      "first_result": "Điện thoại Samsung Galaxy S23 Ultra",
+      "url": "http://127.0.0.1:3338/vi/products?q=Samsung"
+    }
+  },
+  {
+    "case_id": "CH-03",
+    "verdict": "PASS",
+    "delay_seconds": 4,
+    "elapsed_seconds": 4.411,
+    "deadline_seconds": 20,
+    "observation": {
+      "url": "http://127.0.0.1:3338/vi/orders/cmx104zpj00km9o24u241sqpm",
+      "order_id": "cmx104zpj00km9o24u241sqpm",
+      "intermediate": "Đang xử lý đơn hàng…",
+      "test_order_cancelled": true
+    }
+  }
+]

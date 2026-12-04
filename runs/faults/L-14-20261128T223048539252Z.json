@@ -1,0 +1,27 @@
+{
+  "base_url": "http://127.0.0.1:3338",
+  "method": "browser_fault_injection",
+  "results": [
+    {
+      "variant": "normal",
+      "observation": {
+        "screen": "product",
+        "message": "Đã thêm"
+      }
+    },
+    {
+      "variant": "L-14",
+      "observation": {
+        "screen": "blank",
+        "interactive_elements": 0
+      }
+    },
+    {
+      "variant": "normal",
+      "observation": {
+        "screen": "product",
+        "message": "Đã thêm"
+      }
+    }
+  ]
+}

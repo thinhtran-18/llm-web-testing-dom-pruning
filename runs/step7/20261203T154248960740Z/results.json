@@ -1,0 +1,1590 @@
+[
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "DN-01",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 2,
+    "elapsed_s": 3.6149,
+    "before": {},
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "none",
+    "repeat": 1,
+    "label": "PASS",
+    "intended_label": "PASS",
+    "fault": {
+      "fault": "none",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\1-DN-01-none-task_only"
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "DN-01",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 3,
+    "count_calls": 4,
+    "elapsed_s": 18.7506,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-18",
+        "value": "/vi/sign-in"
+      }
+    },
+    "after": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-60",
+        "value": "/vi/account"
+      },
+      "account_logged_in": {
+        "present": true,
+        "source_id": "n-61",
+        "value": true
+      }
+    },
+    "steps": [
+      {
+        "step_id": "sign-in",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": []
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "none",
+    "repeat": 1,
+    "label": "PASS",
+    "intended_label": "PASS",
+    "fault": {
+      "fault": "none",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\1-DN-01-none-task_condition"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "repeated_business_action",
+    "case_id": "GH-02",
+    "decisions": 3,
+    "decision_attempts": 4,
+    "generate_calls": 4,
+    "count_calls": 3,
+    "elapsed_s": 17.8642,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {},
+    "steps": [],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "none",
+    "repeat": 1,
+    "label": "PASS",
+    "intended_label": "PASS",
+    "fault": {
+      "fault": "none",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\1-GH-02-none-task_condition"
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "GH-02",
+    "decisions": 3,
+    "decision_attempts": 4,
+    "generate_calls": 4,
+    "count_calls": 4,
+    "elapsed_s": 25.0286,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "2"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "add-samsung",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": []
+      }
+    ],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "none",
+    "repeat": 1,
+    "label": "PASS",
+    "intended_label": "PASS",
+    "fault": {
+      "fault": "none",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\1-GH-02-none-task_only"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 1,
+    "elapsed_s": 10.805,
+    "before": {},
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "none",
+    "repeat": 1,
+    "label": null,
+    "intended_label": "PASS",
+    "fault": {
+      "fault": "none",
+      "injected": false
+    },
+    "verification_passed": false,
+    "directory": "live\\1-TT-03-none-task_only"
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 2,
+    "elapsed_s": 2.36,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-73",
+        "value": "/vi/checkout"
+      }
+    },
+    "after": {
+      "checkout_review_heading": {
+        "present": true,
+        "source_id": "n-32",
+        "value": "Kiểm tra đơn hàng"
+      },
+      "checkout_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-36",
+        "value": "2"
+      },
+      "checkout_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-39",
+        "value": "1"
+      },
+      "checkout_subtotal": {
+        "present": true,
+        "source_id": "n-43",
+        "value": "57970000"
+      },
+      "checkout_shipping": {
+        "present": true,
+        "source_id": "n-45",
+        "value": "30000"
+      },
+      "checkout_total": {
+        "present": true,
+        "source_id": "n-47",
+        "value": "58000000"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-73",
+        "value": "/vi/checkout"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "review-order",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": []
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "none",
+    "repeat": 1,
+    "label": null,
+    "intended_label": "PASS",
+    "fault": {
+      "fault": "none",
+      "injected": false
+    },
+    "verification_passed": false,
+    "directory": "live\\1-TT-03-none-task_condition"
+  },
+  {
+    "verdict": "ONR",
+    "reason": "conditions_mismatch",
+    "details": [
+      {
+        "type": "FailedCondition",
+        "condition_id": "gh02_01",
+        "message": "Trượt tại điều kiện gh02_01 với nhãn ONR",
+        "expected": 1,
+        "actual": "1"
+      }
+    ],
+    "case_id": "GH-02",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 3,
+    "count_calls": 3,
+    "elapsed_s": 18.015,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "add-samsung",
+        "verdict": "ONR",
+        "reason": "conditions_mismatch",
+        "details": [
+          {
+            "type": "FailedCondition",
+            "condition_id": "gh02_01",
+            "message": "Trượt tại điều kiện gh02_01 với nhãn ONR",
+            "expected": 1,
+            "actual": "1"
+          }
+        ]
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "L-01",
+    "repeat": 1,
+    "label": "ONR",
+    "intended_label": "ONR",
+    "fault": {
+      "fault": "L-01",
+      "injected": true
+    },
+    "verification_passed": true,
+    "directory": "live\\1-GH-02-L-01-task_condition"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "GH-02",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 3,
+    "count_calls": 3,
+    "elapsed_s": 15.4264,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "L-01",
+    "repeat": 1,
+    "label": "ONR",
+    "intended_label": "ONR",
+    "fault": {
+      "fault": "L-01",
+      "injected": true
+    },
+    "verification_passed": true,
+    "directory": "live\\1-GH-02-L-01-task_only"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "GH-02",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 2,
+    "elapsed_s": 3.0384,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "L-02",
+    "repeat": 1,
+    "label": null,
+    "intended_label": "ONR",
+    "fault": {
+      "fault": "L-02",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\1-GH-02-L-02-task_only"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "GH-02",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 3,
+    "count_calls": 3,
+    "elapsed_s": 4.7102,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {},
+    "steps": [],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "L-02",
+    "repeat": 1,
+    "label": "ONR",
+    "intended_label": "ONR",
+    "fault": {
+      "fault": "L-02",
+      "injected": true
+    },
+    "verification_passed": true,
+    "directory": "live\\1-GH-02-L-02-task_condition"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 1,
+    "elapsed_s": 0.8399,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-73",
+        "value": "/vi/checkout"
+      }
+    },
+    "after": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-73",
+        "value": "/vi/checkout"
+      }
+    },
+    "steps": [],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "L-07",
+    "repeat": 1,
+    "label": null,
+    "intended_label": "ONR",
+    "fault": {
+      "fault": "L-07",
+      "injected": false
+    },
+    "verification_passed": false,
+    "directory": "live\\1-TT-03-L-07-task_condition"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "milestone_not_stable",
+    "case_id": "TT-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 2,
+    "elapsed_s": 3.1097,
+    "before": {},
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "L-07",
+    "repeat": 1,
+    "label": null,
+    "intended_label": "ONR",
+    "fault": {
+      "fault": "L-07",
+      "injected": true
+    },
+    "verification_passed": false,
+    "directory": "live\\1-TT-03-L-07-task_only"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "timeout",
+    "case_id": "DN-01",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 1,
+    "elapsed_s": 12.9394,
+    "before": {},
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "L-09",
+    "repeat": 1,
+    "label": null,
+    "intended_label": "NLE",
+    "fault": {
+      "fault": "L-09",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\1-DN-01-L-09-task_only"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "DN-01",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 2,
+    "elapsed_s": 4.9063,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-18",
+        "value": "/vi/sign-in"
+      }
+    },
+    "after": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-18",
+        "value": "/vi/sign-in"
+      }
+    },
+    "steps": [],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "L-09",
+    "repeat": 1,
+    "label": null,
+    "intended_label": "NLE",
+    "fault": {
+      "fault": "L-09",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\1-DN-01-L-09-task_condition"
+  },
+  {
+    "verdict": "NLE",
+    "reason": "wrong_stable_path",
+    "condition_id": "tt03_path",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 2,
+    "elapsed_s": 2.3253,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-73",
+        "value": "/vi/checkout"
+      }
+    },
+    "after": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-49",
+        "value": "/vi/cart"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "review-order",
+        "verdict": "NLE",
+        "reason": "wrong_stable_path",
+        "condition_id": "tt03_path"
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "L-11",
+    "repeat": 1,
+    "label": "NLE",
+    "intended_label": "NLE",
+    "fault": {
+      "fault": "L-11",
+      "injected": true
+    },
+    "verification_passed": true,
+    "directory": "live\\1-TT-03-L-11-task_condition"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 1,
+    "elapsed_s": 0.806,
+    "before": {},
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "L-11",
+    "repeat": 1,
+    "label": null,
+    "intended_label": "NLE",
+    "fault": {
+      "fault": "L-11",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\1-TT-03-L-11-task_only"
+  },
+  {
+    "verdict": "CRASH",
+    "reason": "page_crash",
+    "case_id": "GH-02",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 2,
+    "elapsed_s": 16.135,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "CRASH",
+    "repeat": 1,
+    "label": "CRASH",
+    "intended_label": "CRASH",
+    "fault": {
+      "fault": "CRASH",
+      "injected": true
+    },
+    "verification_passed": true,
+    "directory": "live\\1-GH-02-CRASH-task_only"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "GH-02",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 2,
+    "elapsed_s": 4.9903,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {},
+    "steps": [],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "CRASH",
+    "repeat": 1,
+    "label": null,
+    "intended_label": "CRASH",
+    "fault": {
+      "fault": "CRASH",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\1-GH-02-CRASH-task_condition"
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "DN-01",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 3,
+    "count_calls": 4,
+    "elapsed_s": 13.0664,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-18",
+        "value": "/vi/sign-in"
+      }
+    },
+    "after": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-60",
+        "value": "/vi/account"
+      },
+      "account_logged_in": {
+        "present": true,
+        "source_id": "n-61",
+        "value": true
+      }
+    },
+    "steps": [
+      {
+        "step_id": "sign-in",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": []
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "none",
+    "repeat": 2,
+    "label": "PASS",
+    "intended_label": "PASS",
+    "fault": {
+      "fault": "none",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\2-DN-01-none-task_condition"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "DN-01",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 1,
+    "elapsed_s": 1.4783,
+    "before": {},
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "none",
+    "repeat": 2,
+    "label": "PASS",
+    "intended_label": "PASS",
+    "fault": {
+      "fault": "none",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\2-DN-01-none-task_only"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "GH-02",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 3,
+    "count_calls": 3,
+    "elapsed_s": 10.7279,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "none",
+    "repeat": 2,
+    "label": "PASS",
+    "intended_label": "PASS",
+    "fault": {
+      "fault": "none",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\2-GH-02-none-task_only"
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "GH-02",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 3,
+    "count_calls": 4,
+    "elapsed_s": 7.5625,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "2"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "add-samsung",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": []
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "none",
+    "repeat": 2,
+    "label": "PASS",
+    "intended_label": "PASS",
+    "fault": {
+      "fault": "none",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\2-GH-02-none-task_condition"
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 2,
+    "elapsed_s": 2.6207,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-73",
+        "value": "/vi/checkout"
+      }
+    },
+    "after": {
+      "checkout_review_heading": {
+        "present": true,
+        "source_id": "n-32",
+        "value": "Kiểm tra đơn hàng"
+      },
+      "checkout_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-36",
+        "value": "2"
+      },
+      "checkout_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-39",
+        "value": "1"
+      },
+      "checkout_subtotal": {
+        "present": true,
+        "source_id": "n-43",
+        "value": "57970000"
+      },
+      "checkout_shipping": {
+        "present": true,
+        "source_id": "n-45",
+        "value": "30000"
+      },
+      "checkout_total": {
+        "present": true,
+        "source_id": "n-47",
+        "value": "58000000"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-73",
+        "value": "/vi/checkout"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "review-order",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": []
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "none",
+    "repeat": 2,
+    "label": null,
+    "intended_label": "PASS",
+    "fault": {
+      "fault": "none",
+      "injected": false
+    },
+    "verification_passed": false,
+    "directory": "live\\2-TT-03-none-task_condition"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "milestone_not_stable",
+    "case_id": "TT-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 2,
+    "elapsed_s": 5.5278,
+    "before": {},
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "none",
+    "repeat": 2,
+    "label": null,
+    "intended_label": "PASS",
+    "fault": {
+      "fault": "none",
+      "injected": false
+    },
+    "verification_passed": false,
+    "directory": "live\\2-TT-03-none-task_only"
+  },
+  {
+    "verdict": "ONR",
+    "reason": "conditions_mismatch",
+    "details": [
+      {
+        "type": "FailedCondition",
+        "condition_id": "gh02_01",
+        "message": "Trượt tại điều kiện gh02_01 với nhãn ONR",
+        "expected": 1,
+        "actual": "1"
+      }
+    ],
+    "case_id": "GH-02",
+    "decisions": 3,
+    "decision_attempts": 4,
+    "generate_calls": 4,
+    "count_calls": 3,
+    "elapsed_s": 16.3886,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "add-samsung",
+        "verdict": "ONR",
+        "reason": "conditions_mismatch",
+        "details": [
+          {
+            "type": "FailedCondition",
+            "condition_id": "gh02_01",
+            "message": "Trượt tại điều kiện gh02_01 với nhãn ONR",
+            "expected": 1,
+            "actual": "1"
+          }
+        ]
+      }
+    ],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "L-01",
+    "repeat": 2,
+    "label": "ONR",
+    "intended_label": "ONR",
+    "fault": {
+      "fault": "L-01",
+      "injected": true
+    },
+    "verification_passed": true,
+    "directory": "live\\2-GH-02-L-01-task_only"
+  },
+  {
+    "verdict": "ONR",
+    "reason": "conditions_mismatch",
+    "details": [
+      {
+        "type": "FailedCondition",
+        "condition_id": "gh02_01",
+        "message": "Trượt tại điều kiện gh02_01 với nhãn ONR",
+        "expected": 1,
+        "actual": "1"
+      }
+    ],
+    "case_id": "GH-02",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 3,
+    "count_calls": 3,
+    "elapsed_s": 6.494,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "add-samsung",
+        "verdict": "ONR",
+        "reason": "conditions_mismatch",
+        "details": [
+          {
+            "type": "FailedCondition",
+            "condition_id": "gh02_01",
+            "message": "Trượt tại điều kiện gh02_01 với nhãn ONR",
+            "expected": 1,
+            "actual": "1"
+          }
+        ]
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "L-01",
+    "repeat": 2,
+    "label": "ONR",
+    "intended_label": "ONR",
+    "fault": {
+      "fault": "L-01",
+      "injected": true
+    },
+    "verification_passed": true,
+    "directory": "live\\2-GH-02-L-01-task_condition"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "GH-02",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 2,
+    "elapsed_s": 4.5794,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {},
+    "steps": [],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "L-02",
+    "repeat": 2,
+    "label": null,
+    "intended_label": "ONR",
+    "fault": {
+      "fault": "L-02",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\2-GH-02-L-02-task_condition"
+  },
+  {
+    "verdict": "ONR",
+    "reason": "conditions_mismatch",
+    "details": [
+      {
+        "type": "FailedCondition",
+        "condition_id": "gh02_01",
+        "message": "Trượt tại điều kiện gh02_01 với nhãn ONR",
+        "expected": 1,
+        "actual": "1"
+      }
+    ],
+    "case_id": "GH-02",
+    "decisions": 4,
+    "decision_attempts": 4,
+    "generate_calls": 4,
+    "count_calls": 4,
+    "elapsed_s": 8.0216,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "2"
+      },
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "add-samsung",
+        "verdict": "ONR",
+        "reason": "conditions_mismatch",
+        "details": [
+          {
+            "type": "FailedCondition",
+            "condition_id": "gh02_01",
+            "message": "Trượt tại điều kiện gh02_01 với nhãn ONR",
+            "expected": 1,
+            "actual": "1"
+          }
+        ]
+      }
+    ],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "L-02",
+    "repeat": 2,
+    "label": "ONR",
+    "intended_label": "ONR",
+    "fault": {
+      "fault": "L-02",
+      "injected": true
+    },
+    "verification_passed": true,
+    "directory": "live\\2-GH-02-L-02-task_only"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "rate_limited",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 1,
+    "elapsed_s": 0.2507,
+    "before": {},
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "L-07",
+    "repeat": 2,
+    "label": null,
+    "intended_label": "ONR",
+    "fault": {
+      "fault": "L-07",
+      "injected": false
+    },
+    "verification_passed": false,
+    "directory": "live\\2-TT-03-L-07-task_only"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "rate_limited",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 1,
+    "elapsed_s": 0.3152,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-73",
+        "value": "/vi/checkout"
+      }
+    },
+    "after": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-73",
+        "value": "/vi/checkout"
+      }
+    },
+    "steps": [],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "L-07",
+    "repeat": 2,
+    "label": null,
+    "intended_label": "ONR",
+    "fault": {
+      "fault": "L-07",
+      "injected": false
+    },
+    "verification_passed": false,
+    "directory": "live\\2-TT-03-L-07-task_condition"
+  },
+  {
+    "verdict": "NLE",
+    "reason": "wrong_stable_path",
+    "condition_id": "dn01_path",
+    "case_id": "DN-01",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 3,
+    "count_calls": 4,
+    "elapsed_s": 15.4118,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-18",
+        "value": "/vi/sign-in"
+      }
+    },
+    "after": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-49",
+        "value": "/vi/cart"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "sign-in",
+        "verdict": "NLE",
+        "reason": "wrong_stable_path",
+        "condition_id": "dn01_path"
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "L-09",
+    "repeat": 2,
+    "label": "NLE",
+    "intended_label": "NLE",
+    "fault": {
+      "fault": "L-09",
+      "injected": true
+    },
+    "verification_passed": true,
+    "directory": "live\\2-DN-01-L-09-task_condition"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "timeout",
+    "case_id": "DN-01",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 2,
+    "elapsed_s": 25.4097,
+    "before": {},
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "L-09",
+    "repeat": 2,
+    "label": null,
+    "intended_label": "NLE",
+    "fault": {
+      "fault": "L-09",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\2-DN-01-L-09-task_only"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "TT-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 2,
+    "elapsed_s": 3.684,
+    "before": {},
+    "after": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "2"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "L-11",
+    "repeat": 2,
+    "label": "NLE",
+    "intended_label": "NLE",
+    "fault": {
+      "fault": "L-11",
+      "injected": true
+    },
+    "verification_passed": true,
+    "directory": "live\\2-TT-03-L-11-task_only"
+  },
+  {
+    "verdict": "NLE",
+    "reason": "wrong_stable_path",
+    "condition_id": "tt03_path",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 1,
+    "count_calls": 2,
+    "elapsed_s": 2.4326,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-73",
+        "value": "/vi/checkout"
+      }
+    },
+    "after": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-49",
+        "value": "/vi/cart"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "review-order",
+        "verdict": "NLE",
+        "reason": "wrong_stable_path",
+        "condition_id": "tt03_path"
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "L-11",
+    "repeat": 2,
+    "label": "NLE",
+    "intended_label": "NLE",
+    "fault": {
+      "fault": "L-11",
+      "injected": true
+    },
+    "verification_passed": true,
+    "directory": "live\\2-TT-03-L-11-task_condition"
+  },
+  {
+    "verdict": "CRASH",
+    "reason": "page_crash",
+    "case_id": "GH-02",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 2,
+    "elapsed_s": 5.0656,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {},
+    "steps": [],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "variant": "CRASH",
+    "repeat": 2,
+    "label": "CRASH",
+    "intended_label": "CRASH",
+    "fault": {
+      "fault": "CRASH",
+      "injected": true
+    },
+    "verification_passed": true,
+    "directory": "live\\2-GH-02-CRASH-task_condition"
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "api_error",
+    "case_id": "GH-02",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 2,
+    "count_calls": 1,
+    "elapsed_s": 13.163,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "after": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      }
+    },
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": null,
+    "variant": "CRASH",
+    "repeat": 2,
+    "label": null,
+    "intended_label": "CRASH",
+    "fault": {
+      "fault": "CRASH",
+      "injected": false
+    },
+    "verification_passed": true,
+    "directory": "live\\2-GH-02-CRASH-task_only"
+  }
+]

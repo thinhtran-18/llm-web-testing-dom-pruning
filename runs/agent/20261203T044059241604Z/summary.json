@@ -1,0 +1,41 @@
+[
+  {
+    "verdict": "NLE",
+    "reason": "wrong_stable_path",
+    "condition_id": "dn01_path",
+    "case_id": "DN-01",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 2.1183,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-18",
+        "value": "/vi/sign-in"
+      }
+    },
+    "after": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-49",
+        "value": "/vi/cart"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "sign-in",
+        "verdict": "NLE",
+        "reason": "wrong_stable_path",
+        "condition_id": "dn01_path"
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "agent": "scripted",
+    "variant": "L-09"
+  }
+]

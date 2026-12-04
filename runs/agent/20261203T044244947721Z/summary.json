@@ -1,0 +1,43 @@
+[
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "repeated_business_action",
+    "case_id": "GH-02",
+    "decisions": 3,
+    "decision_attempts": 3,
+    "generate_calls": 3,
+    "count_calls": 3,
+    "elapsed_s": 4.8498,
+    "before": {
+      "cart_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-30",
+        "value": "1"
+      },
+      "cart_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-38",
+        "value": "1"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-74",
+        "value": "/vi/cart"
+      }
+    },
+    "after": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-84",
+        "value": "/vi/products/demo-galaxy-s24-ultra"
+      }
+    },
+    "steps": [],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "gemini-3.5-flash-lite",
+    "resolved_model": "gemini-3.5-flash-lite",
+    "agent": "llm",
+    "variant": "L-02"
+  }
+]

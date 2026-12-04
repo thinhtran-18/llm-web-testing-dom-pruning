@@ -1,0 +1,39 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "premature_finish",
+  "case_id": "GH-02",
+  "decisions": 1,
+  "decision_attempts": 2,
+  "generate_calls": 2,
+  "count_calls": 1,
+  "elapsed_s": 1.9555,
+  "before": {
+    "cart_item_quantity_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-30",
+      "value": "1"
+    },
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "1"
+    }
+  },
+  "after": {
+    "cart_item_quantity_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-30",
+      "value": "1"
+    },
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "1"
+    }
+  },
+  "steps": [],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

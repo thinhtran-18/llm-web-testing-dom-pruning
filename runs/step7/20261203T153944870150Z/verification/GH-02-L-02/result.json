@@ -1,0 +1,73 @@
+{
+  "verdict": "ONR",
+  "reason": "conditions_mismatch",
+  "details": [
+    {
+      "type": "FailedCondition",
+      "condition_id": "gh02_01",
+      "message": "Trượt tại điều kiện gh02_01 với nhãn ONR",
+      "expected": 1,
+      "actual": "1"
+    }
+  ],
+  "case_id": "GH-02",
+  "decisions": 3,
+  "decision_attempts": 3,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 1.814,
+  "before": {
+    "cart_item_quantity_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-30",
+      "value": "1"
+    },
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "1"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-74",
+      "value": "/vi/cart"
+    }
+  },
+  "after": {
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-30",
+      "value": "2"
+    },
+    "cart_item_quantity_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "1"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-74",
+      "value": "/vi/cart"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "add-samsung",
+      "verdict": "ONR",
+      "reason": "conditions_mismatch",
+      "details": [
+        {
+          "type": "FailedCondition",
+          "condition_id": "gh02_01",
+          "message": "Trượt tại điều kiện gh02_01 với nhãn ONR",
+          "expected": 1,
+          "actual": "1"
+        }
+      ]
+    }
+  ],
+  "mode": "integration",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

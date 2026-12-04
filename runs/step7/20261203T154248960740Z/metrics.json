@@ -1,0 +1,42 @@
+{
+  "task_only": {
+    "runs": 18,
+    "scored_runs": 9,
+    "fault_recall": 0.6,
+    "false_alarm_rate": 0.0,
+    "fault_type_accuracy": 0.6,
+    "conclusion_rate": 0.2222222222222222,
+    "verdicts": {
+      "INCONCLUSIVE": 14,
+      "PASS": 1,
+      "CRASH": 1,
+      "ONR": 2
+    },
+    "inconclusive_reasons": {
+      "api_error": 9,
+      "milestone_not_stable": 2,
+      "timeout": 2,
+      "rate_limited": 1
+    }
+  },
+  "task_condition": {
+    "runs": 18,
+    "scored_runs": 11,
+    "fault_recall": 0.8571428571428571,
+    "false_alarm_rate": 0.0,
+    "fault_type_accuracy": 0.8571428571428571,
+    "conclusion_rate": 0.6111111111111112,
+    "verdicts": {
+      "PASS": 5,
+      "INCONCLUSIVE": 7,
+      "ONR": 2,
+      "NLE": 3,
+      "CRASH": 1
+    },
+    "inconclusive_reasons": {
+      "repeated_business_action": 1,
+      "api_error": 5,
+      "rate_limited": 1
+    }
+  }
+}
