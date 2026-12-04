@@ -36,7 +36,7 @@ llm-web-testing-dom-pruning/
 └── runs/                       # Log, ảnh và báo cáo cục bộ theo mã đợt
 ```
 
-`runs/` và `.local/` không nằm trong Git. Nhật ký dài trước khi rút gọn được lưu tại `.local/archive-documentation-20261204/thinh_gd_1+2.md`. Các tên `run_step...` và phiếu đối soát là đường dẫn kỹ thuật đang được mã, kiểm thử hoặc manifest lịch sử sử dụng; cần lập kế hoạch tương thích trước khi đổi.
+Bộ dữ liệu `runs/` đã được bàn giao trên GitHub qua PR #9; các lượt chạy mới vẫn bị bỏ qua cho đến khi được chọn bổ sung. `.local/` không nằm trong Git. Nhật ký dài trước khi rút gọn được lưu tại `.local/archive-documentation-20261204/thinh_gd_1+2.md`. Các tên `run_step...` và phiếu đối soát là đường dẫn kỹ thuật đang được mã, kiểm thử hoặc manifest lịch sử sử dụng; cần lập kế hoạch tương thích trước khi đổi.
 
 ## Quy trình tổng quát
 
@@ -72,13 +72,13 @@ Kiểm PASS, lỗi, thiếu bằng chứng, crash, trang lỗi và danh sách; l
 Chuẩn hóa 130 lượt, 58 cặp A/B, 42 cặp đủ nhãn theo báo cáo; giữ nhãn tự động, chưa xác minh và chạy lại riêng. Quy tắc tách U_clean khỏi FP, tách phát hiện lỗi khỏi đúng loại, có tử/mẫu và N/A. **Vân và Mai** cần chốt quy tắc; **Trang** xem các nhãn cần xác minh.
 
 ### 10. Chuẩn bị nghiệm thu
-Ngày 04/12 chạy lại 239 kiểm thử qua dòng lệnh, tất cả đạt. Phân tích lại 130 lượt/58 cặp, năm bảng dữ liệu khớp bản cũ; đã lập danh mục, mẫu bảng và biên bản. Đây là kiểm tra trên máy hiện tại. Gói dựng môi trường sạch, trình diễn mới, xác minh độc lập và chữ ký vẫn chưa xong; xem [biên bản](bien-ban-nghiem-thu-giai-doan-1-2.md) và [kế hoạch nghiệm thu](ke-hoach-nghiem-thu-giai-doan-1-2.md).
+Ngày 04/12 chạy lại 239 kiểm thử qua dòng lệnh, tất cả đạt. Phân tích lại 130 lượt/58 cặp, năm bảng dữ liệu khớp bản cũ; đã lập danh mục, mẫu bảng và biên bản. Đây là kiểm tra trên máy hiện tại. Dữ liệu `runs/` đã được đưa lên GitHub và đã tái lập phân tích; dựng AuraMart sạch, trình diễn mới và chữ ký vẫn chưa xong. Mai đã xác nhận phần Oracle qua PR #8, đã hợp nhất; xem [biên bản](bien-ban-nghiem-thu-giai-doan-1-2.md) và [kế hoạch nghiệm thu](ke-hoach-nghiem-thu-giai-doan-1-2.md).
 
 ## Việc nhóm cần làm tiếp
 
 - **Trang:** đối chiếu inventory 22/25 ca, xác minh từng biến thể và ghi nguồn bằng chứng.
 - **Huy:** kiểm ánh xạ, bốn chế độ DOM và bằng chứng cùng snapshot.
-- **Mai:** kiểm quy tắc Oracle và các trường hợp thiếu bằng chứng/crash.
+- **Mai:** đã xác nhận kiểm thử và demo Oracle trong PR #8 đã hợp nhất; còn kiểm lại trên AuraMart khi môi trường sẵn sàng.
 - **Vân:** rà mẫu bảng, xác nhận phép tính từ log thật, chốt số lần lặp; ba lần/ca mới là đề xuất thử ban đầu.
 - **Thịnh:** đóng gói bản mã/ứng dụng/fixture đúng phiên bản và dữ liệu được phép chia sẻ, hướng dẫn dựng môi trường sạch, tổ chức người khác chạy lại và ghi quyết định nghiệm thu.
 

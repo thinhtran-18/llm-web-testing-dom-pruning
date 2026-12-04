@@ -70,7 +70,7 @@ python -m venv .venv
 - `python run_demo.py` mở demo Oracle trên TodoMVC công khai; đây là demo độc lập, không phải lượt Agent A/B.
 - `.\.venv\Scripts\python.exe -X utf8 run_agent.py --help` liệt kê tùy chọn chạy Agent; `-X utf8` giúp hiển thị tiếng Việt trên Windows. Để thực hiện ca AuraMart cần nhận và dựng đúng phiên bản ứng dụng, cơ sở dữ liệu, fixture và tài khoản thử từ nhóm. Chế độ LLM còn cần cấu hình khóa Gemini riêng và kết nối dịch vụ; không lưu khóa vào repo.
 - `run_step7.py` và `run_step8.py` phục vụ đo token và kiểm Oracle trên AuraMart đã chuẩn bị. Xem [báo cáo đo token](docs/bao-cao-do-token-dom.md) và [báo cáo Oracle](docs/bao-cao-kiem-tra-oracle.md) để hiểu cấu hình, phạm vi và các lượt thử.
-- `run_step9.py` phân tích lại log đã có, không gọi Gemini hay mở ứng dụng. Cần đúng các thư mục nguồn trong `SOURCES` và phiên bản tệp phù hợp; các thư mục nguồn đã được bàn giao trong `runs/`. Nếu thiếu nguồn hoặc phiên bản không khớp, lệnh sẽ dừng. Xem [báo cáo đối soát](docs/bao-cao-doi-soat-va-chi-so.md). Từ gốc repo, chạy `.\.venv\Scripts\python.exe -X utf8 run_step9.py`; khi thành công, chương trình in đường dẫn báo cáo, `records: 130`, `pairs: 58`, `unpaired: 0` và `source_inputs_unchanged: true`. Lượt phân tích mới được tạo riêng; dữ liệu cũ không bị ghi đè.
+- `run_step9.py` phân tích lại log đã có, không gọi Gemini hay mở ứng dụng. Cần đúng các thư mục nguồn trong `SOURCES` và phiên bản tệp phù hợp; các thư mục nguồn đã được bàn giao trong `runs/`. Nếu thiếu nguồn hoặc phiên bản không khớp, lệnh sẽ dừng. Xem [báo cáo đối soát](docs/bao-cao-doi-soat-va-chi-so.md). Từ gốc repo, chạy `.\.venv\Scripts\python.exe -X utf8 run_step9.py`; khi thành công, chương trình in đường dẫn báo cáo, `records: 130`, `pairs: 58`, `unpaired: 0` và `source_inputs_unchanged: true`. Lượt phân tích mới được tạo riêng; dữ liệu cũ không bị ghi đè. Manifest lịch sử ghi 147 đầu vào, gồm một tài liệu Vân ngoài repo tại Downloads; nếu máy không có tài liệu này, manifest mới ghi 146 đầu vào. Đã kiểm tra năm bảng kết quả vẫn khớp; muốn đối chiếu đủ 147 nguồn cần nhận thêm đúng tài liệu gốc.
 
 Gói dựng môi trường sạch và việc người khác tái lập toàn bộ pipeline vẫn đang chờ nghiệm thu. Không chia sẻ mật khẩu, API key, cookie, phiên đăng nhập hoặc trace riêng tư qua Git.
 
@@ -90,7 +90,7 @@ Token DOM, số byte DOM và usage API là các số liệu khác nhau. Bộ đ�
 | Nguyễn Thị Cẩm Vân | Đối chứng, thực nghiệm và phân tích |
 | Trang | Ca kiểm thử, biến thể lỗi và xác minh nhãn |
 
-Xem [đặc tả giai đoạn 1](docs/giai-doan-1.md), [phiếu xác minh dành cho Trang](docs/trang_xac_minh_giai_doan_2.md) và [kế hoạch nghiệm thu](docs/ke-hoach-nghiem-thu-giai-doan-1-2.md). Các ô xác nhận đang chờ người phụ trách trực tiếp kiểm tra và ký.
+Xem [đặc tả giai đoạn 1](docs/giai-doan-1.md), [phiếu xác minh dành cho Trang](docs/trang_xac_minh_giai_doan_2.md) và [kế hoạch nghiệm thu](docs/ke-hoach-nghiem-thu-giai-doan-1-2.md). Các xác nhận được ghi theo phạm vi thực tế: Mai đã xác nhận kiểm thử và demo Oracle trong [PR #8](https://github.com/thinhtran-18/llm-web-testing-dom-pruning/pull/8), đã hợp nhất; các phần xác minh còn lại xem trong biên bản.
 
 Tạo nhánh công việc từ `main`, mở pull request kèm kiểm tra đã chạy; trưởng nhóm rà soát trước khi merge.
 

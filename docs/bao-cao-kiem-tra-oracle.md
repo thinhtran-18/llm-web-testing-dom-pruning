@@ -216,4 +216,4 @@ Cần AuraMart cục bộ đã sẵn sàng ở cổng 3338, fixture/tài khoản
 .\.venv\Scripts\python.exe report_step8.py runs/step8/<ma-luot>
 ```
 
-Mỗi lần chạy tạo thư mục mới, không ghi đè lượt trước. Thư mục `.local` và log/ảnh chưa được push lên GitHub; nhóm cần chia sẻ bằng cách đã kiểm dữ liệu nhạy cảm.
+Mỗi lần chạy tạo thư mục mới, không ghi đè lượt trước. Cập nhật bàn giao: log/ảnh trong bộ `runs/` đã được đưa lên GitHub qua PR #9; `.local/`, tài khoản và phiên đăng nhập vẫn được giữ riêng.

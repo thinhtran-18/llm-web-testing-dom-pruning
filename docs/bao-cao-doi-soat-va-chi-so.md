@@ -129,4 +129,4 @@ Không thay hàm summarize cũ của bước 7 hoặc viết đè báo cáo cũ:
 .\.venv\Scripts\python.exe -m unittest discover -s tests
 ```
 
-Lệnh tạo thư mục phân tích mới, không gọi mô hình hoặc mở ứng dụng thử. Để chạy ở máy khác cần có đúng các nguồn được liệt kê trong `SOURCES`; thiếu nguồn hoặc sai hash thì dừng thay vì tự lấy dữ liệu khác. Thời điểm này thay đổi còn cục bộ, chưa commit/push GitHub.
+Lệnh tạo thư mục phân tích mới, không gọi mô hình hoặc mở ứng dụng thử. Để chạy ở máy khác cần có đúng các nguồn được liệt kê trong `SOURCES`; thiếu nguồn hoặc sai hash thì dừng thay vì tự lấy dữ liệu khác. Cập nhật bàn giao: mã và dữ liệu nguồn trong `runs/` đã được đưa lên GitHub; lần phân tích ban đầu vẫn ghi một tài liệu ngoài repo tại Downloads trong manifest. Các bảng tính lại được từ dữ liệu đã bàn giao; không tự coi xác nhận của thành viên là đã hoàn tất.

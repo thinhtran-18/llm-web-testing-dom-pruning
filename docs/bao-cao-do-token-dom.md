@@ -110,7 +110,7 @@ Các lượt A chưa kết luận: 9 lỗi API, 2 chưa xác nhận mốc ổn �
 - [Xác minh bổ sung 9/9](../runs/step7/20261203T154940843772Z/verification.json)
 - [Ảnh TT-03: hai dòng đúng, tổng 58.000.000 đồng; thông tin giao hàng đã che](../runs/step7/20261203T154940843772Z/verification/TT-03-none/final.png)
 
-Đã kiểm 140 tệp văn bản kết quả/bằng chứng của hai lượt chính, không thấy giá trị API key, email hoặc mật khẩu thử đã biết. Kiểm này không thay thế việc rà ảnh; đã xem ảnh TT-03 để kiểm bằng chứng và vùng che. Ảnh/log và khóa tiếp tục lưu ở máy, chưa push GitHub.
+Đã kiểm 140 tệp văn bản kết quả/bằng chứng của hai lượt chính, không thấy giá trị API key, email hoặc mật khẩu thử đã biết. Kiểm này không thay thế việc rà ảnh; đã xem ảnh TT-03 để kiểm bằng chứng và vùng che. Cập nhật bàn giao: ảnh/log của bộ `runs/` đã được đưa lên GitHub qua PR #9; khóa vẫn giữ ở máy.
 
 ## Công việc tiếp theo của toàn dự án
 
