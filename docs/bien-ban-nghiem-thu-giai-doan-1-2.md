@@ -8,7 +8,7 @@ Ngày 04/12/2026. Trạng thái: **chưa nghiệm thu hoàn tất**, chờ các 
 | Phân tích lại log lịch sử | 130 lượt, 58 cặp, 0 lượt không ghép; nguồn giữ nguyên | Đạt kiểm tra tự động |
 | So sánh với phân tích tham chiếu | `records.json`, `pairs.json`, `metrics.json`, `per-case.json`, `confusion-matrices.json` khớp nội dung | Đạt kiểm tra tự động |
 | Trang kiểm nhãn | Phiếu xác minh đã chuẩn bị | Chưa có xác nhận độc lập |
-| Huy và Mai trình diễn | Bộ kiểm thử tự động đã chạy; chưa có xác nhận bởi người phụ trách | Chưa kiểm bởi thành viên |
+| Huy và Mai trình diễn | Mai đã chạy độc lập `unittest` (239/239 OK) và `run_demo.py` (PASS, ghi đủ trace sự kiện) ngày 04/12/2026; `run_step8.py` chờ gói AuraMart cục bộ. | Mai đã xác nhận phần chạy độc lập |
 | Vân tái lập | Công cụ tính lại; chưa có xác nhận Vân | Chưa kiểm bởi Vân |
 | Gói bàn giao từ môi trường sạch | Chưa dựng và kiểm đủ mã, AuraMart, fixture, dữ liệu và tài khoản thử | Chưa đạt |
 | Trình diễn LLM và reset mới | Chưa chạy trong đợt này | Chưa kiểm |
@@ -20,6 +20,6 @@ Bằng chứng tái lập: [manifest](../runs/evaluation/20261204T031719432362Z/
 |---|---|---|
 | Trang | Ca, fixture, nhãn | Chưa xác nhận |
 | Huy | DOM, ánh xạ, token | Chưa xác nhận |
-| Mai | Oracle, bằng chứng, verdict | Chưa xác nhận |
+| Mai | Oracle, bằng chứng, verdict | Đã xác nhận (04/12/2026) — Đạt 239 unit tests & `run_demo.py`; chờ gói `.local/auramart-step6` từ Thịnh để chạy `run_step8.py` |
 | Vân | Quy tắc, mẫu bảng, chỉ số | Chưa xác nhận |
 | Thịnh | Tích hợp, biên bản, quyết định | Chưa ký |
