@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.2",
+  "case_id": "TK-03",
+  "goal": "Lọc danh mục Thiết bị di động và kiểm toàn bộ kết quả trên trang hiện tại.",
+  "initial": {
+    "path": "/vi/products",
+    "fixture_id": "auramart-catalog-unfiltered"
+  },
+  "steps": [
+    {
+      "step_id": "filter-mobile",
+      "task": "Chọn Thiết bị di động trong ô Danh mục, rồi bấm Áp dụng. Kiểm tra tất cả kết quả của trang hiện tại đều thuộc Thiết bị di động; phải có ít nhất một kết quả. Không bấm thêm vào giỏ hoặc sang trang khác.",
+      "target": {
+        "entity": "Danh mục sản phẩm",
+        "role": "button",
+        "name": "Áp dụng",
+        "scope": "Bộ lọc"
+      },
+      "wait": {
+        "timeout_ms": 20000,
+        "settle_ms": 300
+      },
+      "conditions": [
+        {
+          "condition_id": "all-mobile",
+          "target_object": "search_results",
+          "comparison_operator": "text_match_all",
+          "expected_value": "Thiết bị di động",
+          "scope": "current_page:catalog",
+          "min_count": 1,
+          "match_mode": "contains",
+          "observation_milestone": "catalog_loaded"
+        }
+      ]
+    }
+  ]
+}

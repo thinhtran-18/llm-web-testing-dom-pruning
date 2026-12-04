@@ -1,0 +1,3 @@
+# Môi trường Agent bước 6; thư viện kiểm tra/trình duyệt dùng chung.
+-r requirements-dev.txt
+google-genai==3.6.1

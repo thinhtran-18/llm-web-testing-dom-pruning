@@ -47,7 +47,12 @@ def run_demo() -> None:
                 "observation_milestone": "wait_for_dom_change"
             }
         ]
-        final_label = oracle.evaluate_conditions(conditions_sample)
+        before = {".todo-count strong": {"present": True, "value": "0"}}
+        after = {
+            ".todo-list li label": {"present": True, "value": page.locator(".todo-list li label").inner_text()},
+            ".todo-count strong": {"present": True, "value": page.locator(".todo-count strong").inner_text()},
+        }
+        final_label = oracle.evaluate_conditions(conditions_sample, before=before, after=after, action_ok=True)
         print(f"Kết luận chung của ca 2 điều kiện: {final_label}")
 
         print("Nhật ký sự kiện trang:", oracle.get_traces())

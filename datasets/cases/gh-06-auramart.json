@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.2",
+  "case_id": "GH-06",
+  "goal": "Xóa Samsung khỏi giỏ và giữ nguyên iPhone.",
+  "initial": {
+    "path": "/vi/cart",
+    "fixture_id": "auramart-samsung-iphone-one-each"
+  },
+  "steps": [
+    {
+      "step_id": "remove-samsung",
+      "task": "Trong giỏ hàng, bấm Xóa ở đúng dòng Điện thoại Samsung Galaxy S24 Ultra. Kiểm tra Samsung biến mất, iPhone vẫn còn số lượng 1. Không xóa iPhone hoặc sửa số lượng.",
+      "target": {
+        "entity": "Samsung Galaxy S24 Ultra",
+        "role": "button",
+        "name": "Xóa",
+        "scope": "Điện thoại Samsung Galaxy S24 Ultra"
+      },
+      "wait": {
+        "timeout_ms": 10000,
+        "settle_ms": 200
+      },
+      "conditions": [
+        {
+          "condition_id": "remove",
+          "target_object": "cart_item_presence_samsung_s24_ultra",
+          "comparison_operator": "is_absent",
+          "expected_value": false,
+          "initial_present": true,
+          "observation_milestone": "cart_stable",
+          "scope": "current_page:cart"
+        },
+        {
+          "condition_id": "keep",
+          "target_object": "cart_item_quantity_iphone_16",
+          "comparison_operator": "text_equals",
+          "expected_value": "1",
+          "initial_value": "1",
+          "observation_milestone": "cart_stable"
+        },
+        {
+          "condition_id": "cart-available",
+          "target_object": "cart_heading",
+          "comparison_operator": "ui_available",
+          "expected_value": "Giỏ hàng",
+          "fatal_markers": [
+            "Lỗi máy chủ thử nghiệm"
+          ],
+          "observation_milestone": "cart_stable"
+        }
+      ]
+    }
+  ]
+}
