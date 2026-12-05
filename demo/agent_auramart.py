@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import Error, TimeoutError
 
 from demo.auramart_gh02 import IPHONE, SAMSUNG
+from src.webtest.runner.environment import normalize_origin
 
 
 _CART_PATH = "/api/cart?locale=vi"
@@ -19,17 +20,11 @@ _FAULTS = {"none", "L-01", "L-02", "L-07", "L-09", "L-11", "CRASH"}
 
 
 def _local_origin(origin):
-    """Chuẩn hóa origin HTTP cục bộ và từ chối mọi đường dẫn hoặc thông tin xác thực."""
-    parsed = urlsplit(origin)
-    try:
-        port = parsed.port
-    except ValueError as error:
-        raise ValueError("Origin AuraMart có cổng không hợp lệ.") from error
-    if (parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost"}
-            or parsed.username is not None or parsed.path not in {"", "/"}
-            or parsed.query or parsed.fragment or port == 0):
-        raise ValueError("Chỉ dùng origin HTTP AuraMart cục bộ.")
-    return f"http://{parsed.hostname}" + (f":{port}" if port not in {None, 80} else "")
+    """Chấp nhận HTTPS online hoặc HTTP loopback, không chứa thông tin xác thực."""
+    normalized = normalize_origin(origin)
+    if normalized.startswith('https://') and normalized != 'https://aura-mart-seven.vercel.app':
+        raise ValueError('unsupported_online_origin')
+    return normalized
 
 
 def authenticate_local(context, origin, login):

@@ -29,6 +29,7 @@ from webtest.runner.loop import run_case, is_business_action
 from webtest.runner.logging import RunLogger
 from webtest.runner.oracle_adapter import evaluate_step
 from webtest.runner.security import load_api_key, redact
+from webtest.runner.environment import normalize_origin
 
 # Tên biến thể và đáp án chỉ dành cho harness; không đưa vào prompt Agent.
 SCENARIOS = [('DN-01', 'none', 'PASS'), ('GH-02', 'none', 'PASS'), ('TT-03', 'none', 'PASS'),
@@ -38,6 +39,24 @@ SCENARIOS = [('DN-01', 'none', 'PASS'), ('GH-02', 'none', 'PASS'), ('TT-03', 'no
              ('GH-06', 'CRASH', 'CRASH'), ('TK-03', 'LAST_ROW_WRONG', 'ONR'),
              ('TK-03', 'EMPTY_RESULTS', 'ONR')]
 MODES = ('task_only', 'task_condition')
+
+
+def online_options(args):
+    """Chỉ chạy một kịch bản online đã được giới hạn rõ với phiên riêng."""
+    origin = normalize_origin(args.base_url)
+    online = origin.startswith('https://')
+    if online and (origin != 'https://aura-mart-seven.vercel.app' or not args.storage_state or args.scenario not in {
+        'GH-02:none', 'GH-06:none', 'GH-06:DELETE_NO_EFFECT', 'GH-06:FILTERED',
+        'TK-03:none', 'TK-03:LAST_ROW_WRONG', 'TK-03:EMPTY_RESULTS'}):
+        raise ValueError('online_requires_session_and_supported_scenario')
+    return origin, online
+
+
+def gemini_http_options():
+    """Dùng v1beta để hỗ trợ model alias như gemini-flash-latest."""
+    from google.genai import types
+    return types.HttpOptions(api_version='v1beta', timeout=15000,
+                             retry_options=types.HttpRetryOptions(attempts=1))
 
 
 class AuditController:
@@ -123,21 +142,28 @@ def main():
     parser.add_argument('--repetitions', type=int, default=2)
     parser.add_argument('--headless', action='store_true')
     parser.add_argument('--scenario', help='Chạy một ca/biến thể, ví dụ GH-06:none.')
+    parser.add_argument('--base-url', default='http://127.0.0.1:3338')
+    parser.add_argument('--storage-state', help='Tệp phiên đăng nhập thử được lưu riêng.')
+    parser.add_argument('--model', default='gemini-3.5-flash-lite', help='Tên model Gemini dùng cho lượt LLM.')
     args = parser.parse_args()
     if args.repetitions < 1:
         parser.error('repetitions must be positive')
     scenarios = [s for s in SCENARIOS if args.scenario is None or f'{s[0]}:{s[1]}' == args.scenario]
     if not scenarios:
         parser.error('unknown scenario')
-    runtime, origin = ROOT / '.local/auramart-step6', 'http://127.0.0.1:3338'
-    login = json.loads((runtime / 'auramart-research-login.json').read_text('utf-8'))
+    runtime = ROOT / '.local/auramart-step6'
+    origin, online = online_options(args)
+    login = {} if online else json.loads((runtime / 'auramart-research-login.json').read_text('utf-8'))
+    state_file = Path(args.storage_state) if online else runtime / 'auramart-research-state.json'
+    if online and not state_file.is_file():
+        raise ValueError('online_session_not_found')
     key = load_api_key() if args.agent != 'scripted' else None
     if args.agent != 'scripted' and not key:
         raise ValueError('api_key_unavailable')
     secrets = tuple(v for v in (key, login.get('email'), login.get('password')) if v)
     out = ROOT / 'runs/step8' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     out.mkdir(parents=True)
-    config = {'model': 'gemini-3.5-flash-lite', 'prompt_version': LLMAgent.prompt_version,
+    config = {'model': args.model, 'prompt_version': LLMAgent.prompt_version,
               'byte_limit': 100000, 'dom_token_budget': 6000, 'max_calls': 8, 'max_decisions': 15,
               'case_timeout_s': 100, 'repetitions': args.repetitions,
               'versions': {name: version(name) for name in ('playwright', 'google-genai')},
@@ -152,15 +178,15 @@ def main():
               'scenarios': scenarios, 'order': 'AB/BA alternating, reverse for repeat2',
               'trace': 'not recorded; screenshots masked'}
     app = runtime / 'app'
-    config['app_source_sha256'] = {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest()
+    config['target_environment'] = 'online' if online else 'local'
+    config['base_url'] = origin
+    config['app_source_sha256'] = None if online else {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest()
                                   for p in (app / 'src').rglob('*') if p.suffix in {'.ts', '.tsx'}}
     from playwright.sync_api import sync_playwright
     client = None
     if key:
         from google import genai
-        from google.genai import types
-        client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=15000,
-                              retry_options=types.HttpRetryOptions(attempts=1)))
+        client = genai.Client(api_key=key, http_options=gemini_http_options())
     rows = []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=args.headless)
@@ -182,7 +208,7 @@ def main():
                     for mode in order:
                         directory = out / stage / f'{repeat + 1}-{case_id}-{variant}-{mode}'
                         logger = RunLogger(directory, secrets=secrets)
-                        state = runtime / 'auramart-research-state.json'
+                        state = state_file
                         context = browser.new_context(**({'storage_state': str(state)}
                                     if case_id != 'DN-01' and state.exists() else {}))
                         context.route('**/*', lambda route: guard_navigation(route, origin))
@@ -192,7 +218,11 @@ def main():
                         started = time.monotonic()
                         phase = 'authentication'
                         try:
-                            if case_id != 'DN-01' and ensure_user_session(context, origin, login, authenticate_local):
+                            if online:
+                                status = context.request.get(origin + '/api/cart?locale=vi').status
+                                if status != 200:
+                                    raise RuntimeError(f'online_session_check_http_{status}')
+                            elif case_id != 'DN-01' and ensure_user_session(context, origin, login, authenticate_local):
                                 context.storage_state(path=str(state))
                             phase = 'fixture'
                             fixture = prepare(context, page, origin, case_id)
