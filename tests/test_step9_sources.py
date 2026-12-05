@@ -3,11 +3,41 @@
 from pathlib import Path
 import tempfile
 import unittest
-from run_step9 import InputReader, contained, pair_records, compatible_reference, scheduled_inventory, finalize_manifest
+from run_step9 import InputReader, contained, pair_records, compatible_reference, scheduled_inventory, finalize_manifest, read_sources, check_cohort
 
 
 class SourceTests(unittest.TestCase):
     """Giữ nguồn nguyên vẹn và liên kết A/B đúng phiên bản."""
+
+    def test_source_manifest_is_read_and_validated(self):
+        import json
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name) / 'sources.json'
+            source = {'path': 'runs/step8/example', 'adapter': 'step8', 'cohort': 'online', 'planned': {'verification': 1}}
+            path.write_text(json.dumps([source]), encoding='utf-8')
+            reader = InputReader()
+            self.assertEqual(read_sources(reader, path), [source])
+            self.assertEqual(len(reader.files), 1)
+            path.write_text(json.dumps([{**source, 'path': '../outside'}]), encoding='utf-8')
+            with self.assertRaises(ValueError):
+                read_sources(InputReader(), path)
+
+    def test_online_unknown_revision_is_not_a_comparable_pair(self):
+        common = {'cohort': 'online', 'run_id': 'run', 'stage': 'llm', 'case_id': 'GH-06',
+                  'variant': 'none', 'repeat': 1, 'application_label': 'PASS',
+                  'configuration_signature': 'same', 'revision_controlled': False}
+        a = {**common, 'mode': 'task_only', 'attempt_id': 'a'}
+        b = {**common, 'mode': 'task_condition', 'attempt_id': 'b'}
+        pairs, _ = pair_records([a, b])
+        self.assertFalse(pairs[0]['label_comparable'])
+        self.assertEqual(pairs[0]['reason'], 'deployment_revision_uncontrolled')
+
+    def test_unverified_online_runs_cannot_share_aggregate_cohort(self):
+        cohorts = {}
+        online = {'target_environment': 'online', 'base_url': 'https://aura-mart-seven.vercel.app'}
+        check_cohort(cohorts, 'shared', online, 'run1')
+        with self.assertRaisesRegex(ValueError, 'cohort_environment_mismatch'):
+            check_cohort(cohorts, 'shared', online, 'run2')
 
     def test_detects_input_change(self):
         """Hash đầu vào phải phát hiện sửa tệp sau khi đọc."""
@@ -32,6 +62,12 @@ class SourceTests(unittest.TestCase):
         ref = {'app_source_sha256': {'x': '1'}, 'files_sha256': {'demo/fixture.py': 'new'}}
         with self.assertRaisesRegex(ValueError, 'fixture_version'):
             compatible_reference(base, ref)
+
+    def test_unknown_online_revision_cannot_validate_external_reference(self):
+        config = {'target_environment': 'online', 'base_url': 'https://aura-mart-seven.vercel.app',
+                  'app_source_sha256': None, 'files_sha256': {}}
+        with self.assertRaisesRegex(ValueError, 'reference_app_version_unverified'):
+            compatible_reference(config, dict(config))
 
     def test_pair_requires_same_configuration(self):
         """Không ghép A phiên bản cũ với B mới hoặc lấy lượt khác bù vào."""

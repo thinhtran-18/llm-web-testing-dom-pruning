@@ -1,0 +1,338 @@
+[
+  {
+    "verdict": "ONR",
+    "reason": "conditions_mismatch",
+    "condition_id": "all-mobile",
+    "details": [
+      {
+        "condition_id": "all-mobile",
+        "target_object": "search_results",
+        "verdict": "ONR",
+        "reason": "condition_mismatch"
+      }
+    ],
+    "case_id": "TK-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 20.8768,
+    "before": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-168",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-c1577352059142469b6a06b38ca7bcce",
+          "total": 12,
+          "ids": [
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b000hdmu9e",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07sv45hry",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v912pbd",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v3tf841",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v5wyxp5",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07st25wdg",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v843t2d",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07tlyk7bb",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07w4kxhfw",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b015x2ni3k",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b074mfygsf",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07sxc7673"
+          ]
+        },
+        "source_observation_id": "obs-c1577352059142469b6a06b38ca7bcce",
+        "value": [
+          "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+        ]
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-169",
+        "value": "/vi/products"
+      }
+    },
+    "after": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-71",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-36d103bc408e43009a47c9ffea6dc6e5",
+          "total": 0,
+          "ids": []
+        },
+        "source_observation_id": "obs-36d103bc408e43009a47c9ffea6dc6e5",
+        "value": []
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-72",
+        "value": "/vi/products"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "filter-mobile",
+        "verdict": "ONR",
+        "reason": "conditions_mismatch",
+        "condition_id": "all-mobile",
+        "details": [
+          {
+            "condition_id": "all-mobile",
+            "target_object": "search_results",
+            "verdict": "ONR",
+            "reason": "condition_mismatch"
+          }
+        ]
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "EMPTY_RESULTS",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "ONR",
+    "expected_application": "ONR",
+    "application_observed": "ONR",
+    "audit_verified": true,
+    "fault": {
+      "fault": "EMPTY_RESULTS",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "rows": 0,
+      "wrong_category_indices": []
+    },
+    "total_with_setup_s": 21.99703530000079,
+    "directory": "verification\\1-TK-03-EMPTY_RESULTS-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 2,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 88434,
+    "observations": 3,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "missing_evidence",
+    "condition_id": "all-mobile",
+    "details": [
+      {
+        "condition_id": "all-mobile",
+        "target_object": "search_results",
+        "verdict": "INCONCLUSIVE",
+        "reason": "missing_evidence"
+      }
+    ],
+    "case_id": "TK-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 20.6741,
+    "before": {},
+    "after": {},
+    "steps": [
+      {
+        "step_id": "filter-mobile",
+        "verdict": "INCONCLUSIVE",
+        "reason": "missing_evidence",
+        "condition_id": "all-mobile",
+        "details": [
+          {
+            "condition_id": "all-mobile",
+            "target_object": "search_results",
+            "verdict": "INCONCLUSIVE",
+            "reason": "missing_evidence"
+          }
+        ]
+      }
+    ],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "EMPTY_RESULTS",
+    "stage": "scripted",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "ONR",
+    "expected_application": "ONR",
+    "application_observed": "ONR",
+    "audit_verified": true,
+    "fault": {
+      "fault": "EMPTY_RESULTS",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": false,
+    "audit_details": {
+      "rows": 0,
+      "wrong_category_indices": []
+    },
+    "total_with_setup_s": 21.6002840000001,
+    "directory": "scripted\\1-TK-03-EMPTY_RESULTS-task_only",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 2,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 46436,
+    "observations": 3,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "ONR",
+    "reason": "conditions_mismatch",
+    "condition_id": "all-mobile",
+    "details": [
+      {
+        "condition_id": "all-mobile",
+        "target_object": "search_results",
+        "verdict": "ONR",
+        "reason": "condition_mismatch"
+      }
+    ],
+    "case_id": "TK-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 20.6071,
+    "before": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-167",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-cafcb9f4616f423798d642864f4b4007",
+          "total": 12,
+          "ids": [
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b000hdmu9e",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07sv45hry",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v912pbd",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v3tf841",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v5wyxp5",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07st25wdg",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v843t2d",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07tlyk7bb",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07w4kxhfw",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b015x2ni3k",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b074mfygsf",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07sxc7673"
+          ]
+        },
+        "source_observation_id": "obs-cafcb9f4616f423798d642864f4b4007",
+        "value": [
+          "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+        ]
+      }
+    },
+    "after": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-71",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-81044c946c0744e1950e2cf9c89139ac",
+          "total": 0,
+          "ids": []
+        },
+        "source_observation_id": "obs-81044c946c0744e1950e2cf9c89139ac",
+        "value": []
+      }
+    },
+    "steps": [
+      {
+        "step_id": "filter-mobile",
+        "verdict": "ONR",
+        "reason": "conditions_mismatch",
+        "condition_id": "all-mobile",
+        "details": [
+          {
+            "condition_id": "all-mobile",
+            "target_object": "search_results",
+            "verdict": "ONR",
+            "reason": "condition_mismatch"
+          }
+        ]
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "EMPTY_RESULTS",
+    "stage": "scripted",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "ONR",
+    "expected_application": "ONR",
+    "application_observed": "ONR",
+    "audit_verified": true,
+    "fault": {
+      "fault": "EMPTY_RESULTS",
+      "injected": true,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "rows": 0,
+      "wrong_category_indices": []
+    },
+    "total_with_setup_s": 21.526340500000515,
+    "directory": "scripted\\1-TK-03-EMPTY_RESULTS-task_condition",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 2,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 56606,
+    "observations": 3,
+    "dom_token_max": 0
+  }
+]

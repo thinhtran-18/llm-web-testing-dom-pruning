@@ -1,0 +1,17 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "api_error",
+  "case_id": "GH-06",
+  "decisions": 0,
+  "decision_attempts": 0,
+  "generate_calls": 0,
+  "count_calls": 1,
+  "elapsed_s": 0.1662,
+  "before": {},
+  "after": {},
+  "steps": [],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-flash-latest",
+  "resolved_model": null
+}

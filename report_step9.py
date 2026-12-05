@@ -91,7 +91,7 @@ def export_report(out, records, manifest, pairs, unpaired):
                 writer.writerow({'attempt_id': row['attempt_id'], **unit})
     lines = ['# Bước 9 — đối soát nhãn và tính chỉ số', '',
              'Phân tích hồi cứu step9-v1. Giữ nguyên dữ liệu và verdict gốc. Nhãn AUTO_OBSERVED/AUTO_REFERENCE do công cụ xác minh; chưa có xác nhận độc lập của thành viên.', '',
-             f"Có {len(records)} attempt, {len(pairs)} cặp A/B cùng cấu hình; {sum(p['label_comparable'] for p in pairs)} cặp có cùng nhãn đã xác minh. Không coi số attempt là số ca độc lập.", '',
+             f"Có {len(records)} attempt, {len(pairs)} cặp A/B cùng cấu hình đã ghi; {sum(p['label_comparable'] for p in pairs)} cặp đủ điều kiện so sánh nhãn. Cặp online chưa xác minh phiên bản deployment không thuộc tập so sánh. Không coi số attempt là số ca độc lập.", '',
              'Nhãn sạch tham chiếu chỉ được cấp khi có nguồn độc lập và fixture đã chuẩn bị. Vì vậy API lỗi sau chuẩn bị vẫn có thể là U_clean, không làm mất mẫu số bản chuẩn. Nhãn lỗi tham chiếu cần thêm xác nhận lỗi đã được kích hoạt. Bất đồng về lỗi thật giữ riêng; không suy nhãn từ verdict.', '',
              '## Bảng chỉ số theo tập dữ liệu và nhóm chạy', '',
              '| Nhóm | Lượt | Nhãn hợp lệ | TP | FP | FN | U_clean | Recall lỗi xác minh | FPR toàn bản chuẩn | Có kết luận |',

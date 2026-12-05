@@ -1,0 +1,135 @@
+{
+  "verdict": "ONR",
+  "reason": "conditions_mismatch",
+  "condition_id": "all-mobile",
+  "details": [
+    {
+      "condition_id": "all-mobile",
+      "target_object": "search_results",
+      "verdict": "ONR",
+      "reason": "condition_mismatch"
+    }
+  ],
+  "case_id": "TK-03",
+  "decisions": 2,
+  "decision_attempts": 2,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 20.7919,
+  "before": {
+    "search_results": {
+      "present": true,
+      "source_id": "n-168",
+      "visible": true,
+      "proof": {
+        "kind": "collection",
+        "scope": "current_page:catalog",
+        "complete": true,
+        "observation_id": "obs-741710dfe3ed40cfa84061f47e202ab5",
+        "total": 12,
+        "ids": [
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b000hdmu9e",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b07sv45hry",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b07v912pbd",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b07v3tf841",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b07v5wyxp5",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b07st25wdg",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b07v843t2d",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b07tlyk7bb",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b07w4kxhfw",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b015x2ni3k",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b074mfygsf",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b07sxc7673"
+        ]
+      },
+      "source_observation_id": "obs-741710dfe3ed40cfa84061f47e202ab5",
+      "value": [
+        "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+      ]
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-169",
+      "value": "/vi/products"
+    }
+  },
+  "after": {
+    "search_results": {
+      "present": true,
+      "source_id": "n-168",
+      "visible": true,
+      "proof": {
+        "kind": "collection",
+        "scope": "current_page:catalog",
+        "complete": true,
+        "observation_id": "obs-b79365fae37e42e7bb3fa8869d007405",
+        "total": 12,
+        "ids": [
+          "https://aura-mart-seven.vercel.app/vi/products/demo-xiaomi-14-pro",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-pixel-8-pro",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-galaxy-s23-ultra",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-galaxy-s24-ultra",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-ipad-mini-6",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-iphone-16-pro",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-iphone-16",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-iphone-15",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b0151jf8zq",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b089mq165z",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b00l21kj20",
+          "https://aura-mart-seven.vercel.app/vi/products/demo-b082vpqtcn"
+        ]
+      },
+      "source_observation_id": "obs-b79365fae37e42e7bb3fa8869d007405",
+      "value": [
+        "Xiaomi Thiết bị di động Điện thoại Xiaomi 14 Pro 14.990.000 ₫ Còn hàng",
+        "Google Thiết bị di động Điện thoại Google Pixel 8 Pro 13.490.000 ₫ Còn hàng",
+        "Samsung Thiết bị di động Điện thoại Samsung Galaxy S23 Ultra 15.990.000 ₫ Còn hàng",
+        "Samsung Thiết bị di động Điện thoại Samsung Galaxy S24 Ultra 19.990.000 ₫ Còn hàng",
+        "Apple Thiết bị di động Máy tính bảng Apple iPad mini thế hệ 6 9.990.000 ₫ Còn hàng",
+        "Apple Thiết bị di động Điện thoại Apple iPhone 16 Pro 22.990.000 ₫ Còn hàng",
+        "Apple Thiết bị di động Điện thoại Apple iPhone 16 17.990.000 ₫ Còn hàng",
+        "Apple Thiết bị di động Điện thoại Apple iPhone 15 13.990.000 ₫ Còn hàng",
+        "Amazon Basics Thiết bị di động Bộ túi, bàn phím không dây và bút máy tính bảng 549.000 ₫ Còn hàng",
+        "Amazon Basics Thiết bị di động Cáp USB-C sang Lightning bọc nylon 290.000 ₫ Còn hàng",
+        "Amazon Basics Thiết bị di động Bút cảm ứng điện dung 159.000 ₫ Còn hàng",
+        "Amazon Basics Sai danh mục nghiên cứu Cáp USB-A sang Lightning bọc nylon 239.000 ₫ Còn hàng"
+      ]
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-169",
+      "value": "/vi/products"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "filter-mobile",
+      "verdict": "ONR",
+      "reason": "conditions_mismatch",
+      "condition_id": "all-mobile",
+      "details": [
+        {
+          "condition_id": "all-mobile",
+          "target_object": "search_results",
+          "verdict": "ONR",
+          "reason": "condition_mismatch"
+        }
+      ]
+    }
+  ],
+  "mode": "integration",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

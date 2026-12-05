@@ -1,4 +1,4 @@
-"""Chạy đối chiếu Oracle bước 8 trên AuraMart cục bộ, giữ riêng kết luận và hậu kiểm."""
+"""Chạy đối chiếu Oracle bước 8 trên AuraMart, giữ riêng kết luận và hậu kiểm."""
 
 import argparse
 from copy import deepcopy
@@ -7,10 +7,13 @@ import hashlib
 import html
 from importlib.metadata import version
 import json
+import os
 from pathlib import Path
 import platform
 import sys
+from tempfile import NamedTemporaryFile
 import time
+from urllib.parse import unquote, urlsplit
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
@@ -21,6 +24,7 @@ from report_step7 import resource_totals
 from demo.step8_auramart import prepare, install_fault
 from demo.agent_auramart import authenticate_local
 from demo.auramart_gh02 import SAMSUNG, IPHONE, SAMSUNG_NAME, IPHONE_NAME
+from setup_auramart_session import target_state
 from webtest.agent.llm import LLMAgent
 from webtest.browser.session import BrowserSession
 from webtest.pruning.adapter import SnapshotPruner
@@ -29,7 +33,7 @@ from webtest.runner.loop import run_case, is_business_action
 from webtest.runner.logging import RunLogger
 from webtest.runner.oracle_adapter import evaluate_step
 from webtest.runner.security import load_api_key, redact
-from webtest.runner.environment import normalize_origin
+from webtest.runner.environment import normalize_origin, origin_key
 
 # Tên biến thể và đáp án chỉ dành cho harness; không đưa vào prompt Agent.
 SCENARIOS = [('DN-01', 'none', 'PASS'), ('GH-02', 'none', 'PASS'), ('TT-03', 'none', 'PASS'),
@@ -39,17 +43,120 @@ SCENARIOS = [('DN-01', 'none', 'PASS'), ('GH-02', 'none', 'PASS'), ('TT-03', 'no
              ('GH-06', 'CRASH', 'CRASH'), ('TK-03', 'LAST_ROW_WRONG', 'ONR'),
              ('TK-03', 'EMPTY_RESULTS', 'ONR')]
 MODES = ('task_only', 'task_condition')
+ONLINE_ORIGIN = 'https://aura-mart-seven.vercel.app'
+CART_PATH = '/api/cart?locale=vi'
+
+
+class OnlineSetupError(RuntimeError):
+    """Mã lỗi chuẩn bị online có thể lưu vào báo cáo công khai."""
 
 
 def online_options(args):
-    """Chỉ chạy một kịch bản online đã được giới hạn rõ với phiên riêng."""
+    """Chỉ chạy một kịch bản online được hỗ trợ."""
     origin = normalize_origin(args.base_url)
     online = origin.startswith('https://')
-    if online and (origin != 'https://aura-mart-seven.vercel.app' or not args.storage_state or args.scenario not in {
-        'GH-02:none', 'GH-06:none', 'GH-06:DELETE_NO_EFFECT', 'GH-06:FILTERED',
+    if online and (origin != ONLINE_ORIGIN or args.scenario not in {
+        'DN-01:none', 'TT-03:none', 'GH-02:none', 'GH-06:none', 'GH-06:DELETE_NO_EFFECT', 'GH-06:FILTERED',
         'TK-03:none', 'TK-03:LAST_ROW_WRONG', 'TK-03:EMPTY_RESULTS'}):
         raise ValueError('online_requires_session_and_supported_scenario')
+    if online and args.scenario != 'DN-01:none' and not args.storage_state:
+        raise ValueError('online_requires_session_and_supported_scenario')
     return origin, online
+
+
+def online_login(scenario):
+    """Chỉ lấy credential DN-01 từ môi trường tiến trình."""
+    if scenario != 'DN-01:none':
+        return {}
+    email = os.environ.get('AURAMART_TEST_EMAIL', '').strip()
+    password = os.environ.get('AURAMART_TEST_PASSWORD')
+    if not email or not password:
+        raise ValueError('online_login_credentials_required')
+    return {'email': email, 'password': password}
+
+
+def guard_online_case(route, origin, case_id):
+    """Chỉ cho trình duyệt gửi thao tác mạng thuộc phạm vi DN-01 hoặc TT-03."""
+    request = route.request
+    path = unquote(urlsplit(request.url).path).rstrip('/').lower()
+    if request.method not in {'GET', 'HEAD', 'OPTIONS'}:
+        allowed_login = (case_id == 'DN-01' and request.method == 'POST' and path == '/api/auth/sign-in/email'
+                         and origin_key(request.url) == origin_key(origin))
+        if not allowed_login:
+            route.abort()
+            return
+    if case_id == 'TT-03' and (path.removeprefix('/api/').partition('/')[0] in {'orders', 'payments'}
+            or (request.is_navigation_request() and path != '/vi/checkout')):
+        route.abort()
+        return
+    guard_navigation(route, origin)
+
+
+def online_json(context, origin, path, check):
+    """Đọc JSON của ứng dụng và chỉ báo mã kiểm tra khi gặp lỗi HTTP."""
+    response = context.request.get(origin + path, max_redirects=0, timeout=15000)
+    if not response.ok:
+        raise OnlineSetupError(f'{check}_http_{response.status}')
+    return response.json()
+
+
+def online_user(context, origin):
+    """Đọc tài khoản từ phiên đang nằm trong context."""
+    payload = online_json(context, origin, '/api/auth/get-session', 'online_session_check')
+    return (payload or {}).get('user') or {}
+
+
+def prepare_online_checkout(context, page, origin, case):
+    """Xác nhận dữ liệu dùng được trước khi fixture thay đổi giỏ thử."""
+    from playwright.sync_api import expect
+
+    expected = {condition['condition_id']: condition['expected_value']
+                for condition in case['steps'][0]['conditions']}
+    config = online_json(context, origin, '/api/config', 'online_checkout_config')
+    shipping = config.get('shippingFee')
+    if type(shipping) is not int or shipping != int(expected['tt03_shipping']):
+        raise OnlineSetupError('online_checkout_shipping_mismatch')
+    subtotal = 0
+    for sku, slug, name, quantity in (
+            (SAMSUNG, 'demo-galaxy-s24-ultra', SAMSUNG_NAME, int(expected['tt03_samsung'])),
+            (IPHONE, 'demo-iphone-16', IPHONE_NAME, int(expected['tt03_iphone']))):
+        product = online_json(context, origin, f'/api/catalog/{slug}?locale=vi', 'online_checkout_product')
+        price, available = product.get('price'), product.get('available')
+        if (product.get('sku') != sku or product.get('name') != name or type(price) is not int or price <= 0
+                or type(available) is not int or available < quantity):
+            raise OnlineSetupError('online_checkout_product_mismatch')
+        subtotal += quantity * price
+    if subtotal != int(expected['tt03_subtotal']) or subtotal + shipping != int(expected['tt03_total']):
+        raise OnlineSetupError('online_checkout_price_mismatch')
+    fixture = prepare(context, page, origin, 'TT-03')
+    review = page.locator('form').get_by_role('button', name='Kiểm tra đơn hàng', exact=True)
+    expect(review).to_be_enabled(timeout=15000)
+    return fixture
+
+
+def audit_online_login(page, context, origin, login, state_path):
+    """Xác nhận đúng tài khoản và trang đích rồi mới xuất phiên nếu được yêu cầu."""
+    user_email = online_user(context, origin).get('email')
+    if not isinstance(user_email, str) or user_email.casefold() != login['email'].casefold():
+        return None, {'reason': 'online_login_account_unverified'}
+    status = context.request.get(origin + CART_PATH, max_redirects=0, timeout=15000).status
+    path = urlsplit(page.url).path.rstrip('/')
+    if status != 200 or origin_key(page.url) != origin_key(origin) or path != '/vi/account':
+        return None, {'reason': 'online_login_session_or_destination_unverified', 'cart_status': status}
+    if (not page.get_by_role('heading', name='Hồ sơ', exact=True).is_visible()
+            or not page.get_by_role('button', name='Đăng xuất', exact=True).last.is_visible()):
+        return None, {'reason': 'online_login_account_ui_unverified'}
+    if state_path is not None:
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state = target_state(context.storage_state(), origin)
+        with NamedTemporaryFile(mode='w', dir=state_path.parent, encoding='utf-8', delete=False) as file:
+            temporary = Path(file.name)
+        try:
+            temporary.write_text(json.dumps(state), encoding='utf-8')
+            temporary.replace(state_path)
+        finally:
+            temporary.unlink(missing_ok=True)
+    return 'PASS', {'account_verified': True, 'storage_state_saved': state_path is not None}
 
 
 def gemini_http_options():
@@ -98,7 +205,7 @@ class EvidencePruner(SnapshotPruner):
         return super().prune(snapshot, step, **kwargs)
 
 
-def audit_state(page, context, origin, case_id, variant, result, metadata):
+def audit_state(page, context, origin, case_id, variant, result, metadata, *, login=None, login_state=None):
     """Đọc trạng thái trực tiếp sau khi đã lưu verdict; không đưa vào Oracle chính."""
     if not metadata.get('primary_requested'):
         return None, {'reason': 'primary_action_not_requested'}
@@ -107,6 +214,8 @@ def audit_state(page, context, origin, case_id, variant, result, metadata):
     if variant == 'FATAL_SCREEN':
         visible = page.locator('[data-app-fatal=true]').is_visible()
         return ('CRASH' if visible else None), {'fatal_screen': visible}
+    if case_id == 'DN-01' and login is not None:
+        return audit_online_login(page, context, origin, login, login_state)
     if case_id in {'DN-01', 'GH-02', 'TT-03'}:
         return audit_legacy(page, context, origin, case_id, 'none', result, metadata), {}
     if case_id == 'GH-06':
@@ -144,6 +253,8 @@ def main():
     parser.add_argument('--scenario', help='Chạy một ca/biến thể, ví dụ GH-06:none.')
     parser.add_argument('--base-url', default='http://127.0.0.1:3338')
     parser.add_argument('--storage-state', help='Tệp phiên đăng nhập thử được lưu riêng.')
+    parser.add_argument('--save-login-state', action='store_true', help='Xuất riêng phiên DN-01 online sau hậu kiểm.')
+    parser.add_argument('--application-revision', help='Phiên bản ứng dụng do người chạy khai báo.')
     parser.add_argument('--model', default='gemini-3.5-flash-lite', help='Tên model Gemini dùng cho lượt LLM.')
     args = parser.parse_args()
     if args.repetitions < 1:
@@ -153,10 +264,16 @@ def main():
         parser.error('unknown scenario')
     runtime = ROOT / '.local/auramart-step6'
     origin, online = online_options(args)
-    login = {} if online else json.loads((runtime / 'auramart-research-login.json').read_text('utf-8'))
-    state_file = Path(args.storage_state) if online else runtime / 'auramart-research-state.json'
-    if online and not state_file.is_file():
-        raise ValueError('online_session_not_found')
+    online_dn = online and args.scenario == 'DN-01:none'
+    if args.save_login_state and not online_dn:
+        parser.error('--save-login-state requires online DN-01:none')
+    login_state = ROOT / '.local/auramart-online/dn-01-storage-state.json' if args.save_login_state else None
+    login = online_login(args.scenario) if online else json.loads((runtime / 'auramart-research-login.json').read_text('utf-8'))
+    state_file = runtime / 'auramart-research-state.json'
+    if online:
+        state_file = None if online_dn else Path(args.storage_state)
+        if state_file is not None and not state_file.is_file():
+            raise ValueError('online_session_not_found')
     key = load_api_key() if args.agent != 'scripted' else None
     if args.agent != 'scripted' and not key:
         raise ValueError('api_key_unavailable')
@@ -173,13 +290,16 @@ def main():
                                for p in (ROOT / base).rglob('*') if p.suffix in {'.py', '.json'}},
               'entry_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'entrypoints_sha256': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
-                                    for name in ('run_step8.py', 'report_step8.py', 'run_agent.py', 'run_step7.py', 'report_step7.py', 'test_oracle.py')},
+                                    for name in ('run_step8.py', 'report_step8.py', 'run_agent.py', 'run_step7.py',
+                                                 'report_step7.py', 'test_oracle.py', 'setup_auramart_session.py')},
               'legacy_oracle_sha256': hashlib.sha256((ROOT / 'test_oracle.py').read_bytes()).hexdigest(),
               'scenarios': scenarios, 'order': 'AB/BA alternating, reverse for repeat2',
               'trace': 'not recorded; screenshots masked'}
     app = runtime / 'app'
     config['target_environment'] = 'online' if online else 'local'
     config['base_url'] = origin
+    config['application_revision'] = args.application_revision
+    config['revision_source'] = 'user_declared' if args.application_revision else 'unknown'
     config['app_source_sha256'] = None if online else {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest()
                                   for p in (app / 'src').rglob('*') if p.suffix in {'.ts', '.tsx'}}
     from playwright.sync_api import sync_playwright
@@ -209,9 +329,17 @@ def main():
                         directory = out / stage / f'{repeat + 1}-{case_id}-{variant}-{mode}'
                         logger = RunLogger(directory, secrets=secrets)
                         state = state_file
-                        context = browser.new_context(**({'storage_state': str(state)}
-                                    if case_id != 'DN-01' and state.exists() else {}))
-                        context.route('**/*', lambda route: guard_navigation(route, origin))
+                        options = {}
+                        if case_id != 'DN-01' and state is not None and state.exists():
+                            options['storage_state'] = str(state)
+                        guarded = online and case_id in {'DN-01', 'TT-03'}
+                        if guarded:
+                            options['service_workers'] = 'block'
+                        context = browser.new_context(**options)
+                        if guarded:
+                            context.route('**/*', lambda route: guard_online_case(route, origin, case_id))
+                        else:
+                            context.route('**/*', lambda route: guard_navigation(route, origin))
                         page = context.new_page()
                         metadata, truth, details = {}, None, {}
                         result = None
@@ -219,17 +347,21 @@ def main():
                         phase = 'authentication'
                         try:
                             if online:
-                                status = context.request.get(origin + '/api/cart?locale=vi').status
-                                if status != 200:
-                                    raise RuntimeError(f'online_session_check_http_{status}')
+                                if case_id == 'TT-03' and online_user(context, origin).get('emailVerified') is not True:
+                                    raise OnlineSetupError('online_checkout_verified_account_required')
+                                status = context.request.get(origin + CART_PATH, max_redirects=0, timeout=15000).status
+                                if status != (401 if online_dn else 200):
+                                    raise OnlineSetupError(f'online_session_check_http_{status}')
                             elif case_id != 'DN-01' and ensure_user_session(context, origin, login, authenticate_local):
                                 context.storage_state(path=str(state))
+                            phase = 'case_and_fault'
+                            case = load_case(ROOT / 'datasets/cases' / CASE_FILES[case_id])
                             phase = 'fixture'
-                            fixture = prepare(context, page, origin, case_id)
+                            fixture = (prepare_online_checkout(context, page, origin, case)
+                                       if online and case_id == 'TT-03' else prepare(context, page, origin, case_id))
                             phase = 'case_and_fault'
                             controller = AuditController(install_fault(page, context, origin, case_id,
                                                          'none' if variant == 'FILTERED' else variant), case_id)
-                            case = load_case(ROOT / 'datasets/cases' / CASE_FILES[case_id])
                             session = BrowserSession(page, case_id, secrets=login, fault_controller=controller,
                                       settle_ms=case['steps'][0]['wait']['settle_ms'], expected_origin=origin)
                             agent = (LLMAgent(client, config['model'], secrets=secrets, max_calls=8, timeout_s=15)
@@ -247,17 +379,23 @@ def main():
                             if variant == 'FILTERED':
                                 metadata['injected'] = pruner.dropped
                             save(directory / 'signals.json', dict(session._signals))
-                            result, truth, details = audit_safely(result, lambda: audit_state(page, context, origin, case_id, variant, result, metadata))
-                            save_screenshot(page, directory / 'final.png', login)
+                            result, truth, details = audit_safely(result, lambda: audit_state(
+                                page, context, origin, case_id, variant, result, metadata,
+                                login=login if online_dn else None, login_state=login_state))
+                            if not online_dn or truth == 'PASS':
+                                save_screenshot(page, directory / 'final.png', login)
                         except Exception as error:
                             if result is not None:
                                 truth, details = None, {'audit_error_type': type(error).__name__}
                             else:
-                                result = {'case_id': case_id, 'verdict': 'INCONCLUSIVE', 'reason': 'setup_or_audit_error',
+                                reason = str(error) if isinstance(error, OnlineSetupError) else 'setup_or_audit_error'
+                                result = {'case_id': case_id, 'verdict': 'INCONCLUSIVE', 'reason': reason,
                                           'error_type': type(error).__name__, 'phase': phase}
-                            with (ROOT / '.local/step8-debug.log').open('a', encoding='utf-8') as debug:
+                            debug_path = ROOT / '.local/step8-debug.log'
+                            debug_path.parent.mkdir(parents=True, exist_ok=True)
+                            with debug_path.open('a', encoding='utf-8') as debug:
                                 debug.write(json.dumps(redact({'phase': phase, 'detail': str(error)}, secrets), ensure_ascii=False) + '\n')
-                            save(directory / 'failure.json', result)
+                            save(directory / 'failure.json', redact(result, secrets))
                         finally:
                             context.close()
                         application_expected = 'PASS' if variant == 'FILTERED' else expected

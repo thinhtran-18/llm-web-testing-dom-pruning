@@ -1,0 +1,2 @@
+{"event": "configuration", "fixture": {"case_id": "GH-06", "role": "user", "url": "https://aura-mart-seven.vercel.app/vi/cart", "cart": {"PHOTO-GALAXY-S24-ULTRA": 1, "PHOTO-IPHONE-16": 1}, "checkout_state": null}, "mode": "task_only", "stage": "llm", "configuration": "configuration.json"}
+{"event": "pruning_or_agent_error", "reason": "api_error"}
