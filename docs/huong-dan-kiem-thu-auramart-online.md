@@ -25,11 +25,13 @@ python -m venv .venv
 Đăng nhập Google có thể bị chặn trong Chromium tự động. Nếu gặp trường hợp này, mở Chrome thông thường và đăng nhập AuraMart, sau đó dùng browser-use để lấy phiên của đúng website:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install browser-use
+python -m venv .browser-venv
+.\.browser-venv\Scripts\python.exe -m pip install browser-use==1.0.9
+$env:PATH = (Resolve-Path .\.browser-venv\Scripts).Path + ';' + $env:PATH
 .\.venv\Scripts\python.exe -X utf8 setup_auramart_session.py --from-chrome
 ```
 
-Nếu Chrome hỏi cho phép remote debugging, chọn cho phép. Lệnh kiểm API giỏ trước khi lưu phiên, chỉ xuất cookie/localStorage của AuraMart và không chép phiên Google hay website khác. Tệp được lưu cục bộ và phải được bảo vệ như mật khẩu. Đường này đã được kiểm tra bằng Chrome trên máy Thịnh; Mai vẫn cần tự chạy trên máy mình.
+Browser-use được cài ở môi trường riêng vì bản 1.0.9 yêu cầu phiên bản google-genai khác với Agent; không cài nó vào `.venv` của Agent. Dòng PATH chỉ áp dụng cho cửa sổ PowerShell hiện tại; nếu mở cửa sổ mới, chạy lại dòng này trước lệnh `--from-chrome`. Nếu Chrome hỏi cho phép remote debugging, chọn cho phép. Lệnh kiểm API giỏ trước khi lưu phiên, chỉ xuất cookie/localStorage của AuraMart và không chép phiên Google hay website khác. Tệp được lưu cục bộ và phải được bảo vệ như mật khẩu. Đường này đã được kiểm tra bằng Chrome trên máy Thịnh; Mai vẫn cần tự chạy trên máy mình.
 
 ## 3. Chạy Oracle trên web online
 
