@@ -1,7 +1,7 @@
 ﻿# Phiếu đối soát chi tiết Test Oracle (review-needed & per-case — step9-v1)
 
 - **Người lập phiếu:** Chu Bách Trúc Mai (`@trucmai1111`) — Phụ trách Test Oracle
-- **Người phối hợp đối soát:** Nguyễn Thị Cẩm Vân (Phân tích chỉ số), Trang (Nhãn & Fixture)
+- **Trạng thái xác nhận:** Ý kiến đối soát độc lập của Mai (Test Oracle) — **chờ Nguyễn Thị Cẩm Vân và Trang rà soát, bổ sung ý kiến**
 - **Ngày lập:** 05/12/2026
 - **Nhánh dữ liệu nguồn:** `codex/ra-soat-ban-giao` (`runs/evaluation/`)
 - **Quy tắc áp dụng:** `step9-v1` & Mục 10.3 Kế hoạch nghiệm thu giai đoạn 1–2
