@@ -18,7 +18,7 @@ from webtest.runner.logging import RunLogger
 from webtest.runner.loop import run_case
 from webtest.runner.oracle_adapter import evaluate_step
 from webtest.runner.security import load_api_key, redact
-from webtest.runner.environment import origin_key
+from webtest.runner.environment import origin_key, normalize_origin
 from webtest.pruning.adapter import SnapshotPruner
 
 CASE_FILES = {'DN-01': 'dn-01-auramart.json', 'GH-02': 'gh-02-auramart.json',
@@ -32,6 +32,17 @@ def local_origin(value: str) -> str:
             or url.username or url.password or url.path not in {'', '/'} or url.query or url.fragment):
         raise ValueError('local_origin_required')
     return value.rstrip('/')
+
+
+def target_options(args):
+    """Online chỉ cho phép ca đã giới hạn và phiên thử chỉ định rõ."""
+    origin = normalize_origin(args.base_url)
+    online = origin.startswith('https://')
+    if online and (origin != 'https://aura-mart-seven.vercel.app' or not args.storage_state
+                   or not args.cases or any(case not in {'GH-02', 'GH-06', 'TK-03'} for case in args.cases)
+                   or args.variant != 'none'):
+        raise ValueError('online_requires_session_and_supported_cases')
+    return (origin if online else local_origin(origin)), online
 
 
 def ensure_user_session(context, origin, login, authenticate):
@@ -114,6 +125,7 @@ def argument_parser() -> argparse.ArgumentParser:
     """Khai báo cấu hình pilot có giới hạn, không nhận khóa trên dòng lệnh."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base-url', default='http://127.0.0.1:3338')
+    parser.add_argument('--storage-state', type=Path, help='Phiên đăng nhập thử riêng cho online.')
     parser.add_argument('--cases', nargs='+', choices=[*CASE_FILES, 'all'], default=['all'])
     parser.add_argument('--agent', choices=['scripted', 'llm'], default='scripted')
     parser.add_argument('--model', default='gemini-3.5-flash-lite')
@@ -133,7 +145,7 @@ def argument_parser() -> argparse.ArgumentParser:
 
 def save_screenshot(page, path: Path, login: dict) -> None:
     """Chụp kết quả và che trường xác thực/giao hàng trước khi lưu."""
-    masks = [page.locator('input[type="password"], input[name="email"], [autocomplete^="shipping"], .review-address, .address-card')]
+    masks = [page.locator('input[type="password"], input[name="password"], input[name="email"], [autocomplete^="shipping"], .review-address, .address-card, a[href^="mailto:"], a[href^="tel:"]')]
     if login.get('email'):
         masks.append(page.get_by_text(re.compile(re.escape(login['email']))))
     try:
@@ -160,7 +172,7 @@ def result_html(rows: list[dict]) -> str:
 def main(argv=None) -> int:
     """Chuẩn bị từng ca độc lập, chạy Agent và giữ các tab để xem tại chỗ."""
     args = argument_parser().parse_args(argv)
-    origin = local_origin(args.base_url)
+    origin, online = target_options(args)
     if args.max_calls < 1 or args.max_decisions < 1 or args.case_timeout <= 0 or args.dom_budget < 1:
         raise ValueError('positive_limits_required')
     if args.dom_token_budget is not None and (args.dom_token_budget < 1 or args.agent != 'llm'):
@@ -170,7 +182,10 @@ def main(argv=None) -> int:
                   'L-09': 'DN-01', 'L-07': 'TT-03', 'L-11': 'TT-03'}
     if args.variant != 'none' and cases != [compatible[args.variant]]:
         raise ValueError('variant_requires_matching_single_case')
-    login = json.loads((args.runtime_dir / 'auramart-research-login.json').read_text('utf-8'))
+    login = {} if online else json.loads((args.runtime_dir / 'auramart-research-login.json').read_text('utf-8'))
+    state_file = args.storage_state if online else args.runtime_dir / 'auramart-research-state.json'
+    if online and not state_file.is_file():
+        raise ValueError('online_session_not_found')
     key = load_api_key() if args.agent == 'llm' else None
     known_secrets = tuple(v for v in (key, login.get('email'), login.get('password')) if v)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
@@ -187,6 +202,7 @@ def main(argv=None) -> int:
     from playwright.sync_api import sync_playwright
     from webtest.browser.session import BrowserSession
     from demo.agent_auramart import authenticate_local, prepare_case, install_fault
+    from demo.step8_auramart import install_fault as install_step8_fault
     rows = []
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=args.headless)
@@ -195,7 +211,7 @@ def main(argv=None) -> int:
             logger = RunLogger(output / case_id, secrets=known_secrets)
             case = load_case(ROOT / 'datasets' / 'cases' / CASE_FILES[case_id])
             context = browser.new_context(**({} if case_id == 'DN-01' else {
-                'storage_state': str(args.runtime_dir / 'auramart-research-state.json')}))
+                'storage_state': str(state_file)}))
             context.route('**/*', lambda route: guard_navigation(route, origin))
             page = context.new_page()
             fault_metadata = {'fault': args.variant, 'injected': False}
@@ -204,10 +220,15 @@ def main(argv=None) -> int:
             try:
                 if case_id != 'DN-01':
                     # Phiên fixture được tạo độc lập, không đưa bí mật cho Agent.
-                    if ensure_user_session(context, origin, login, authenticate_local):
-                        context.storage_state(path=str(args.runtime_dir / 'auramart-research-state.json'))
+                    if online:
+                        status = context.request.get(origin + '/api/cart?locale=vi').status
+                        if status != 200:
+                            raise RuntimeError(f'online_session_check_http_{status}')
+                    elif ensure_user_session(context, origin, login, authenticate_local):
+                        context.storage_state(path=str(state_file))
                 fixture = prepare_case(context, page, origin, case_id)
-                fault = install_fault(page, context, origin, args.variant)
+                fault = (install_step8_fault(page, context, origin, case_id, 'none') if online
+                         else install_fault(page, context, origin, args.variant))
                 if args.private_trace:
                     from webtest.runner.private_trace import LoginTrace, PrivateTrace
                     trace_type = LoginTrace if case_id == 'DN-01' else PrivateTrace

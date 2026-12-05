@@ -1,4 +1,4 @@
-"""Đo DOM và chạy A/B có lặp trên AuraMart cục bộ; không chứa khóa trong cấu hình."""
+"""Đo DOM và chạy A/B có lặp trên AuraMart thử cục bộ hoặc online."""
 
 import argparse
 from datetime import datetime, timezone
@@ -11,17 +11,20 @@ import time
 import platform
 from importlib.metadata import version
 from urllib.parse import urlsplit
+from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'src'))
-from run_agent import (CASE_FILES, ensure_user_session, guard_navigation, scripted_agent,
+from run_agent import (CASE_FILES, ensure_user_session, guard_navigation, local_origin, scripted_agent,
                        save_screenshot)
+from setup_auramart_session import target_state
 from demo.agent_auramart import authenticate_local, prepare_case, install_fault
 from demo.auramart_gh02 import SAMSUNG, IPHONE, SAMSUNG_NAME, IPHONE_NAME
 from webtest.agent.llm import LLMAgent, AgentError
 from webtest.browser.session import BrowserSession
-from webtest.pruning.adapter import SnapshotPruner, serialize_dom
+from webtest.pruning.adapter import SnapshotPruner
 from webtest.runner.cases import load_case
+from webtest.runner.environment import normalize_origin
 from webtest.runner.logging import RunLogger
 from webtest.runner.loop import run_case
 from webtest.runner.measurement import summarize
@@ -32,12 +35,34 @@ SCENARIOS = [('DN-01', 'none', 'PASS'), ('GH-02', 'none', 'PASS'), ('TT-03', 'no
              ('GH-02', 'L-01', 'ONR'), ('GH-02', 'L-02', 'ONR'), ('TT-03', 'L-07', 'ONR'),
              ('DN-01', 'L-09', 'NLE'), ('TT-03', 'L-11', 'NLE'), ('GH-02', 'CRASH', 'CRASH')]
 MODES = ('task_only', 'task_condition')
+ONLINE_ORIGIN = 'https://aura-mart-seven.vercel.app'
+ONLINE_SCENARIOS = ('GH-02:none', 'GH-02:L-01')
+CART_PATH = '/api/cart?locale=vi'
 
 
 def save(path, value):
     """Lưu JSON có định dạng để nhóm xem và phân tích lại."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
+
+
+def guard_online_cart(route, origin):
+    """Cho phép trang đọc dữ liệu và chỉ cho phép ghi vào API giỏ thử."""
+    request = route.request
+    if request.method not in {'GET', 'HEAD', 'OPTIONS'} and (
+        request.method != 'PUT' or request.url != origin + CART_PATH or request.is_navigation_request()
+    ):
+        route.abort()
+        return
+    guard_navigation(route, origin)
+
+
+def show_report(browser, document):
+    """Giữ kết quả ở cửa sổ Chromium cho đến khi người dùng đóng."""
+    page = browser.new_page()
+    page.set_content(document)
+    while browser.is_connected() and not page.is_closed():
+        page.wait_for_timeout(1000)
 
 
 def checkout_label(rows, subtotal, shipping, total):
@@ -107,68 +132,126 @@ class RecordedSession:
         return result
 
 
-def main():
+def main(argv=None):
     """Xác minh trước, đo bộ lọc, rồi chạy ma trận theo cấu hình đã lưu."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--headless', action='store_true')
     parser.add_argument('--repetitions', type=int, default=2)
     parser.add_argument('--verification-only', action='store_true', help='Chỉ đối chiếu trạng thái trực tiếp, không gọi Gemini.')
-    args = parser.parse_args()
+    parser.add_argument('--base-url', default='http://127.0.0.1:3338')
+    parser.add_argument('--storage-state', type=Path, help='Tệp phiên đăng nhập từ tài khoản thử riêng dùng cho online.')
+    parser.add_argument('--scenario', choices=[f'{case_id}:{variant}' for case_id, variant, _ in SCENARIOS],
+                        help=f'Chọn một ca/biến thể. Online hỗ trợ {", ".join(ONLINE_SCENARIOS)}.')
+    args = parser.parse_args(argv)
     if args.repetitions < 2:
         parser.error('Cần ít nhất hai lần lặp để cân bằng thứ tự A/B.')
-    origin = 'http://127.0.0.1:3338'
+    try:
+        origin = normalize_origin(args.base_url)
+        online = origin.startswith('https://')
+        if not online:
+            origin = local_origin(origin)
+    except ValueError:
+        parser.error('URL phải là origin AuraMart hợp lệ.')
+    if online and (origin != ONLINE_ORIGIN or not args.storage_state or args.scenario not in ONLINE_SCENARIOS):
+        parser.error('Online cần origin AuraMart, --storage-state và --scenario GH-02:none hoặc GH-02:L-01.')
+    scenarios = [s for s in SCENARIOS if args.scenario is None or f'{s[0]}:{s[1]}' == args.scenario]
     runtime = ROOT / '.local/auramart-step6'
-    login = json.loads((runtime / 'auramart-research-login.json').read_text('utf-8'))
-    key = load_api_key()
-    if not key:
+    state_secrets = []
+    if online:
+        login = {}
+        try:
+            online_state = target_state(json.loads(args.storage_state.read_text('utf-8')), origin)
+            state_secrets.extend(cookie['value'] for cookie in online_state['cookies'])
+            for entry in online_state['origins']:
+                # Bỏ giỏ khách để provider không tự hợp nhất vào giỏ đã reset.
+                entry['localStorage'] = [item for item in entry['localStorage']
+                                         if item['name'] not in {'auramart.cart.v1', 'auramart.cart.v1.merge'}]
+                state_secrets.extend(item['value'] for item in entry['localStorage'])
+            if not state_secrets or any(not isinstance(value, str) for value in state_secrets):
+                raise ValueError('invalid_session')
+        except (OSError, ValueError, AttributeError, KeyError, TypeError):
+            parser.error('Tệp phiên thử online thiếu hoặc không hợp lệ. Hãy tạo lại bằng setup_auramart_session.py.')
+    else:
+        login = json.loads((runtime / 'auramart-research-login.json').read_text('utf-8'))
+    key = None if args.verification_only else load_api_key()
+    if not args.verification_only and not key:
         raise ValueError('api_key_unavailable')
-    secrets = tuple(v for v in (key, login.get('email'), login.get('password')) if v)
+    secrets = tuple(v for v in (key, login.get('email'), login.get('password'), *state_secrets) if v)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     out = ROOT / 'runs/step7' / stamp
     out.mkdir(parents=True)
-    from google import genai
-    from google.genai import types
     from playwright.sync_api import sync_playwright
-    client = genai.Client(api_key=key, http_options=types.HttpOptions(
-        timeout=10000, retry_options=types.HttpRetryOptions(attempts=1)))
+    client = None
+    if key:
+        from google import genai
+        from google.genai import types
+        client = genai.Client(api_key=key, http_options=types.HttpOptions(
+            timeout=10000, retry_options=types.HttpRetryOptions(attempts=1)))
     config = {'model': 'gemini-3.5-flash-lite', 'prompt_version': LLMAgent.prompt_version,
               'byte_limit': 100000, 'dom_token_budget': 6000, 'replay_budgets': [1000, 3000, 6000],
               'max_calls': 8, 'max_decisions': 15, 'case_timeout_s': 100,
               'repetitions': args.repetitions, 'order': 'AB then BA, alternating by scenario',
               'label_verifier': 'automated direct-state audit by Codex; no human member sign-off',
               'trace': 'not recorded in step7; screenshots masked',
-              'versions': {'python': platform.python_version(), 'google-genai': version('google-genai'),
-                           'playwright': version('playwright')},
+              'versions': {'python': platform.python_version(), 'playwright': version('playwright')},
+              'target_environment': 'online' if online else 'local', 'base_url': origin,
+              'scenarios': scenarios, 'verification_only': args.verification_only,
               'files_sha256': {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                                for base in ('src', 'contracts', 'datasets/cases', 'demo') for p in (ROOT / base).rglob('*')
                                if p.suffix in {'.py', '.json'}},
               'run_agent_sha256': hashlib.sha256((ROOT / 'run_agent.py').read_bytes()).hexdigest(),
               'entry_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    if client:
+        config['versions']['google-genai'] = version('google-genai')
+    if online:
+        session_setup = Path(__file__).with_name('setup_auramart_session.py')
+        config.update(application_revision=None, revision_source='unknown', app_source_sha256=None,
+                      session_setup_sha256=hashlib.sha256(session_setup.read_bytes()).hexdigest())
+        with ZipFile(out / 'source.zip', 'w', compression=ZIP_DEFLATED) as archive:
+            for name in config['files_sha256']:
+                archive.write(ROOT / name, arcname=Path(name).as_posix())
+            archive.write(ROOT / 'run_agent.py', arcname='run_agent.py')
+            archive.write(Path(__file__), arcname='run_step7.py')
+            archive.write(session_setup, arcname='setup_auramart_session.py')
     save(out / 'configuration.json', config)
     rows, verification, replay = [], [], []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=args.headless)
         config['versions']['chromium'] = browser.version
-        app = runtime / 'app'
-        config['app_source_sha256'] = {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest()
-                                      for base in ('src', 'app', 'prisma') for p in (app / base).rglob('*')
-                                      if p.suffix in {'.ts', '.tsx', '.prisma', '.sql'}}
+        if not online:
+            app = runtime / 'app'
+            config['app_source_sha256'] = {str(p.relative_to(app)): hashlib.sha256(p.read_bytes()).hexdigest()
+                                          for base in ('src', 'app', 'prisma') for p in (app / base).rglob('*')
+                                          if p.suffix in {'.ts', '.tsx', '.prisma', '.sql'}}
         save(out / 'configuration.json', config)
 
         def execute(case_id, variant, mode, agent, directory, capture=False):
             """Reset ca độc lập và luôn đóng tab khi đã lưu log và ảnh."""
             state = runtime / 'auramart-research-state.json'
-            context = browser.new_context(**({'storage_state': str(state)} if case_id != 'DN-01' and state.exists() else {}))
-            context.route('**/*', lambda route: guard_navigation(route, origin))
-            page = context.new_page()
             logger = RunLogger(directory, secrets=secrets)
             frames = []
             fault = None
+            context = None
+            result = None
+            session_status = None
+            phase = 'authentication'
             try:
-                if case_id != 'DN-01':
-                    if ensure_user_session(context, origin, login, authenticate_local):
+                if online:
+                    context = browser.new_context(storage_state=online_state, service_workers='block')
+                    context.route('**/*', lambda route: guard_online_cart(route, origin))
+                    session_status = context.request.get(origin + CART_PATH, max_redirects=0).status
+                    if session_status != 200:
+                        raise RuntimeError('online_session_check_failed')
+                else:
+                    context = browser.new_context(**({'storage_state': str(state)}
+                                if case_id != 'DN-01' and state.exists() else {}))
+                    context.route('**/*', lambda route: guard_navigation(route, origin))
+                    if case_id != 'DN-01' and ensure_user_session(context, origin, login, authenticate_local):
                         context.storage_state(path=str(state))
+                page = context.new_page()
+                phase = 'fixture'
                 fixture = prepare_case(context, page, origin, case_id)
+                phase = 'runner'
                 case = load_case(ROOT / 'datasets/cases' / CASE_FILES[case_id])
                 fault = install_fault(page, context, origin, variant)
                 session = RecordedSession(BrowserSession(page, case_id, secrets=login, fault_controller=fault,
@@ -179,31 +262,36 @@ def main():
                 logger.write({'event': 'configuration', 'fixture': fixture, 'mode': mode, **config})
                 result = run_case(case, agent, session, pruner, evaluate_step, {**config, 'logger': logger})
                 frames = session.frames
+                phase = 'audit'
                 label = audit_label(page, context, origin, case_id, variant, result, fault.metadata()) if capture else None
-                save_screenshot(page, directory / 'final.png', login)
+                if not online or urlsplit(page.url).path.rstrip('/') == '/vi/cart':
+                    save_screenshot(page, directory / 'final.png', login)
                 return result, fault.metadata(), label, frames
             except Exception as error:
-                result = {'case_id': case_id, 'verdict': 'INCONCLUSIVE', 'reason': 'setup_or_audit_error',
-                          'error_type': type(error).__name__}
-                save(directory / 'failure.json', result)
-                return result, fault.metadata() if fault else {}, None, frames
+                failure = {'case_id': case_id, 'verdict': 'INCONCLUSIVE', 'reason': 'setup_or_audit_error',
+                           'error_type': type(error).__name__, 'phase': phase}
+                if online and phase == 'authentication':
+                    failure['session_http_status'] = session_status
+                save(directory / 'failure.json', failure)
+                return result or failure, fault.metadata() if fault else {}, None, frames
             finally:
-                context.close()
+                if context is not None:
+                    context.close()
 
         # Thao tác viết sẵn giúp kiểm tra nhãn trước khi chạy Agent LLM.
-        for index, (case_id, variant, expected) in enumerate(SCENARIOS):
+        for case_id, variant, expected in scenarios:
             directory = out / 'verification' / f'{case_id}-{variant}'
             result, metadata, observed, frames = execute(case_id, variant, 'integration', scripted_agent(case_id), directory, True)
             verified = observed == expected and (variant == 'none' or metadata.get('injected') is True)
             item = {'case_id': case_id, 'variant': variant, 'expected': expected, 'observed': observed,
                     'verified': verified, 'fault': metadata, 'result': result}
             verification.append(item)
-            save(out / 'verification.json', verification)
+            save(out / 'verification.json', redact(verification, secrets) if online else verification)
             save(directory / 'snapshots.json', frames)
             print(json.dumps({'stage': 'verify', 'case': case_id, 'variant': variant, 'verified': verified,
                               'observed': observed, 'reason': result.get('reason')}, ensure_ascii=False), flush=True)
             # Hai snapshot đầu/cuối của bản chuẩn là tập phát triển đã công bố.
-            if variant == 'none' and frames and not args.verification_only:
+            if variant == 'none' and frames and client and (verified or not online):
                 step = load_case(ROOT / 'datasets/cases' / CASE_FILES[case_id])['steps'][0]
                 for phase, frame in [('before', frames[0]), ('after', frames[-1])]:
                     for budget in config['replay_budgets']:
@@ -226,13 +314,19 @@ def main():
                             save(out / 'replay.json', replay)
 
         save(out / 'frozen-configuration.json', config)
-        if args.verification_only:
-            browser.close()
-            client.close()
+        online_failed = online and not all(item['verified'] for item in verification)
+        if args.verification_only or online_failed:
             print('VERIFICATION=' + str(out), flush=True)
-            return
+            if online and not args.headless:
+                payload = (out / 'verification.json').read_text('utf-8')
+                show_report(browser, '<meta charset="utf-8"><h1>Đối chiếu AuraMart bước 7</h1><pre>'
+                            + html.escape(payload) + '</pre>')
+            browser.close()
+            if client:
+                client.close()
+            return int(online_failed)
         for repeat in range(args.repetitions):
-            for index, (case_id, variant, expected) in enumerate(SCENARIOS):
+            for index, (case_id, variant, expected) in enumerate(scenarios):
                 order = MODES if (repeat + index) % 2 == 0 else MODES[::-1]
                 for mode in order:
                     directory = out / 'live' / f'{repeat + 1}-{case_id}-{variant}-{mode}'
@@ -244,22 +338,21 @@ def main():
                            'label': label, 'intended_label': expected, 'fault': metadata,
                            'verification_passed': checked, 'directory': str(directory.relative_to(out))}
                     rows.append(row)
-                    save(out / 'results.json', rows)
+                    save(out / 'results.json', redact(rows, secrets) if online else rows)
                     print(json.dumps({k: row.get(k) for k in ('case_id', 'variant', 'mode', 'repeat', 'verdict', 'reason', 'label')}, ensure_ascii=False), flush=True)
         report = {mode: summarize([r for r in rows if r['mode'] == mode]) for mode in MODES}
         save(out / 'metrics.json', report)
         cells = ''.join('<tr>' + ''.join('<td>' + html.escape(str(r.get(k))) + '</td>' for k in
                         ('case_id', 'variant', 'mode', 'repeat', 'label', 'verdict', 'reason', 'elapsed_s')) + '</tr>' for r in rows)
-        document = '<meta charset="utf-8"><title>Bước 7</title><h1>Kết quả bước 7</h1><p>Nhãn kiểm tra tự động; chưa có xác nhận độc lập của thành viên.</p><pre>' + html.escape(json.dumps(report, ensure_ascii=False, indent=2)) + '</pre><table border="1"><tr><th>Ca</th><th>Biến thể</th><th>Cách</th><th>Lặp</th><th>Nhãn</th><th>Kết luận</th><th>Lý do</th><th>Giây</th></tr>' + cells + '</table>'
+        revision_note = '<p>Chưa xác minh phiên bản triển khai online.</p>' if online else ''
+        document = '<meta charset="utf-8"><title>Bước 7</title><h1>Kết quả bước 7</h1><p>Nhãn kiểm tra tự động; chưa có xác nhận độc lập của thành viên.</p>' + revision_note + '<pre>' + html.escape(json.dumps(report, ensure_ascii=False, indent=2)) + '</pre><table border="1"><tr><th>Ca</th><th>Biến thể</th><th>Cách</th><th>Lặp</th><th>Nhãn</th><th>Kết luận</th><th>Lý do</th><th>Giây</th></tr>' + cells + '</table>'
         (out / 'summary.html').write_text(document, encoding='utf-8')
         print('REPORT=' + str(out), flush=True)
         if not args.headless:
-            page = browser.new_page()
-            page.set_content(document)
-            while browser.is_connected() and not page.is_closed():
-                page.wait_for_timeout(1000)
+            show_report(browser, document)
     client.close()
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

@@ -1,0 +1,17 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "agent_blocked",
+  "case_id": "TT-03",
+  "decisions": 2,
+  "decision_attempts": 2,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 0.5277,
+  "before": {},
+  "after": {},
+  "steps": [],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

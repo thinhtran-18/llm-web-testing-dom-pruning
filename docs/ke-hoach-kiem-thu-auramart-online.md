@@ -2,7 +2,11 @@
 
 Ngày lập: **05/12/2026**. Trạng thái: **đang triển khai; chưa hoàn thành toàn bộ**.
 
-**Cập nhật 05/12/2026:** đã triển khai một phần cho `run_step8.py`, tạo phiên thử và chạy GH-06 thực tế trên HTTPS. Bản chuẩn: verification PASS; scripted A chưa kết luận do thiếu bằng chứng, B PASS. Biến thể DELETE_NO_EFFECT: verification ONR, scripted A chưa kết luận, B ONR. Cặp Gemini trên model cũ cũng có cùng kết quả. Model `gemini-flash-latest` dùng API `v1beta`: lượt A chưa kết luận vì thiếu bằng chứng, B PASS; một lượt A trước bị `api_error` vẫn giữ riêng. `run_agent.py`, `run_step7.py`, phân tích nguồn online và các ca DN-01/TT-03 chưa hoàn tất. Xem [hướng dẫn online](huong-dan-kiem-thu-auramart-online.md).
+**Kiểm chứng tiếp theo:** GH-02, TK-03 và TT-03 bản chuẩn đã có verification PASS trên online; hai biến thể lọc TK-03 đã có verification ONR khi hook hoạt động. TT-03 chỉ xem lại đơn, có chặn ghi đơn/thanh toán. Step 7 đã kiểm GH-02 chuẩn PASS và L-01 ONR; `run_agent.py` đã kiểm GH-06 PASS khi dùng 100.000 byte, còn lượt 6.000 byte INCONCLUSIVE. Tài khoản đang dùng chỉ đăng nhập Google nên DN-01 email/mật khẩu chưa được chạy. Mai chưa xác nhận từ máy riêng; revision deployment chưa xác minh; nghiệm thu chung chưa kết thúc. Giỏ được trả về rỗng sau thử.
+
+**Phân tích nguồn:** `run_step9.py` nhận `--sources` để phân tích riêng; danh mục hiện có 14 thư mục online, 42 lượt và 14 cặp nhận diện. Các cặp chưa đủ điều kiện so sánh do phiên bản deployment chưa được xác minh. Tập lịch sử vẫn có 130 lượt, 58 cặp và năm tệp chỉ số/nhãn/cặp đối chiếu khớp.
+
+**Kết quả GH-06 trước đó:** bản chuẩn verification PASS; scripted A chưa kết luận do thiếu bằng chứng, B PASS. Biến thể DELETE_NO_EFFECT verification ONR, scripted A chưa kết luận, B ONR. Cặp Gemini trên model cũ cũng có cùng kết quả. Model `gemini-flash-latest` dùng API `v1beta`: lượt A chưa kết luận vì thiếu bằng chứng, B PASS; một lượt A trước bị `api_error` vẫn giữ riêng. Xem [hướng dẫn online](huong-dan-kiem-thu-auramart-online.md).
 
 **Mục tiêu:** Mai và các thành viên pull mã, cài Python/Playwright, đăng nhập tài khoản thử của mình và chạy bộ Agent/Oracle trên `https://aura-mart-seven.vercel.app`; không cần dựng AuraMart, Node.js, PostgreSQL hoặc thư mục `auramart-step6`.
 

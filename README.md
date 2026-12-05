@@ -67,7 +67,7 @@ python -m venv .venv
 
 ## Chạy demo và phân tích
 
-**Kiểm Oracle trên AuraMart online:** xem [hướng dẫn chạy online](docs/huong-dan-kiem-thu-auramart-online.md). Bước 8 hiện hỗ trợ phiên đăng nhập riêng và các ca online có giới hạn; GH-06 đã được chạy thử thật. Các runner khác và phân tích lượt online chưa hoàn thiện.
+**Kiểm Oracle trên AuraMart online:** xem [hướng dẫn chạy online](docs/huong-dan-kiem-thu-auramart-online.md). Đã kiểm verification online cho GH-02, GH-06, TK-03 và TT-03; DN-01 chờ tài khoản email/mật khẩu. Các runner chỉ hỗ trợ các ca và biến thể được nêu trong hướng dẫn; phân tích online chọn nguồn riêng và chưa xem deployment là đã được xác minh.
 
 - `python run_demo.py` mở demo Oracle trên TodoMVC công khai; đây là demo độc lập, không phải lượt Agent A/B.
 - `.\.venv\Scripts\python.exe -X utf8 run_agent.py --help` liệt kê tùy chọn chạy Agent; `-X utf8` giúp hiển thị tiếng Việt trên Windows. Để thực hiện ca AuraMart cần nhận và dựng đúng phiên bản ứng dụng, cơ sở dữ liệu, fixture và tài khoản thử từ nhóm. Chế độ LLM còn cần cấu hình khóa Gemini riêng và kết nối dịch vụ; không lưu khóa vào repo.

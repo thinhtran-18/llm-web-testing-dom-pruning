@@ -1,0 +1,41 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "missing_evidence",
+  "condition_id": "all-mobile",
+  "details": [
+    {
+      "condition_id": "all-mobile",
+      "target_object": "search_results",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence"
+    }
+  ],
+  "case_id": "TK-03",
+  "decisions": 2,
+  "decision_attempts": 2,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 20.6727,
+  "before": {},
+  "after": {},
+  "steps": [
+    {
+      "step_id": "filter-mobile",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence",
+      "condition_id": "all-mobile",
+      "details": [
+        {
+          "condition_id": "all-mobile",
+          "target_object": "search_results",
+          "verdict": "INCONCLUSIVE",
+          "reason": "missing_evidence"
+        }
+      ]
+    }
+  ],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

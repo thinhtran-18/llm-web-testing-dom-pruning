@@ -1,0 +1,155 @@
+{
+  "verdict": "ONR",
+  "reason": "conditions_mismatch",
+  "condition_id": "remove",
+  "details": [
+    {
+      "condition_id": "remove",
+      "target_object": "cart_item_presence_samsung_s24_ultra",
+      "verdict": "ONR",
+      "reason": "condition_mismatch"
+    },
+    {
+      "condition_id": "keep",
+      "target_object": "cart_item_quantity_iphone_16",
+      "verdict": "PASS",
+      "reason": "condition_matches"
+    },
+    {
+      "condition_id": "cart-available",
+      "target_object": "cart_heading",
+      "verdict": "PASS",
+      "reason": "condition_matches"
+    }
+  ],
+  "case_id": "GH-06",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 10.1208,
+  "before": {
+    "cart_heading": {
+      "present": true,
+      "source_id": "n-26",
+      "value": "Giỏ hàng"
+    },
+    "cart_item_quantity_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-31",
+      "value": "1"
+    },
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-39",
+      "value": "1"
+    },
+    "cart_item_presence_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-79",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-f340e328b1864f48bf93ac5ff97dc5a9"
+      },
+      "source_observation_id": "obs-f340e328b1864f48bf93ac5ff97dc5a9"
+    },
+    "cart_item_presence_iphone_16": {
+      "present": true,
+      "source_id": "n-80",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-f340e328b1864f48bf93ac5ff97dc5a9"
+      },
+      "source_observation_id": "obs-f340e328b1864f48bf93ac5ff97dc5a9"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-81",
+      "value": "/vi/cart"
+    }
+  },
+  "after": {
+    "cart_heading": {
+      "present": true,
+      "source_id": "n-26",
+      "value": "Giỏ hàng"
+    },
+    "cart_item_quantity_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-31",
+      "value": "1"
+    },
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-39",
+      "value": "1"
+    },
+    "cart_item_presence_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-79",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-35ddfbdf92424715b8d750bb3b00317a"
+      },
+      "source_observation_id": "obs-35ddfbdf92424715b8d750bb3b00317a"
+    },
+    "cart_item_presence_iphone_16": {
+      "present": true,
+      "source_id": "n-80",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-35ddfbdf92424715b8d750bb3b00317a"
+      },
+      "source_observation_id": "obs-35ddfbdf92424715b8d750bb3b00317a"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-81",
+      "value": "/vi/cart"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "remove-samsung",
+      "verdict": "ONR",
+      "reason": "conditions_mismatch",
+      "condition_id": "remove",
+      "details": [
+        {
+          "condition_id": "remove",
+          "target_object": "cart_item_presence_samsung_s24_ultra",
+          "verdict": "ONR",
+          "reason": "condition_mismatch"
+        },
+        {
+          "condition_id": "keep",
+          "target_object": "cart_item_quantity_iphone_16",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "cart-available",
+          "target_object": "cart_heading",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "integration",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

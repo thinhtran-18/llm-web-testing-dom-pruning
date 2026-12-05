@@ -66,6 +66,30 @@ class InputReader:
         return all(digest(path.read_bytes()) == info['sha256'] for path, info in self.files.items())
 
 
+def read_sources(reader, path):
+    """Đọc danh mục nguồn tường minh và giới hạn đường dẫn trong runs."""
+    sources = reader.json(path)
+    if not isinstance(sources, list) or not sources:
+        raise ValueError('invalid_source_manifest')
+    for spec in sources:
+        if not isinstance(spec, dict) or spec.get('adapter') not in {'step7', 'step8'}:
+            raise ValueError('invalid_source_manifest')
+        if not isinstance(spec.get('cohort'), str) or not spec['cohort'].strip():
+            raise ValueError('invalid_source_manifest')
+        planned = spec.get('planned')
+        if not isinstance(planned, dict) or not planned or any(
+                stage not in {'verification', 'scripted', 'llm'} or type(count) is not int or count < 0
+                for stage, count in planned.items()):
+            raise ValueError('invalid_source_manifest')
+        for key in ('path', 'reference'):
+            if key == 'reference' and spec['adapter'] == 'step8' and key not in spec:
+                continue
+            value = spec.get(key)
+            if not isinstance(value, str) or not value or not (ROOT / value).resolve().is_relative_to((ROOT / 'runs').resolve()):
+                raise ValueError('invalid_source_path')
+    return sources
+
+
 def case_from_source(reader, directory, config, case_id):
     """Dùng ca đúng phiên bản trong ZIP, hoặc tệp hiện tại nếu khớp hash bước 7."""
     name = 'datasets/cases/' + CASE_FILES[case_id]
@@ -96,7 +120,8 @@ def compatible_reference(base, reference):
 def signature(config, case):
     """Ghép A/B theo mã, mô hình và tài nguyên chung, không theo kết quả đẹp."""
     selected = {key: config.get(key) for key in ('model', 'prompt_version', 'byte_limit', 'dom_token_budget',
-                'max_calls', 'max_decisions', 'case_timeout_s', 'versions', 'app_source_sha256', 'files_sha256')}
+                'max_calls', 'max_decisions', 'case_timeout_s', 'versions', 'app_source_sha256', 'files_sha256',
+                'target_environment', 'base_url', 'application_revision', 'revision_source')}
     selected['case'] = case
     return digest(json.dumps(selected, ensure_ascii=False, sort_keys=True).encode())
 
@@ -115,12 +140,22 @@ def scheduled_inventory(rows, stages, scenarios, repetitions):
             'fully_represented': expected == actual}
 
 
+def check_cohort(cohorts, cohort, config, run_id):
+    """Không gộp các deployment online chưa kiểm chứng vào cùng bảng."""
+    environment = (config.get('target_environment', 'local'), config.get('base_url'))
+    identity = (*environment, run_id if environment[0] == 'online' else None)
+    if cohort in cohorts and cohorts[cohort] != identity:
+        raise ValueError('cohort_environment_mismatch')
+    cohorts[cohort] = identity
+
+
 def load_records(reader, sources):
     """Hai adapter giữ riêng nhãn ứng dụng, kỳ vọng Oracle và từng attempt."""
-    records, inventory, case_cache = [], [], {}
+    records, inventory, case_cache, cohort_environments = [], [], {}, {}
     for spec in sources:
         directory = ROOT / spec['path']
         config = reader.json(directory / 'configuration.json')
+        check_cohort(cohort_environments, spec['cohort'], config, directory.name)
         rows = reader.json(directory / 'results.json')
         refs = {}
         if spec['adapter'] == 'step7':
@@ -150,6 +185,8 @@ def load_records(reader, sources):
                 raise ValueError('duplicate_attempt_in_source')
             identities.add(record['attempt_id'])
             record['configuration_signature'] = signature(config, case)
+            # Deployment identity is not independently verified by the current harness.
+            record['revision_controlled'] = config.get('target_environment') != 'online'
             record['events_path'] = str(event_path.relative_to(ROOT)) if event_path.exists() else None
             record['coverage'] = measure_evidence(case, events, row)
             record['source_row_sha256'] = digest(json.dumps(row, ensure_ascii=False, sort_keys=True).encode())
@@ -197,9 +234,11 @@ def pair_records(records):
         if a['configuration_signature'] != b['configuration_signature']:
             unpaired.append({'key': key, 'reason': 'configuration_mismatch', 'attempt_ids': [a['attempt_id'], b['attempt_id']]})
             continue
-        eligible = a['application_label'] is not None and a['application_label'] == b['application_label']
+        controlled = a.get('revision_controlled', True) and b.get('revision_controlled', True)
+        eligible = controlled and a['application_label'] is not None and a['application_label'] == b['application_label']
         pairs.append({'key': key, 'A': a['attempt_id'], 'B': b['attempt_id'], 'label_comparable': eligible,
-                      'reason': 'same_verified_label' if eligible else 'unverified_or_disagreeing_label'})
+                      'reason': 'same_verified_label' if eligible else ('deployment_revision_uncontrolled' if not controlled
+                                                                         else 'unverified_or_disagreeing_label')})
     return pairs, unpaired
 
 
@@ -217,6 +256,7 @@ def main():
     """Kiểm nguồn, chuẩn hóa, kiểm schema và xuất phân tích không sửa dữ liệu cũ."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--sources', type=Path, help='Danh mục JSON các nguồn; mặc định dùng tập lịch sử.')
     args = parser.parse_args()
     out = args.output or ROOT / 'runs/evaluation' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     out.mkdir(parents=True, exist_ok=False)
@@ -226,7 +266,8 @@ def main():
     van_source = Path('C:/Users/Admin/Downloads/Viết báo_11_2026_vân_gd1+2.md')
     if van_source.exists():
         reader.read(van_source)
-    records, inventory = load_records(reader, SOURCES)
+    sources = read_sources(reader, args.sources) if args.sources else SOURCES
+    records, inventory = load_records(reader, sources)
     from jsonschema import Draft202012Validator
     schema = reader.json(ROOT / 'contracts/evaluation-record.schema.json')
     validator = Draft202012Validator(schema)
@@ -237,7 +278,7 @@ def main():
     if not reader.verify():
         raise ValueError('input_integrity_failed')
     manifest = {'analysis_version': 'step9-v1', 'method': 'retrospective', 'created_utc': datetime.now(timezone.utc).isoformat(),
-                'sources': SOURCES, 'inventory': inventory, 'files': list(reader.files.values()),
+                'sources': sources, 'inventory': inventory, 'files': list(reader.files.values()),
                 'source_inputs_unchanged': False, 'analysis_status': 'IN_PROGRESS',
                 'analysis_source_sha256': {str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in
                     [ROOT / 'run_step9.py', ROOT / 'report_step9.py', *sorted((ROOT / 'src/webtest/evaluation').glob('*.py'))]}}

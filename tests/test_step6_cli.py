@@ -41,6 +41,23 @@ class CLITests(unittest.TestCase):
         self.assertEqual(args.max_calls, 30)
         self.assertEqual(args.max_decisions, 15)
 
+    def test_screenshot_masks_password_even_when_made_visible(self):
+        from unittest.mock import Mock
+        page = Mock()
+        self.module.save_screenshot(page, Path('unused.png'), {})
+        self.assertIn('input[name="password"]', page.locator.call_args.args[0])
+        self.assertIn('a[href^="mailto:"]', page.locator.call_args.args[0])
+
+    def test_online_requires_session_and_explicit_supported_case(self):
+        parser = self.module.argument_parser()
+        args = parser.parse_args(['--base-url', 'https://aura-mart-seven.vercel.app',
+                                  '--storage-state', 'state.json', '--cases', 'GH-06'])
+        self.assertEqual(self.module.target_options(args), ('https://aura-mart-seven.vercel.app', True))
+        for extra in ([], ['--cases', 'TT-03'], ['--cases', 'GH-06', '--variant', 'CRASH']):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                self.module.target_options(parser.parse_args(['--base-url', 'https://aura-mart-seven.vercel.app',
+                                                              '--storage-state', 'state.json', *extra]))
+
     def test_each_case_gets_independent_model_budget(self):
         """Hai ca dùng cùng client nhưng bộ đếm gọi riêng và cùng giới hạn."""
         class FakeAgent:

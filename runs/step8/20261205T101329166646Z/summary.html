@@ -1,0 +1,67 @@
+<meta charset="utf-8"><title>Bước 8 — Oracle</title><style>body{font:16px system-ui;margin:28px}td,th{padding:8px;border:1px solid #ccd}table{border-collapse:collapse}</style><h1>Kết quả bước 8 — Oracle</h1><p>Đáp án và hậu kiểm giữ riêng kết luận gốc. Nhãn do công cụ xác minh; chưa có xác nhận độc lập của thành viên.</p><pre>{
+  &quot;llm:task_condition&quot;: {
+    &quot;assigned&quot;: 1,
+    &quot;verified_scenarios&quot;: 1,
+    &quot;expected_matches&quot;: 1,
+    &quot;incorrect_decisive&quot;: 0,
+    &quot;verdicts&quot;: {
+      &quot;PASS&quot;: 1
+    },
+    &quot;inconclusive_reasons&quot;: {},
+    &quot;resources&quot;: {
+      &quot;observed_input_tokens&quot;: 3844,
+      &quot;observed_output_tokens&quot;: 83,
+      &quot;observed_total_tokens&quot;: 4270,
+      &quot;calls_missing_usage&quot;: 0,
+      &quot;generate_calls&quot;: 1,
+      &quot;count_calls&quot;: 2,
+      &quot;elapsed_s&quot;: 6.4332,
+      &quot;total_with_setup_s&quot;: 7.702169900003355,
+      &quot;median_runner_s&quot;: 6.4332
+    }
+  },
+  &quot;llm:task_only&quot;: {
+    &quot;assigned&quot;: 1,
+    &quot;verified_scenarios&quot;: 1,
+    &quot;expected_matches&quot;: 0,
+    &quot;incorrect_decisive&quot;: 0,
+    &quot;verdicts&quot;: {
+      &quot;INCONCLUSIVE&quot;: 1
+    },
+    &quot;inconclusive_reasons&quot;: {
+      &quot;missing_evidence&quot;: 1
+    },
+    &quot;resources&quot;: {
+      &quot;observed_input_tokens&quot;: 3774,
+      &quot;observed_output_tokens&quot;: 115,
+      &quot;observed_total_tokens&quot;: 4057,
+      &quot;calls_missing_usage&quot;: 0,
+      &quot;generate_calls&quot;: 1,
+      &quot;count_calls&quot;: 2,
+      &quot;elapsed_s&quot;: 13.2847,
+      &quot;total_with_setup_s&quot;: 15.082331199999317,
+      &quot;median_runner_s&quot;: 13.2847
+    }
+  },
+  &quot;verification:integration&quot;: {
+    &quot;assigned&quot;: 1,
+    &quot;verified_scenarios&quot;: 1,
+    &quot;expected_matches&quot;: 1,
+    &quot;incorrect_decisive&quot;: 0,
+    &quot;verdicts&quot;: {
+      &quot;PASS&quot;: 1
+    },
+    &quot;inconclusive_reasons&quot;: {},
+    &quot;resources&quot;: {
+      &quot;observed_input_tokens&quot;: null,
+      &quot;observed_output_tokens&quot;: null,
+      &quot;observed_total_tokens&quot;: null,
+      &quot;calls_missing_usage&quot;: null,
+      &quot;generate_calls&quot;: 0,
+      &quot;count_calls&quot;: 0,
+      &quot;elapsed_s&quot;: 0.641,
+      &quot;total_with_setup_s&quot;: 2.485351700001047,
+      &quot;median_runner_s&quot;: 0.641
+    }
+  }
+}</pre><table><tr><th>Nhóm</th><th>Ca</th><th>Biến thể</th><th>Cách</th><th>Lặp</th><th>Đáp án</th><th>Kết luận</th><th>Audit</th><th>Lý do</th></tr><tr><td>verification</td><td>GH-06</td><td>none</td><td>integration</td><td>1</td><td>PASS</td><td>PASS</td><td>True</td><td>all_steps_passed</td></tr><tr><td>llm</td><td>GH-06</td><td>none</td><td>task_only</td><td>1</td><td>PASS</td><td>INCONCLUSIVE</td><td>True</td><td>missing_evidence</td></tr><tr><td>llm</td><td>GH-06</td><td>none</td><td>task_condition</td><td>1</td><td>PASS</td><td>PASS</td><td>True</td><td>all_steps_passed</td></tr></table>

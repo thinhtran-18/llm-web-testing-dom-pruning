@@ -1,0 +1,128 @@
+[
+  {
+    "path": "runs/step8/20261205T095708629845Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T095708629845Z",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T095746392640Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T095746392640Z",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T095937289638Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T095937289638Z",
+    "planned": {
+      "verification": 1,
+      "llm": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T100113095463Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T100113095463Z",
+    "planned": {
+      "verification": 1,
+      "llm": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T100241364809Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T100241364809Z",
+    "planned": {
+      "verification": 1,
+      "llm": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T100347874371Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T100347874371Z",
+    "planned": {
+      "verification": 1,
+      "llm": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T100422277971Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T100422277971Z",
+    "planned": {
+      "verification": 1,
+      "llm": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T101029994002Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T101029994002Z",
+    "planned": {
+      "verification": 1,
+      "llm": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T101329166646Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T101329166646Z",
+    "planned": {
+      "verification": 1,
+      "llm": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T143309659891Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T143309659891Z",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T143332463482Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T143332463482Z",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T143408272936Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T143408272936Z",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T143422227849Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T143422227849Z",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261205T143546869057Z",
+    "adapter": "step8",
+    "cohort": "online_20261205T143546869057Z",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  }
+]

@@ -57,6 +57,7 @@
     "total_with_setup_s"
   ],
   "properties": {
+    "revision_controlled": {"type": "boolean"},
     "record_version": {
       "type": "string"
     },
