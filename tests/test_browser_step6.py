@@ -29,6 +29,28 @@ class BrowserStep6Tests(unittest.TestCase):
         self.page = self.browser.new_page()
         self.addCleanup(self.page.close)
 
+    def test_https_navigation_requires_explicit_trusted_origin(self):
+        self.page.route('https://shop.example.test/**', lambda route: route.fulfill(
+            status=200, content_type='text/html', body='<a href="/next">Next</a>'))
+        self.page.goto('https://shop.example.test/')
+        obs, targets = snapshot.capture_snapshot(self.page)
+        node = next(n for n in obs['nodes'] if n['name'] == 'Next')
+        result = executor.execute_action(self.page, command(obs, node), targets, time.monotonic() + 5,
+                                         expected_origin='https://shop.example.test')
+        self.assertTrue(result['action_ok'])
+        self.assertEqual(self.page.url, 'https://shop.example.test/next')
+
+    def test_https_navigation_blocks_another_origin_even_when_configured(self):
+        self.page.route('https://shop.example.test/**', lambda route: route.fulfill(
+            status=200, content_type='text/html', body='<a href="https://other.example.test/">Other</a>'))
+        self.page.goto('https://shop.example.test/')
+        obs, targets = snapshot.capture_snapshot(self.page)
+        node = next(n for n in obs['nodes'] if n['name'] == 'Other')
+        result = executor.execute_action(self.page, command(obs, node), targets, time.monotonic() + 5,
+                                         expected_origin='https://shop.example.test')
+        self.assertEqual(result['reason'], 'unsafe_destination')
+        self.assertFalse(result['dispatched'])
+
     def test_snapshot_targets_only_the_selected_duplicate(self):
         """Bấm đúng nút đã chọn khi hai nút có cùng tên."""
         self.page.set_content("""

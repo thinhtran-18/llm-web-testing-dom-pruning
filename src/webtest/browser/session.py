@@ -72,8 +72,9 @@ class BrowserSession:
         self.page = page
         initial_url = urlsplit(page.url)
         trusted = urlsplit(expected_origin or page.url)
-        self._initial_origin = (trusted.scheme, trusted.hostname, trusted.port)
-        if (initial_url.scheme, initial_url.hostname, initial_url.port) != self._initial_origin:
+        self._initial_origin = (trusted.scheme, trusted.hostname, trusted.port or (443 if trusted.scheme == 'https' else 80 if trusted.scheme == 'http' else None))
+        self._expected_origin = expected_origin
+        if (initial_url.scheme, initial_url.hostname, initial_url.port or (443 if initial_url.scheme == 'https' else 80 if initial_url.scheme == 'http' else None)) != self._initial_origin:
             raise ValueError('origin_changed')
         self._case_id = case_id
         self._secrets = secrets or {}
@@ -97,7 +98,7 @@ class BrowserSession:
     def observe_evidence(self, *, deadline):
         """Thu cùng DOM công khai khi chờ kết quả, không dựng map thao tác chưa dùng."""
         current = urlsplit(self.page.url)
-        if (current.scheme, current.hostname, current.port) != self._initial_origin:
+        if (current.scheme, current.hostname, current.port or (443 if current.scheme == 'https' else 80 if current.scheme == 'http' else None)) != self._initial_origin:
             raise ValueError('origin_changed')
         raw, _ = capture_snapshot(self.page, timeout_ms=self._remaining_ms(deadline), with_targets=False)
         if self._clock() >= deadline:
@@ -146,7 +147,7 @@ class BrowserSession:
     def observe(self, *, deadline=None):
         """Đọc DOM hiện tại và cho form ban đầu thời gian ngắn để hydrate."""
         current = urlsplit(self.page.url)
-        if (current.scheme, current.hostname, current.port) != self._initial_origin:
+        if (current.scheme, current.hostname, current.port or (443 if current.scheme == 'https' else 80 if current.scheme == 'http' else None)) != self._initial_origin:
             raise ValueError('origin_changed')
         if self._last_snapshot is None and self._case_id in {"DN-01", "TT-03"} and not self._signals["crash"]:
             path = urlsplit(self.page.url).path
@@ -199,7 +200,7 @@ class BrowserSession:
             return execution
 
         current_url = urlsplit(self.page.url)
-        if (current_url.scheme, current_url.hostname, current_url.port) != self._initial_origin:
+        if (current_url.scheme, current_url.hostname, current_url.port or (443 if current_url.scheme == 'https' else 80 if current_url.scheme == 'http' else None)) != self._initial_origin:
             return finish({'status': 'rejected', 'action_ok': False, 'dispatched': False,
                            'reason': 'origin_changed', 'navigation': False, 'started': started})
 
@@ -238,7 +239,10 @@ class BrowserSession:
                     return finish({"status": "rejected", "action_ok": False, "dispatched": False,
                                    "reason": "target_unavailable", "navigation": False, "started": started})
 
-        execution = execute_action(self.page, action, target_map, deadline, secrets=self._secrets, clock=self._clock)
+        options = {'secrets': self._secrets, 'clock': self._clock}
+        if self._expected_origin is not None:
+            options['expected_origin'] = self._expected_origin
+        execution = execute_action(self.page, action, target_map, deadline, **options)
         execution["started"] = started
         if self._fault is not None and execution["dispatched"] and self._remaining_ms(deadline) >= 1:
             try:

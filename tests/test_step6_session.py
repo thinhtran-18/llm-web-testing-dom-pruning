@@ -57,6 +57,13 @@ class BrowserSessionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             session.BrowserSession(self.page, 'DN-01', expected_origin='http://localhost:6321')
 
+    def test_https_default_port_equivalence(self):
+        self.page.route('https://shop.example.test/**', lambda route: route.fulfill(
+            content_type='text/html', body='<main>Online</main>'))
+        self.page.goto('https://shop.example.test/')
+        driver = session.BrowserSession(self.page, 'TK-03', expected_origin='https://shop.example.test:443')
+        self.assertIsNotNone(driver)
+
     def test_add_waits_for_success_notice_and_returns_current_target_map(self):
         """Chờ thông báo thêm giỏ đến muộn và giữ đúng các đích quan sát mới."""
         self.page.set_content("""

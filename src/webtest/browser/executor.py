@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import Error, TimeoutError
 
 from .snapshot import _PREFLIGHT, current_observation, page_signals
+from ..runner.environment import origin_key, normalize_origin
 
 _OPERATIONS = {"click", "fill", "select", "check", "uncheck"}
 _VALUE_OPERATIONS = {"fill", "select"}
@@ -45,7 +46,7 @@ def _local_origin(url):
         return None
 
 
-def execute_action(page, action, target_map, deadline, *, secrets=None, clock=time.monotonic):
+def execute_action(page, action, target_map, deadline, *, secrets=None, clock=time.monotonic, expected_origin=None):
     """Xác minh và thực thi lệnh trong ngân sách còn lại."""
     started = clock()
     dispatched = False
@@ -115,14 +116,22 @@ def execute_action(page, action, target_map, deadline, *, secrets=None, clock=ti
     url_before = page.url
     fingerprint = actual["fingerprint"]
     local_origin = _local_origin(url_before)
+    def allowed_origin(destination):
+        if expected_origin is None:
+            return local_origin is not None and _local_origin(destination) == local_origin
+        try:
+            trusted = origin_key(normalize_origin(expected_origin))
+            return origin_key(url_before) == trusted == origin_key(destination)
+        except ValueError:
+            return False
     if secret_fill or (operation == "click" and actual.get("credentialSubmit")):
         if not actual.get("credentialFormReady"):
             return result("rejected", "unsafe_credential_form")
-        if secret_fill and (local_origin is None or _local_origin(actual["credentialFormAction"]) != local_origin):
+        if secret_fill and not allowed_origin(actual["credentialFormAction"]):
             return result("rejected", "unsafe_destination")
     if operation == "click":
         for destination in (fingerprint["href"], fingerprint["formAction"]):
-            if destination and (local_origin is None or _local_origin(destination) != local_origin):
+            if destination and not allowed_origin(destination):
                 return result("rejected", "unsafe_destination")
     remaining = (deadline - clock()) * 1000
     if remaining < 1:

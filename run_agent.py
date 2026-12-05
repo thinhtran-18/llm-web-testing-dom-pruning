@@ -18,6 +18,7 @@ from webtest.runner.logging import RunLogger
 from webtest.runner.loop import run_case
 from webtest.runner.oracle_adapter import evaluate_step
 from webtest.runner.security import load_api_key, redact
+from webtest.runner.environment import origin_key
 from webtest.pruning.adapter import SnapshotPruner
 
 CASE_FILES = {'DN-01': 'dn-01-auramart.json', 'GH-02': 'gh-02-auramart.json',
@@ -63,8 +64,11 @@ def guard_navigation(route, origin):
     """Chặn điều hướng rời origin AuraMart được cấu hình, kể cả redirect."""
     request = route.request
     if request.is_navigation_request():
-        destination, expected = urlsplit(request.url), urlsplit(origin)
-        if (destination.scheme, destination.hostname, destination.port) != (expected.scheme, expected.hostname, expected.port):
+        try:
+            same_origin = origin_key(request.url) == origin_key(origin)
+        except ValueError:
+            same_origin = False
+        if not same_origin:
             route.abort()
             return
     route.continue_()
