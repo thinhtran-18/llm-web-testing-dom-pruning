@@ -1,0 +1,8 @@
+{
+  "case_id": "GH-06",
+  "verdict": "INCONCLUSIVE",
+  "reason": "setup_or_audit_error",
+  "error_type": "RuntimeError",
+  "phase": "authentication",
+  "session_http_status": 401
+}

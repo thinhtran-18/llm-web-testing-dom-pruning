@@ -35,12 +35,12 @@ def local_origin(value: str) -> str:
 
 
 def target_options(args):
-    """Online chỉ cho phép ca đã giới hạn và phiên thử chỉ định rõ."""
+    """Online yêu cầu ca chỉ định rõ và phiên thử cho các ca cần đăng nhập trước."""
     origin = normalize_origin(args.base_url)
     online = origin.startswith('https://')
-    if online and (origin != 'https://aura-mart-seven.vercel.app' or not args.storage_state
-                   or not args.cases or any(case not in {'GH-02', 'GH-06', 'TK-03'} for case in args.cases)
-                   or args.variant != 'none'):
+    if online and (origin != 'https://aura-mart-seven.vercel.app'
+                   or not args.cases or any(case not in CASE_FILES for case in args.cases)
+                   or args.variant != 'none' or (set(args.cases) != {'DN-01'} and not args.storage_state)):
         raise ValueError('online_requires_session_and_supported_cases')
     return (origin if online else local_origin(origin)), online
 
@@ -155,17 +155,22 @@ def save_screenshot(page, path: Path, login: dict) -> None:
         pass
 
 
-def result_html(rows: list[dict]) -> str:
+def result_html(rows: list[dict], *, online=False) -> str:
     """Tạo trang kết quả cục bộ không chứa đầu vào tài khoản hoặc khóa."""
-    cells = ''.join('<tr>' + ''.join(f'<td>{html.escape(str(row.get(k, "")))}</td>'
-                                   for k in ('case_id', 'agent', 'variant', 'verdict', 'reason', 'decisions', 'elapsed_s')) + '</tr>'
+    columns = ('case_id', 'agent', 'variant', 'verdict', 'reason', 'decisions', 'elapsed_s')
+    if online:
+        columns += ('application_observed',)
+    cells = ''.join('<tr>' + ''.join(f'<td>{html.escape(str(row.get(k, "")))}</td>' for k in columns) + '</tr>'
                     for row in rows)
+    target = 'online' if online else 'cục bộ'
+    audit_header = '<th>Hậu kiểm</th>' if online else ''
     return ('<!doctype html><meta charset="utf-8"><title>Kết quả Agent bước 6</title>'
             '<style>body{font:17px system-ui;margin:36px;background:#f5f7fa;color:#192433}'
             'table{border-collapse:collapse;background:white}th,td{padding:12px;border:1px solid #ccd5df;text-align:left}'
-            'h1{font-size:28px}</style><h1>Pilot Agent — AuraMart cục bộ</h1>'
+            f'h1{{font-size:28px}}</style><h1>Pilot Agent — AuraMart {target}</h1>'
             '<p>Kết quả kỹ thuật tích hợp; bộ lọc adapter chưa được nghiệm thu thay cho bộ lọc Huy. Nhãn độc lập chưa khóa.</p>'
-            '<table><tr><th>Ca</th><th>Agent</th><th>Biến thể</th><th>Kết luận</th><th>Lý do</th><th>Lượt</th><th>Giây</th></tr>'
+            '<table><tr><th>Ca</th><th>Agent</th><th>Biến thể</th><th>Kết luận</th><th>Lý do</th><th>Lượt</th><th>Giây</th>'
+            + audit_header + '</tr>'
             + cells + '</table>')
 
 
@@ -182,10 +187,17 @@ def main(argv=None) -> int:
                   'L-09': 'DN-01', 'L-07': 'TT-03', 'L-11': 'TT-03'}
     if args.variant != 'none' and cases != [compatible[args.variant]]:
         raise ValueError('variant_requires_matching_single_case')
-    login = {} if online else json.loads((args.runtime_dir / 'auramart-research-login.json').read_text('utf-8'))
-    state_file = args.storage_state if online else args.runtime_dir / 'auramart-research-state.json'
-    if online and not state_file.is_file():
-        raise ValueError('online_session_not_found')
+    if online:
+        from run_step8 import (AuditController, CART_PATH, OnlineSetupError, audit_safely, audit_state,
+                               guard_online_case, online_login, online_user, prepare_online_checkout)
+
+        login = online_login('DN-01:none') if 'DN-01' in cases else {}
+        state_file = args.storage_state
+        if any(case != 'DN-01' for case in cases) and not state_file.is_file():
+            raise ValueError('online_session_not_found')
+    else:
+        login = json.loads((args.runtime_dir / 'auramart-research-login.json').read_text('utf-8'))
+        state_file = args.runtime_dir / 'auramart-research-state.json'
     key = load_api_key() if args.agent == 'llm' else None
     known_secrets = tuple(v for v in (key, login.get('email'), login.get('password')) if v)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
@@ -210,38 +222,51 @@ def main(argv=None) -> int:
             agent = create_llm_agent(client, args.model, args.max_calls, known_secrets) if client is not None else None
             logger = RunLogger(output / case_id, secrets=known_secrets)
             case = load_case(ROOT / 'datasets' / 'cases' / CASE_FILES[case_id])
-            context = browser.new_context(**({} if case_id == 'DN-01' else {
-                'storage_state': str(state_file)}))
-            context.route('**/*', lambda route: guard_navigation(route, origin))
+            case_login = login if not online or case_id == 'DN-01' else {}
+            guarded = online and case_id in {'DN-01', 'TT-03'}
+            context_options = {} if case_id == 'DN-01' else {'storage_state': str(state_file)}
+            if guarded:
+                context_options['service_workers'] = 'block'
+            context = browser.new_context(**context_options)
+            if guarded:
+                context.route('**/*', lambda route: guard_online_case(route, origin, case_id))
+            else:
+                context.route('**/*', lambda route: guard_navigation(route, origin))
             page = context.new_page()
             fault_metadata = {'fault': args.variant, 'injected': False}
+            audit = {}
             private_trace = None
             trace_status = 'not_requested' if not args.private_trace else 'not_started'
             try:
-                if case_id != 'DN-01':
-                    # Phiên fixture được tạo độc lập, không đưa bí mật cho Agent.
-                    if online:
-                        status = context.request.get(origin + '/api/cart?locale=vi').status
-                        if status != 200:
-                            raise RuntimeError(f'online_session_check_http_{status}')
-                    elif ensure_user_session(context, origin, login, authenticate_local):
-                        context.storage_state(path=str(state_file))
-                fixture = prepare_case(context, page, origin, case_id)
+                if online:
+                    if case_id == 'TT-03' and online_user(context, origin).get('emailVerified') is not True:
+                        raise OnlineSetupError('online_checkout_verified_account_required')
+                    status = context.request.get(origin + CART_PATH, max_redirects=0, timeout=15000).status
+                    if status != (401 if case_id == 'DN-01' else 200):
+                        raise OnlineSetupError(f'online_session_check_http_{status}')
+                elif case_id != 'DN-01' and ensure_user_session(context, origin, case_login, authenticate_local):
+                    context.storage_state(path=str(state_file))
+                fixture = (prepare_online_checkout(context, page, origin, case) if guarded and case_id == 'TT-03'
+                           else prepare_case(context, page, origin, case_id))
                 fault = (install_step8_fault(page, context, origin, case_id, 'none') if online
                          else install_fault(page, context, origin, args.variant))
+                if guarded:
+                    fault = AuditController(fault, case_id)
                 if args.private_trace:
                     from webtest.runner.private_trace import LoginTrace, PrivateTrace
                     trace_type = LoginTrace if case_id == 'DN-01' else PrivateTrace
                     private_trace = trace_type(context, ROOT / '.local' / 'private-traces', stamp + '-' + case_id)
                     private_trace.start()
                     trace_status = 'started'
-                session = BrowserSession(page, case_id, secrets=login, fault_controller=fault,
+                session = BrowserSession(page, case_id, secrets=case_login, fault_controller=fault,
                                          settle_ms=case['steps'][0]['wait']['settle_ms'], expected_origin=origin,
                                          login_trace=private_trace if case_id == 'DN-01' else None)
                 selected_agent = agent or scripted_agent(case_id)
                 pruner = SnapshotPruner(args.mode, args.dom_budget, counter=agent.count_tokens if agent else None,
                                         model_token_budget=args.dom_token_budget, secrets=known_secrets)
                 logger.write({'event': 'configuration', 'fixture': fixture, 'agent': args.agent,
+                              'target_environment': 'online' if online else 'local', 'base_url': origin,
+                              'application_revision': None, 'revision_source': 'unknown' if online else 'local',
                               'model': args.model if agent else None, 'prompt_version': getattr(agent, 'prompt_version', None),
                               'dom_budget': args.dom_budget, 'dom_budget_unit': 'utf8_bytes',
                               'dom_token_budget': args.dom_token_budget, 'mode': args.mode, 'max_decisions': args.max_decisions,
@@ -252,9 +277,17 @@ def main(argv=None) -> int:
                                    'max_calls': args.max_calls, 'case_timeout_s': args.case_timeout})
                 fault_metadata = fault.metadata()
                 logger.write({'event': 'fault_postcheck', 'metadata': fault_metadata})
-                save_screenshot(page, output / case_id / 'final.png', login)
+                if guarded:
+                    _, observed, details = audit_safely(result, lambda: audit_state(
+                        page, context, origin, case_id, args.variant, result, fault_metadata,
+                        login=case_login if case_id == 'DN-01' else None))
+                    audit = {'application_observed': observed, 'audit_verified': observed == 'PASS', 'audit_details': details}
+                    logger.write({'event': 'application_postcheck', **audit})
+                if not (guarded and case_id == 'DN-01') or audit.get('audit_verified'):
+                    save_screenshot(page, output / case_id / 'final.png', case_login)
             except Exception as error:
-                result = {'case_id': case_id, 'verdict': 'INCONCLUSIVE', 'reason': 'setup_error',
+                reason = str(error) if online and isinstance(error, OnlineSetupError) else 'setup_error'
+                result = {'case_id': case_id, 'verdict': 'INCONCLUSIVE', 'reason': reason,
                           'error_type': type(error).__name__, 'decisions': 0}
                 if not logger.result_path.exists():
                     logger.save_result(result)
@@ -270,7 +303,7 @@ def main(argv=None) -> int:
                         trace_status = 'trace_failed_private_data_may_remain'
                         logger.write({'event': 'private_trace', 'status': trace_status})
             row = {**result, 'agent': args.agent, 'variant': args.variant,
-                   'trace_status': trace_status, **pilot_metadata(args.variant, fault_metadata)}
+                   'trace_status': trace_status, **pilot_metadata(args.variant, fault_metadata), **audit}
             rows.append(row)
             print(json.dumps({k: row.get(k) for k in ('case_id', 'agent', 'variant', 'verdict', 'reason', 'decisions', 'elapsed_s')}, ensure_ascii=False), flush=True)
             RunLogger(output, secrets=known_secrets).write({'event': 'case_finished', 'result': row})
@@ -279,7 +312,7 @@ def main(argv=None) -> int:
             if result.get('reason') == 'user_stop':
                 break
         (output / 'summary.json').write_text(json.dumps(redact(rows, known_secrets), ensure_ascii=False, indent=2), encoding='utf-8')
-        report = result_html(rows)
+        report = result_html(redact(rows, known_secrets), online=online)
         (output / 'summary.html').write_text(report, encoding='utf-8')
         print('REPORT=' + str(output), flush=True)
         if not args.headless:
@@ -292,12 +325,14 @@ def main(argv=None) -> int:
                     summary_page.wait_for_timeout(1000)
             except (KeyboardInterrupt, Exception):
                 pass
-    return 0 if all(row['pilot_valid'] and row['verdict'] in {'PASS', 'ONR', 'NLE', 'CRASH'} for row in rows) else 1
+    return 0 if all(row['pilot_valid'] and row['verdict'] in {'PASS', 'ONR', 'NLE', 'CRASH'}
+                    and ('application_observed' not in row or row['application_observed'] is not None) for row in rows) else 1
 
 
 if __name__ == '__main__':
     try:
         raise SystemExit(main())
     except Exception as error:
-        print(json.dumps({'status': 'failed', 'reason': type(error).__name__}), flush=True)
+        reason = str(error) if isinstance(error, ValueError) and str(error) == 'online_login_credentials_required' else type(error).__name__
+        print(json.dumps({'status': 'failed', 'reason': reason}), flush=True)
         raise SystemExit(1) from None

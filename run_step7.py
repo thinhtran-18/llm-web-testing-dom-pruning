@@ -36,7 +36,8 @@ SCENARIOS = [('DN-01', 'none', 'PASS'), ('GH-02', 'none', 'PASS'), ('TT-03', 'no
              ('DN-01', 'L-09', 'NLE'), ('TT-03', 'L-11', 'NLE'), ('GH-02', 'CRASH', 'CRASH')]
 MODES = ('task_only', 'task_condition')
 ONLINE_ORIGIN = 'https://aura-mart-seven.vercel.app'
-ONLINE_SCENARIOS = ('GH-02:none', 'GH-02:L-01')
+ONLINE_SCENARIOS = [('GH-02', 'none', 'PASS'), ('GH-02', 'L-01', 'ONR'),
+                    ('GH-06', 'none', 'PASS'), ('TK-03', 'none', 'PASS'), ('TT-03', 'none', 'PASS')]
 CART_PATH = '/api/cart?locale=vi'
 
 
@@ -46,11 +47,11 @@ def save(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
 
 
-def guard_online_cart(route, origin):
+def guard_online_cart(route, origin, *, allow_write=True):
     """Cho phép trang đọc dữ liệu và chỉ cho phép ghi vào API giỏ thử."""
     request = route.request
     if request.method not in {'GET', 'HEAD', 'OPTIONS'} and (
-        request.method != 'PUT' or request.url != origin + CART_PATH or request.is_navigation_request()
+        not allow_write or request.method != 'PUT' or request.url != origin + CART_PATH or request.is_navigation_request()
     ):
         route.abort()
         return
@@ -140,8 +141,10 @@ def main(argv=None):
     parser.add_argument('--verification-only', action='store_true', help='Chỉ đối chiếu trạng thái trực tiếp, không gọi Gemini.')
     parser.add_argument('--base-url', default='http://127.0.0.1:3338')
     parser.add_argument('--storage-state', type=Path, help='Tệp phiên đăng nhập từ tài khoản thử riêng dùng cho online.')
-    parser.add_argument('--scenario', choices=[f'{case_id}:{variant}' for case_id, variant, _ in SCENARIOS],
-                        help=f'Chọn một ca/biến thể. Online hỗ trợ {", ".join(ONLINE_SCENARIOS)}.')
+    online_choices = [f'{case_id}:{variant}' for case_id, variant, _ in ONLINE_SCENARIOS]
+    local_choices = [f'{case_id}:{variant}' for case_id, variant, _ in SCENARIOS]
+    parser.add_argument('--scenario', choices=list(dict.fromkeys(local_choices + online_choices)),
+                        help=f'Chọn một ca/biến thể. Online hỗ trợ {", ".join(online_choices)}.')
     args = parser.parse_args(argv)
     if args.repetitions < 2:
         parser.error('Cần ít nhất hai lần lặp để cân bằng thứ tự A/B.')
@@ -152,9 +155,12 @@ def main(argv=None):
             origin = local_origin(origin)
     except ValueError:
         parser.error('URL phải là origin AuraMart hợp lệ.')
-    if online and (origin != ONLINE_ORIGIN or not args.storage_state or args.scenario not in ONLINE_SCENARIOS):
-        parser.error('Online cần origin AuraMart, --storage-state và --scenario GH-02:none hoặc GH-02:L-01.')
-    scenarios = [s for s in SCENARIOS if args.scenario is None or f'{s[0]}:{s[1]}' == args.scenario]
+    if online and (origin != ONLINE_ORIGIN or not args.storage_state or args.scenario not in online_choices):
+        parser.error(f'Online cần origin AuraMart, --storage-state và --scenario trong {", ".join(online_choices)}.')
+    scenarios = [s for s in (ONLINE_SCENARIOS if online else SCENARIOS)
+                 if args.scenario is None or f'{s[0]}:{s[1]}' == args.scenario]
+    if not scenarios:
+        parser.error('Kịch bản này yêu cầu chế độ online.')
     runtime = ROOT / '.local/auramart-step6'
     state_secrets = []
     if online:
@@ -204,15 +210,23 @@ def main(argv=None):
     if client:
         config['versions']['google-genai'] = version('google-genai')
     if online:
+        from run_step8 import (AuditController, audit_safely, audit_state, guard_online_case,
+                               OnlineSetupError, online_user, prepare_online_checkout)
+
         session_setup = Path(__file__).with_name('setup_auramart_session.py')
+        shared_sources = [Path(__file__).with_name(name) for name in ('run_step8.py', 'report_step7.py')]
         config.update(application_revision=None, revision_source='unknown', app_source_sha256=None,
-                      session_setup_sha256=hashlib.sha256(session_setup.read_bytes()).hexdigest())
+                      session_setup_sha256=hashlib.sha256(session_setup.read_bytes()).hexdigest(),
+                      audit_sources_sha256={path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+                                            for path in shared_sources})
         with ZipFile(out / 'source.zip', 'w', compression=ZIP_DEFLATED) as archive:
             for name in config['files_sha256']:
                 archive.write(ROOT / name, arcname=Path(name).as_posix())
             archive.write(ROOT / 'run_agent.py', arcname='run_agent.py')
             archive.write(Path(__file__), arcname='run_step7.py')
             archive.write(session_setup, arcname='setup_auramart_session.py')
+            for path in shared_sources:
+                archive.write(path, arcname=path.name)
     save(out / 'configuration.json', config)
     rows, verification, replay = [], [], []
     with sync_playwright() as pw:
@@ -235,13 +249,19 @@ def main(argv=None):
             result = None
             session_status = None
             phase = 'authentication'
+            online_checkout = online and case_id == 'TT-03'
             try:
                 if online:
                     context = browser.new_context(storage_state=online_state, service_workers='block')
-                    context.route('**/*', lambda route: guard_online_cart(route, origin))
+                    if online_checkout:
+                        context.route('**/*', lambda route: guard_online_case(route, origin, case_id))
+                    else:
+                        context.route('**/*', lambda route: guard_online_cart(route, origin, allow_write=case_id != 'TK-03'))
                     session_status = context.request.get(origin + CART_PATH, max_redirects=0).status
                     if session_status != 200:
                         raise RuntimeError('online_session_check_failed')
+                    if online_checkout and online_user(context, origin).get('emailVerified') is not True:
+                        raise OnlineSetupError('online_checkout_verified_account_required')
                 else:
                     context = browser.new_context(**({'storage_state': str(state)}
                                 if case_id != 'DN-01' and state.exists() else {}))
@@ -250,10 +270,13 @@ def main(argv=None):
                         context.storage_state(path=str(state))
                 page = context.new_page()
                 phase = 'fixture'
-                fixture = prepare_case(context, page, origin, case_id)
-                phase = 'runner'
                 case = load_case(ROOT / 'datasets/cases' / CASE_FILES[case_id])
+                fixture = (prepare_online_checkout(context, page, origin, case) if online_checkout
+                           else prepare_case(context, page, origin, case_id))
+                phase = 'runner'
                 fault = install_fault(page, context, origin, variant)
+                if online:
+                    fault = AuditController(fault, case_id)
                 session = RecordedSession(BrowserSession(page, case_id, secrets=login, fault_controller=fault,
                                           settle_ms=case['steps'][0]['wait']['settle_ms'], expected_origin=origin), secrets)
                 counter = agent.count_tokens if isinstance(agent, LLMAgent) else None
@@ -263,17 +286,26 @@ def main(argv=None):
                 result = run_case(case, agent, session, pruner, evaluate_step, {**config, 'logger': logger})
                 frames = session.frames
                 phase = 'audit'
-                label = audit_label(page, context, origin, case_id, variant, result, fault.metadata()) if capture else None
-                if not online or urlsplit(page.url).path.rstrip('/') == '/vi/cart':
+                metadata = fault.metadata()
+                label, details = None, {}
+                if capture and online:
+                    result, label, details = audit_safely(result, lambda: audit_state(
+                        page, context, origin, case_id, variant, result, metadata))
+                elif capture:
+                    label = audit_label(page, context, origin, case_id, variant, result, metadata)
+                if not online or urlsplit(page.url).path.rstrip('/') in {'/vi/cart', '/vi/products'}:
                     save_screenshot(page, directory / 'final.png', login)
-                return result, fault.metadata(), label, frames
+                return result, metadata, label, frames, details
             except Exception as error:
                 failure = {'case_id': case_id, 'verdict': 'INCONCLUSIVE', 'reason': 'setup_or_audit_error',
                            'error_type': type(error).__name__, 'phase': phase}
-                if online and phase == 'authentication':
-                    failure['session_http_status'] = session_status
+                if online:
+                    if phase == 'authentication':
+                        failure['session_http_status'] = session_status
+                    if isinstance(error, OnlineSetupError):
+                        failure['setup_reason'] = str(error)
                 save(directory / 'failure.json', failure)
-                return result or failure, fault.metadata() if fault else {}, None, frames
+                return result or failure, fault.metadata() if fault else {}, None, frames, {}
             finally:
                 if context is not None:
                     context.close()
@@ -281,10 +313,13 @@ def main(argv=None):
         # Thao tác viết sẵn giúp kiểm tra nhãn trước khi chạy Agent LLM.
         for case_id, variant, expected in scenarios:
             directory = out / 'verification' / f'{case_id}-{variant}'
-            result, metadata, observed, frames = execute(case_id, variant, 'integration', scripted_agent(case_id), directory, True)
+            result, metadata, observed, frames, details = execute(
+                case_id, variant, 'integration', scripted_agent(case_id), directory, True)
             verified = observed == expected and (variant == 'none' or metadata.get('injected') is True)
             item = {'case_id': case_id, 'variant': variant, 'expected': expected, 'observed': observed,
                     'verified': verified, 'fault': metadata, 'result': result}
+            if online:
+                item['audit_details'] = details
             verification.append(item)
             save(out / 'verification.json', redact(verification, secrets) if online else verification)
             save(directory / 'snapshots.json', frames)
@@ -331,7 +366,7 @@ def main(argv=None):
                 for mode in order:
                     directory = out / 'live' / f'{repeat + 1}-{case_id}-{variant}-{mode}'
                     agent = LLMAgent(client, config['model'], max_calls=8, secrets=secrets, timeout_s=15)
-                    result, metadata, _, _ = execute(case_id, variant, mode, agent, directory)
+                    result, metadata, _, _, _ = execute(case_id, variant, mode, agent, directory)
                     checked = verification[index]['verified']
                     label = expected if checked and result.get('reason') != 'setup_or_audit_error' and (variant == 'none' or metadata.get('injected')) else None
                     row = {**result, 'case_id': case_id, 'variant': variant, 'mode': mode, 'repeat': repeat + 1,

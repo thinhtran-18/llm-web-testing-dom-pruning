@@ -63,6 +63,12 @@ class SourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'fixture_version'):
             compatible_reference(base, ref)
 
+    def test_unknown_online_revision_cannot_validate_external_reference(self):
+        config = {'target_environment': 'online', 'base_url': 'https://aura-mart-seven.vercel.app',
+                  'app_source_sha256': None, 'files_sha256': {}}
+        with self.assertRaisesRegex(ValueError, 'reference_app_version_unverified'):
+            compatible_reference(config, dict(config))
+
     def test_pair_requires_same_configuration(self):
         """Không ghép A phiên bản cũ với B mới hoặc lấy lượt khác bù vào."""
         common = {'cohort': 'main', 'run_id': 'run', 'stage': 'llm', 'case_id': 'GH-06',

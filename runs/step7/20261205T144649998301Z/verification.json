@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "GH-06",
+    "variant": "none",
+    "expected": "PASS",
+    "observed": null,
+    "verified": false,
+    "fault": {},
+    "result": {
+      "case_id": "GH-06",
+      "verdict": "INCONCLUSIVE",
+      "reason": "setup_or_audit_error",
+      "error_type": "RuntimeError",
+      "phase": "authentication",
+      "session_http_status": 401
+    },
+    "audit_details": {}
+  }
+]

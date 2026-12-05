@@ -1,9 +1,14 @@
 """Kiểm tra cổng chạy không tự thực thi khi nhập và chính sách local."""
 
 import importlib.util
+from inspect import signature
+import json
+import os
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,13 +55,87 @@ class CLITests(unittest.TestCase):
 
     def test_online_requires_session_and_explicit_supported_case(self):
         parser = self.module.argument_parser()
-        args = parser.parse_args(['--base-url', 'https://aura-mart-seven.vercel.app',
-                                  '--storage-state', 'state.json', '--cases', 'GH-06'])
-        self.assertEqual(self.module.target_options(args), ('https://aura-mart-seven.vercel.app', True))
-        for extra in ([], ['--cases', 'TT-03'], ['--cases', 'GH-06', '--variant', 'CRASH']):
+        origin = 'https://aura-mart-seven.vercel.app'
+        for extra in (['--cases', 'GH-06', '--storage-state', 'state.json'], ['--cases', 'DN-01'],
+                      ['--cases', 'TT-03', '--storage-state', 'state.json']):
+            with self.subTest(extra=extra):
+                self.assertEqual(self.module.target_options(parser.parse_args(['--base-url', origin, *extra])),
+                                 (origin, True))
+        for extra in ([], ['--cases', 'TT-03'], ['--cases', 'DN-01', 'TT-03'],
+                      ['--cases', 'GH-06', '--storage-state', 'state.json', '--variant', 'CRASH']):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
-                self.module.target_options(parser.parse_args(['--base-url', 'https://aura-mart-seven.vercel.app',
-                                                              '--storage-state', 'state.json', *extra]))
+                self.module.target_options(parser.parse_args(['--base-url', origin, *extra]))
+
+    def test_online_login_requires_password_before_launching_browser(self):
+        argv = ['--base-url', 'https://aura-mart-seven.vercel.app', '--cases', 'DN-01', '--headless']
+        with patch.dict(os.environ, {}, clear=True), patch('playwright.sync_api.sync_playwright') as launch:
+            with self.assertRaisesRegex(ValueError, '^online_login_credentials_required$'):
+                self.module.main(argv)
+            launch.assert_not_called()
+
+    def test_online_agent_reuses_guard_and_audit_for_login_and_review(self):
+        origin = 'https://aura-mart-seven.vercel.app'
+        credentials = {'AURAMART_TEST_EMAIL': 'fixture@example.test', 'AURAMART_TEST_PASSWORD': 'fixture-secret'}
+        for case_id, status in [('DN-01', 401), ('TT-03', 200)]:
+            with self.subTest(case_id=case_id), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                state = root / 'state.json'
+                state.write_text('{}', encoding='utf-8')
+                output = root / 'report'
+                args = ['--base-url', origin, '--cases', case_id, '--storage-state', str(state),
+                        '--output', str(output), '--headless']
+                with (patch.dict(os.environ, credentials, clear=True),
+                      patch('playwright.sync_api.sync_playwright') as playwright,
+                      patch('demo.agent_auramart.prepare_case', return_value={}) as prepare,
+                      patch('demo.step8_auramart.install_fault') as fault,
+                      patch.object(self.module, 'run_case') as run,
+                      patch.object(self.module, 'save_screenshot'),
+                      patch('webtest.browser.session.BrowserSession') as session,
+                      patch('run_step8.guard_online_case') as guard,
+                      patch('run_step8.online_user', return_value={'emailVerified': True}) as user,
+                      patch('run_step8.prepare_online_checkout', return_value={}) as checkout,
+                      patch('run_step8.audit_online_login', return_value=('PASS', {'account_verified': True})) as audit_login,
+                      patch('run_step8.audit_legacy', return_value='PASS') as audit_checkout):
+                    browser = playwright.return_value.__enter__.return_value.chromium.launch.return_value
+                    context = browser.new_context.return_value
+                    context.request.get.return_value.status = status
+                    fault.return_value.metadata.return_value = {'fault': 'none', 'injected': False}
+
+                    def execute(case, agent, driver, pruner, oracle, config):
+                        result = {'case_id': case_id, 'verdict': 'PASS', 'reason': 'mock_verdict'}
+                        session.call_args.kwargs['fault_controller'].primary_requested = True
+                        config['logger'].save_result(result)
+                        return result
+
+                    run.side_effect = execute
+                    self.assertEqual(self.module.main(args), 0)
+                    route = Mock()
+                    route_handler = context.route.call_args.args[1]
+                    self.assertEqual(len(signature(route_handler).parameters), 1)
+                    route_handler(route)
+                    guard.assert_called_once_with(route, origin, case_id)
+                    if case_id == 'DN-01':
+                        browser.new_context.assert_called_once_with(service_workers='block')
+                        prepare.assert_called_once()
+                        checkout.assert_not_called()
+                        audit_login.assert_called_once()
+                        self.assertIsNone(audit_login.call_args.args[-1])
+                        user.assert_not_called()
+                    else:
+                        browser.new_context.assert_called_once_with(storage_state=str(state), service_workers='block')
+                        user.assert_called_once()
+                        checkout.assert_called_once()
+                        prepare.assert_not_called()
+                        audit_checkout.assert_called_once()
+                    summary = (output / 'summary.json').read_text(encoding='utf-8')
+                    self.assertEqual(json.loads(summary)[0]['application_observed'], 'PASS')
+                    events = [json.loads(line) for line in (output / case_id / 'events.jsonl').read_text(encoding='utf-8').splitlines()]
+                    configuration = next(event for event in events if event['event'] == 'configuration')
+                    self.assertEqual(configuration['base_url'], origin)
+                    self.assertEqual(configuration['target_environment'], 'online')
+                    self.assertEqual(configuration['revision_source'], 'unknown')
+                    self.assertNotIn(credentials['AURAMART_TEST_PASSWORD'], summary)
+                    self.assertEqual(state.read_text(encoding='utf-8'), '{}')
 
     def test_each_case_gets_independent_model_budget(self):
         """Hai ca dùng cùng client nhưng bộ đếm gọi riêng và cùng giới hạn."""

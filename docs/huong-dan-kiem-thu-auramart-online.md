@@ -49,6 +49,8 @@ DN-01 yêu cầu `AURAMART_TEST_EMAIL` và `AURAMART_TEST_PASSWORD` trong môi t
 
 Trước khi công bố kết quả, kiểm `configuration.json` có `target_environment: online`, `base_url` là URL HTTPS; đối chiếu `results.json`, `events.jsonl` và ảnh đã che. Nếu phiên hết hạn hoặc SKU không có, không gán đó là lỗi ứng dụng. Phiên bản deployment chưa xác minh được tự động, vì vậy không dùng hash app rỗng để tuyên bố hai lượt cùng phiên bản.
 
+Quan sát trực tiếp Vercel lúc 21:46 ngày 05/12/2026 (giờ Việt Nam): [deployment production hiện hành](https://vercel.com/thinhtran-aura-mart/aura-mart/BFEq2kgmXvVtzrnSuTP6ibt4Xj5T) hiển thị domain AuraMart, trạng thái Ready/Current và commit `6ffd3ea004453af9932f4b78d13c6597106735c8`. Đây là bằng chứng cho thời điểm kiểm tra, chưa chứng minh độc lập deployment không đổi ở mọi lượt đã chạy; các cặp online vẫn chưa được đánh dấu đủ điều kiện so sánh.
+
 ## 4. Chạy Gemini (tùy chọn)
 
 Chỉ khi có khóa Gemini hợp lệ được cấp riêng và ngân sách gọi được thống nhất, đặt biến môi trường `GEMINI_API_KEY` theo cách riêng tư của hệ thống rồi đổi `--agent scripted` thành `--agent llm --repetitions 1`. Không đưa khóa vào Git, file báo cáo hoặc nội dung chat. Lượt Gemini có thể chưa kết luận hoặc lỗi dịch vụ; giữ nguyên kết quả và lý do.
@@ -80,13 +82,13 @@ Báo cáo ghi `REPORT` trong JSON đầu ra, kèm danh mục, hash nguồn và c
 
 Danh mục [online-sources-20261205.json](online-sources-20261205.json) ghi 14 lần chạy GH-06/GH-02/TK-03/TT-03: 42 lượt và 14 cặp ghi nhận; không có cặp đủ điều kiện so sánh deployment. Ba ảnh TT-03 có thông tin liên hệ ở chân trang được giữ cục bộ và không đưa vào Git; JSON, sự kiện và source archive được giữ để đối soát.
 
-`run_agent.py` nhận `--base-url`, `--storage-state` và các ca online GH-02, GH-06, TK-03 với biến thể `none`. GH-06 đã chạy thật với ngân sách 100.000 byte; mặc định 6.000 byte có thể không giữ đủ bằng chứng:
+`run_agent.py` nhận `--base-url`, `--storage-state` và các ca online GH-02, GH-06, TK-03, TT-03 với biến thể `none`; DN-01 dùng credential từ môi trường thay cho phiên có sẵn. GH-06 và TT-03 đã chạy thật với ngân sách 100.000 byte; mặc định 6.000 byte có thể không giữ đủ bằng chứng:
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 run_agent.py --base-url https://aura-mart-seven.vercel.app --storage-state .local/auramart-online/storage-state.json --cases GH-06 --agent scripted --dom-budget 100000
 ```
 
-`run_step7.py` nhận phiên online và hai kịch bản `GH-02:none`, `GH-02:L-01`; `--verification-only` không gọi Gemini. Hai kịch bản này đã kiểm chứng online lần lượt PASS và ONR. Các ca/biến thể bước 7 khác vẫn chỉ hỗ trợ localhost.
+`run_step7.py` nhận phiên online cho `GH-02:none`, `GH-02:L-01`, `GH-06:none`, `TK-03:none`, `TT-03:none`; `--verification-only` không gọi Gemini. Đã kiểm chứng online các bản chuẩn PASS và GH-02 L-01 ONR. Các ca/biến thể bước 7 khác vẫn chỉ hỗ trợ localhost.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 run_step7.py --base-url https://aura-mart-seven.vercel.app --storage-state .local/auramart-online/storage-state.json --scenario GH-02:none --verification-only

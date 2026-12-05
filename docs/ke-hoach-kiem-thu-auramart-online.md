@@ -2,7 +2,7 @@
 
 Ngày lập: **05/12/2026**. Trạng thái: **đang triển khai; chưa hoàn thành toàn bộ**.
 
-**Kiểm chứng tiếp theo:** GH-02, TK-03 và TT-03 bản chuẩn đã có verification PASS trên online; hai biến thể lọc TK-03 đã có verification ONR khi hook hoạt động. TT-03 chỉ xem lại đơn, có chặn ghi đơn/thanh toán. Step 7 đã kiểm GH-02 chuẩn PASS và L-01 ONR; `run_agent.py` đã kiểm GH-06 PASS khi dùng 100.000 byte, còn lượt 6.000 byte INCONCLUSIVE. Tài khoản đang dùng chỉ đăng nhập Google nên DN-01 email/mật khẩu chưa được chạy. Mai chưa xác nhận từ máy riêng; revision deployment chưa xác minh; nghiệm thu chung chưa kết thúc. Giỏ được trả về rỗng sau thử.
+**Kiểm chứng tiếp theo:** GH-02, TK-03 và TT-03 bản chuẩn đã có verification PASS trên online; hai biến thể lọc TK-03 đã có verification ONR khi hook hoạt động. TT-03 chỉ xem lại đơn, có chặn ghi đơn/thanh toán. Step 7 đã kiểm GH-02, GH-06, TK-03, TT-03 bản chuẩn PASS và GH-02 L-01 ONR; `run_agent.py` đã kiểm GH-06 và TT-03 PASS khi dùng 100.000 byte, còn lượt GH-06 6.000 byte INCONCLUSIVE. Tài khoản đang dùng chỉ đăng nhập Google nên DN-01 email/mật khẩu chưa được chạy. Mai chưa xác nhận từ máy riêng; deployment quan sát được tại thời điểm kiểm tra nhưng chưa xác minh xuyên suốt từng lượt; nghiệm thu chung chưa kết thúc. Giỏ được trả về rỗng sau thử.
 
 **Phân tích nguồn:** `run_step9.py` nhận `--sources` để phân tích riêng; danh mục hiện có 14 thư mục online, 42 lượt và 14 cặp nhận diện. Các cặp chưa đủ điều kiện so sánh do phiên bản deployment chưa được xác minh. Tập lịch sử vẫn có 130 lượt, 58 cặp và năm tệp chỉ số/nhãn/cặp đối chiếu khớp.
 

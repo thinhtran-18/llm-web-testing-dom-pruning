@@ -108,6 +108,8 @@ def case_from_source(reader, directory, config, case_id):
 
 def compatible_reference(base, reference):
     """Không dùng nhãn của app/fixture khác phiên bản để sửa nhãn cũ."""
+    if base.get('target_environment') == 'online' or reference.get('target_environment') == 'online':
+        raise ValueError('reference_app_version_unverified')
     if base.get('app_source_sha256') != reference.get('app_source_sha256'):
         raise ValueError('reference_app_version_mismatch')
     expected = {k.replace('\\', '/'): v for k, v in reference['files_sha256'].items()}
@@ -160,7 +162,9 @@ def load_records(reader, sources):
         refs = {}
         if spec['adapter'] == 'step7':
             ref_root = ROOT / spec['reference']
-            compatible_reference(config, reader.json(ref_root / 'configuration.json'))
+            ref_config = reader.json(ref_root / 'configuration.json')
+            if directory.resolve() != ref_root.resolve() or config.get('target_environment') != 'online':
+                compatible_reference(config, ref_config)
             for ref in reader.json(ref_root / 'verification.json'):
                 refs[(ref['case_id'], ref['variant'])] = {'verified': ref['verified'], 'application_label': ref['observed'],
                     'path': str((ref_root / 'verification.json').relative_to(ROOT))}
