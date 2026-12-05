@@ -15,7 +15,7 @@ Luồng chính: **ca JSON → Runner → Playwright → snapshot DOM → bộ l�
 
 ## Tình trạng và phạm vi
 
-Mã nguồn đã có các mô-đun tích hợp, ca mẫu và kiểm thử tự động. Đợt kiểm tra cục bộ ngày 04/12/2026 ghi nhận **239 kiểm thử đạt**; con số này gắn với phiên bản và môi trường của đợt kiểm tra, không phải số cố định cho mọi phiên bản.
+Mã nguồn đã có các mô-đun tích hợp, ca mẫu và kiểm thử tự động. Đợt kiểm tra ngày 05/12/2026 ghi nhận **268 kiểm thử đạt** trên máy Thịnh và bản clone mới; con số này gắn với phiên bản và môi trường của đợt kiểm tra, không phải số cố định cho mọi phiên bản.
 
 Các kết quả pilot và nhãn tự động **chưa thay thế xác minh độc lập** của Trang, Huy, Mai và Vân; nhóm chưa hoàn tất nghiệm thu giai đoạn 1–2. Không dùng các lượt thử để khẳng định phương pháp B luôn tốt hơn A. Tình trạng và phần việc còn lại nằm trong [tổng hợp công việc](docs/thinh_gd_1+2.md) và [biên bản nghiệm thu](docs/bien-ban-nghiem-thu-giai-doan-1-2.md).
 
@@ -34,7 +34,7 @@ src/webtest/pruning/       Bộ lọc DOM và bộ nối A/B
 src/webtest/agent/         Agent viết sẵn và Agent LLM
 src/webtest/runner/        Thực thi, điều phối, Oracle và ghi log
 src/webtest/evaluation/    Đối soát nhãn, bằng chứng và tính chỉ số
-run_agent.py               Chạy Agent trên AuraMart cục bộ
+run_agent.py               Chạy Agent trên AuraMart cục bộ hoặc online theo phạm vi hỗ trợ
 run_step7.py, report_step7.py  Đo token và xuất báo cáo
 run_step8.py, report_step8.py  Kiểm Oracle và xuất báo cáo
 run_step9.py, report_step9.py  Phân tích log và xuất chỉ số
@@ -69,10 +69,27 @@ python -m venv .venv
 
 **Kiểm Oracle trên AuraMart online:** xem [hướng dẫn chạy online](docs/huong-dan-kiem-thu-auramart-online.md). Đã kiểm verification online cho GH-02, GH-06, TK-03 và TT-03; DN-01 chờ tài khoản email/mật khẩu. Các runner chỉ hỗ trợ các ca và biến thể được nêu trong hướng dẫn; phân tích online chọn nguồn riêng và chưa xem deployment là đã được xác minh.
 
+Mỗi người dùng một tài khoản thử riêng. Các ca giỏ sẽ đặt lại giỏ, nên lưu và khôi phục dữ liệu cần giữ; không chạy đồng thời trên cùng tài khoản. TT-03 chỉ xem lại đơn, không đặt hàng. Sau khi cài theo hướng dẫn phía trên, mở Chrome thông thường và đăng nhập AuraMart, rồi trong PowerShell tại thư mục dự án chạy:
+
+```powershell
+# Cài browser-use vào môi trường riêng để tránh xung đột với Gemini của Agent.
+python -m venv .browser-venv
+.\.browser-venv\Scripts\python.exe -m pip install browser-use==1.0.9
+$env:PATH = (Resolve-Path .\.browser-venv\Scripts).Path + ';' + $env:PATH
+.\.venv\Scripts\python.exe -X utf8 setup_auramart_session.py --from-chrome
+
+# Chạy thử GH-06; không cần khóa Gemini.
+$base = 'https://aura-mart-seven.vercel.app'
+$state = '.local/auramart-online/storage-state.json'
+.\.venv\Scripts\python.exe -X utf8 run_step8.py --base-url $base --storage-state $state --agent scripted --scenario GH-06:none
+```
+
+Nếu Chrome hỏi quyền remote debugging, chọn **Allow**. Lệnh giữ cửa sổ báo cáo mở sau khi chạy; đóng cửa sổ đó để tiếp tục nhập lệnh. Dòng `REPORT=` cho biết nơi lưu kết quả; bản chuẩn có verification `PASS` khi đã xác minh. Kết quả A/B vẫn có thể `INCONCLUSIVE` nếu thiếu bằng chứng. Nếu báo HTTP 401, đăng nhập lại và tạo lại phiên. Không chia sẻ tệp phiên. Để chạy GH-02, TK-03, TT-03 và xem giới hạn của DN-01, dùng [hướng dẫn đầy đủ](docs/huong-dan-kiem-thu-auramart-online.md).
+
 - `python run_demo.py` mở demo Oracle trên TodoMVC công khai; đây là demo độc lập, không phải lượt Agent A/B.
-- `.\.venv\Scripts\python.exe -X utf8 run_agent.py --help` liệt kê tùy chọn chạy Agent; `-X utf8` giúp hiển thị tiếng Việt trên Windows. Để thực hiện ca AuraMart cần nhận và dựng đúng phiên bản ứng dụng, cơ sở dữ liệu, fixture và tài khoản thử từ nhóm. Chế độ LLM còn cần cấu hình khóa Gemini riêng và kết nối dịch vụ; không lưu khóa vào repo.
+- `.\.venv\Scripts\python.exe -X utf8 run_agent.py --help` liệt kê tùy chọn chạy Agent; `-X utf8` giúp hiển thị tiếng Việt trên Windows. Các ca online được hỗ trợ dùng phiên của tài khoản thử, không cần dựng ứng dụng hoặc cơ sở dữ liệu cục bộ. Chế độ LLM cần cấu hình khóa Gemini riêng và kết nối dịch vụ; không lưu khóa vào repo.
 - `run_step7.py` và `run_step8.py` phục vụ đo token và kiểm Oracle trên AuraMart đã chuẩn bị. Xem [báo cáo đo token](docs/bao-cao-do-token-dom.md) và [báo cáo Oracle](docs/bao-cao-kiem-tra-oracle.md) để hiểu cấu hình, phạm vi và các lượt thử.
-- `run_step9.py` phân tích lại log đã có, không gọi Gemini hay mở ứng dụng. Cần đúng các thư mục nguồn trong `SOURCES` và phiên bản tệp phù hợp; các thư mục nguồn đã được bàn giao trong `runs/`. Nếu thiếu nguồn hoặc phiên bản không khớp, lệnh sẽ dừng. Xem [báo cáo đối soát](docs/bao-cao-doi-soat-va-chi-so.md). Từ gốc repo, chạy `.\.venv\Scripts\python.exe -X utf8 run_step9.py`; khi thành công, chương trình in đường dẫn báo cáo, `records: 130`, `pairs: 58`, `unpaired: 0` và `source_inputs_unchanged: true`. Lượt phân tích mới được tạo riêng; dữ liệu cũ không bị ghi đè. Manifest lịch sử ghi 147 đầu vào, gồm một tài liệu Vân ngoài repo tại Downloads; nếu máy không có tài liệu này, manifest mới ghi 146 đầu vào. Đã kiểm tra năm bảng kết quả vẫn khớp; muốn đối chiếu đủ 147 nguồn cần nhận thêm đúng tài liệu gốc.
+- `run_step9.py` phân tích lại log đã có, không gọi Gemini hay mở ứng dụng. Chạy `.\.venv\Scripts\python.exe -X utf8 run_step9.py` để tính lại tập lịch sử: 130 lượt, 58 cặp. Chạy thêm `.\.venv\Scripts\python.exe -X utf8 run_step9.py --sources docs/online-sources-20261205.json` để phân tích riêng 42 lượt online và 14 cặp được nhận diện. Các cặp online chưa đủ điều kiện so sánh có kiểm soát do chưa xác minh phiên bản deployment xuyên suốt; không trộn chúng vào tập lịch sử. Báo cáo mới lưu riêng, không sửa log gốc. Xem [báo cáo đối soát](docs/bao-cao-doi-soat-va-chi-so.md).
 
 Gói dựng môi trường sạch và việc người khác tái lập toàn bộ pipeline vẫn đang chờ nghiệm thu. Không chia sẻ mật khẩu, API key, cookie, phiên đăng nhập hoặc trace riêng tư qua Git.
 
