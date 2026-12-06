@@ -86,7 +86,13 @@ $state = '.local/auramart-online/storage-state.json'
 
 Nếu Chrome hỏi quyền remote debugging, chọn **Allow**. Lệnh giữ cửa sổ báo cáo mở sau khi chạy; đóng cửa sổ đó để tiếp tục nhập lệnh. Dòng `REPORT=` cho biết nơi lưu kết quả; bản chuẩn có verification `PASS` khi đã xác minh. Kết quả A/B vẫn có thể `INCONCLUSIVE` nếu thiếu bằng chứng. Nếu báo HTTP 401, đăng nhập lại và tạo lại phiên. Không chia sẻ tệp phiên. Để chạy GH-02, TK-03, TT-03 và xem giới hạn của DN-01, dùng [hướng dẫn đầy đủ](docs/huong-dan-kiem-thu-auramart-online.md).
 
-Chế độ `--agent scripted` không cần khóa Gemini. Với `--agent llm`, mỗi người cấu hình khóa riêng trên máy; `gemini-3.5-flash-lite` là model mặc định và đã trả phản hồi trong lượt kiểm tra ngày 06/12/2026. Xem hướng dẫn đầy đủ để chạy LLM, xử lý timeout và giữ cấu hình A/B nhất quán.
+Chế độ `--agent scripted` không cần khóa Gemini. Với `--agent llm`, trưởng nhóm chuyển khóa dùng chung cho từng thành viên qua kênh riêng; mỗi người lưu khóa trên máy Windows của mình bằng lệnh sau rồi dán khóa khi được hỏi (ký tự không hiện):
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 setup_gemini_key.py
+```
+
+Khóa được mã hóa bằng DPAPI, không nằm trong Git. Nếu biến `GEMINI_API_KEY` đã được đặt, chương trình ưu tiên biến đó hơn khóa vừa lưu. `gemini-3.5-flash-lite` là model mặc định và đã trả phản hồi trong lượt kiểm tra ngày 06/12/2026. Xem hướng dẫn đầy đủ để chạy LLM, xử lý timeout và giữ cấu hình A/B nhất quán.
 
 - `python run_demo.py` mở demo Oracle trên TodoMVC công khai; đây là demo độc lập, không phải lượt Agent A/B.
 - `.\.venv\Scripts\python.exe -X utf8 run_agent.py --help` liệt kê tùy chọn chạy Agent; `-X utf8` giúp hiển thị tiếng Việt trên Windows. Các ca online được hỗ trợ dùng phiên của tài khoản thử, không cần dựng ứng dụng hoặc cơ sở dữ liệu cục bộ. Chế độ LLM cần cấu hình khóa Gemini riêng và kết nối dịch vụ; không lưu khóa vào repo.

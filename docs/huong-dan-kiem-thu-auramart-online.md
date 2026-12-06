@@ -55,7 +55,13 @@ Quan sát trực tiếp Vercel lúc 21:46 ngày 05/12/2026 (giờ Việt Nam): [
 
 ## 4. Chạy Gemini (tùy chọn)
 
-Chỉ khi có khóa Gemini hợp lệ được cấp riêng và ngân sách gọi được thống nhất, đặt biến môi trường `GEMINI_API_KEY` theo cách riêng tư của hệ thống rồi đổi `--agent scripted` thành `--agent llm --repetitions 1`. Không đưa khóa vào Git, file báo cáo hoặc nội dung chat. Lượt Gemini có thể chưa kết luận hoặc lỗi dịch vụ; giữ nguyên kết quả và lý do.
+Trưởng nhóm gửi khóa dùng chung cho từng thành viên qua kênh riêng. Sau khi cài môi trường Agent, mỗi người chạy lệnh sau trong PowerShell và dán khóa khi được hỏi; lúc nhập, ký tự sẽ không hiển thị:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 setup_gemini_key.py
+```
+
+Lệnh lưu khóa mã hóa DPAPI tại `.local/gemini-key.dpapi`, chỉ tài khoản Windows tạo tệp mới giải mã được; không sao chép tệp này cho thành viên khác. Lệnh chưa xác minh khóa với Google. Nếu đã có `GEMINI_API_KEY` trong môi trường tiến trình, chương trình sẽ ưu tiên biến đó; bỏ biến cũ trong PowerShell bằng `Remove-Item Env:GEMINI_API_KEY` nếu muốn dùng khóa vừa lưu. Sau khi ngân sách gọi được thống nhất, đổi `--agent scripted` thành `--agent llm --repetitions 1`. Không đưa khóa vào Git, file báo cáo hoặc nội dung chat. Lượt Gemini có thể chưa kết luận hoặc lỗi dịch vụ; giữ nguyên kết quả và lý do.
 
 `gemini-3.5-flash-lite` là model mặc định của `run_step8.py`. Kiểm tra ngày 06/12/2026 với khóa thử của Thịnh: model này trả HTTP 200 và sinh được phản hồi; `gemini-flash-latest` hết thời gian chờ, còn `gemini-2.5-flash` trả 404 vì không còn dành cho người dùng mới của dự án. Tình trạng và quyền sử dụng model có thể thay đổi theo thời điểm và tài khoản; không coi một lượt thử thành bảo đảm luôn hoạt động.
 
