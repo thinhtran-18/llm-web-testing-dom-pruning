@@ -57,7 +57,15 @@ Quan sát trực tiếp Vercel lúc 21:46 ngày 05/12/2026 (giờ Việt Nam): [
 
 Chỉ khi có khóa Gemini hợp lệ được cấp riêng và ngân sách gọi được thống nhất, đặt biến môi trường `GEMINI_API_KEY` theo cách riêng tư của hệ thống rồi đổi `--agent scripted` thành `--agent llm --repetitions 1`. Không đưa khóa vào Git, file báo cáo hoặc nội dung chat. Lượt Gemini có thể chưa kết luận hoặc lỗi dịch vụ; giữ nguyên kết quả và lý do.
 
-Để chỉ định model, thêm `--model gemini-flash-latest`. Ngày 05/12/2026, sau khi chuyển runner sang Gemini API `v1beta`, lượt thử GH-06 online dùng model này cho A `INCONCLUSIVE` vì thiếu bằng chứng và B `PASS`; một lượt A trước đó bị `api_error` vẫn được giữ trong log. Lượt dùng `gemini-3.5-flash-lite` trước đó đã có kết quả trên cả A và B.
+`gemini-3.5-flash-lite` là model mặc định của `run_step8.py`. Kiểm tra ngày 06/12/2026 với khóa thử của Thịnh: model này trả HTTP 200 và sinh được phản hồi; `gemini-flash-latest` hết thời gian chờ, còn `gemini-2.5-flash` trả 404 vì không còn dành cho người dùng mới của dự án. Tình trạng và quyền sử dụng model có thể thay đổi theo thời điểm và tài khoản; không coi một lượt thử thành bảo đảm luôn hoạt động.
+
+Ví dụ chạy một cặp Gemini cho GH-06 sau khi đã thiết lập phiên và khóa riêng:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 run_step8.py --base-url https://aura-mart-seven.vercel.app --storage-state .local/auramart-online/storage-state.json --agent llm --scenario GH-06:none --model gemini-3.5-flash-lite --repetitions 1
+```
+
+Nếu gặp HTTP 503 hoặc timeout, giữ kết quả và lý do trong báo cáo; có thể thử lại sau theo ngân sách đã thống nhất. Một lượt A `INCONCLUSIVE` không có nghĩa là khóa sai. Khi làm nghiên cứu A/B, không tự đổi model hoặc trần tài nguyên giữa hai lượt so sánh.
 
 ## 5. Phân tích nguồn online riêng
 
