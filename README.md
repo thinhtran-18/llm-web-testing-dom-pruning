@@ -86,6 +86,8 @@ $state = '.local/auramart-online/storage-state.json'
 
 Nếu Chrome hỏi quyền remote debugging, chọn **Allow**. Lệnh giữ cửa sổ báo cáo mở sau khi chạy; đóng cửa sổ đó để tiếp tục nhập lệnh. Dòng `REPORT=` cho biết nơi lưu kết quả; bản chuẩn có verification `PASS` khi đã xác minh. Kết quả A/B vẫn có thể `INCONCLUSIVE` nếu thiếu bằng chứng. Nếu báo HTTP 401, đăng nhập lại và tạo lại phiên. Không chia sẻ tệp phiên. Để chạy GH-02, TK-03, TT-03 và xem giới hạn của DN-01, dùng [hướng dẫn đầy đủ](docs/huong-dan-kiem-thu-auramart-online.md).
 
+Chế độ `--agent scripted` không cần khóa Gemini. Với `--agent llm`, mỗi người cấu hình khóa riêng trên máy; `gemini-3.5-flash-lite` là model mặc định và đã trả phản hồi trong lượt kiểm tra ngày 06/12/2026. Xem hướng dẫn đầy đủ để chạy LLM, xử lý timeout và giữ cấu hình A/B nhất quán.
+
 - `python run_demo.py` mở demo Oracle trên TodoMVC công khai; đây là demo độc lập, không phải lượt Agent A/B.
 - `.\.venv\Scripts\python.exe -X utf8 run_agent.py --help` liệt kê tùy chọn chạy Agent; `-X utf8` giúp hiển thị tiếng Việt trên Windows. Các ca online được hỗ trợ dùng phiên của tài khoản thử, không cần dựng ứng dụng hoặc cơ sở dữ liệu cục bộ. Chế độ LLM cần cấu hình khóa Gemini riêng và kết nối dịch vụ; không lưu khóa vào repo.
 - `run_step7.py` và `run_step8.py` phục vụ đo token và kiểm Oracle trên AuraMart đã chuẩn bị. Xem [báo cáo đo token](docs/bao-cao-do-token-dom.md) và [báo cáo Oracle](docs/bao-cao-kiem-tra-oracle.md) để hiểu cấu hình, phạm vi và các lượt thử.
