@@ -15,7 +15,9 @@ Luồng chính: **ca JSON → Runner → Playwright → snapshot DOM → bộ l�
 
 ## Tình trạng và phạm vi
 
-Mã nguồn đã có các mô-đun tích hợp, ca mẫu và kiểm thử tự động. Đợt kiểm tra ngày 05/12/2026 ghi nhận **268 kiểm thử đạt** trên máy Thịnh và bản clone mới; con số này gắn với phiên bản và môi trường của đợt kiểm tra, không phải số cố định cho mọi phiên bản.
+Mã nguồn đã có các mô-đun tích hợp, ca mẫu và kiểm thử tự động. Sau khi hợp nhất phần DOM của Huy, đợt kiểm tra ngày 08/12/2026 ghi nhận **286 kiểm thử đạt** trên máy Thịnh; con số này gắn với phiên bản và môi trường của đợt kiểm tra, không phải số cố định cho mọi phiên bản.
+
+Phần việc của Huy đã bổ sung hai chế độ tham chiếu `full` và `tag_filter` bên cạnh `task_only`, `task_condition`, cùng công cụ đối chứng bốn chế độ trên snapshot. Xem [báo cáo giai đoạn 3–4 của Huy](docs/bao-cao-giai-doan-3-4-huy.md), [bảng ánh xạ nghiệm thu](docs/bang-anh-xa-nghiem-thu.csv) và [phiếu đối soát DOM](docs/phieu-doi-soat-dom-huy.md).
 
 Các kết quả pilot và nhãn tự động **chưa thay thế xác minh độc lập** của Trang, Huy, Mai và Vân; nhóm chưa hoàn tất nghiệm thu giai đoạn 1–2. Không dùng các lượt thử để khẳng định phương pháp B luôn tốt hơn A. Tình trạng và phần việc còn lại nằm trong [tổng hợp công việc](docs/thinh_gd_1+2.md) và [biên bản nghiệm thu](docs/bien-ban-nghiem-thu-giai-doan-1-2.md).
 
@@ -38,6 +40,8 @@ run_agent.py               Chạy Agent trên AuraMart cục bộ hoặc online 
 run_step7.py, report_step7.py  Đo token và xuất báo cáo
 run_step8.py, report_step8.py  Kiểm Oracle và xuất báo cáo
 run_step9.py, report_step9.py  Phân tích log và xuất chỉ số
+verify_dom_modes.py        Đối chứng bốn chế độ DOM trên snapshot hoặc AuraMart online
+setup_gemini_key.py        Lưu khóa Gemini mã hóa cho tài khoản Windows hiện tại
 tests/                     Kiểm thử hợp đồng và các mô-đun
 ```
 
@@ -61,7 +65,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-`requirements-agent.txt` bao gồm `requirements-dev.txt` và thư viện Gemini. Nếu chỉ cần các thư viện cơ bản, có thể cài `requirements-dev.txt`; một số luồng Agent và lệnh đo cần thư viện bổ sung.
+`requirements-agent.txt` bao gồm `requirements-dev.txt` và thư viện Gemini. Môi trường kiểm thử còn cài `python-docx` để kiểm tra báo cáo Word. Nếu chỉ cần các thư viện cơ bản, có thể cài `requirements-dev.txt`; một số luồng Agent và lệnh đo cần thư viện bổ sung.
 
 **Nhận biết thành công:** lệnh kiểm thử kết thúc với `Ran N tests in ...` và `OK`, mã thoát là 0. `N` phụ thuộc phiên bản đã pull. Nếu thấy `FAILED`, `ERROR`, lỗi thiếu thư viện hoặc Chromium, xem thông báo lỗi đầu tiên và kiểm tra lại môi trường. Kiểm thử trình duyệt chạy nền; kết quả này chưa chứng minh đã chạy được AuraMart hay Gemini đầu-cuối.
 
@@ -97,7 +101,15 @@ Khóa được mã hóa bằng DPAPI, không nằm trong Git. Nếu biến `GEMI
 - `python run_demo.py` mở demo Oracle trên TodoMVC công khai; đây là demo độc lập, không phải lượt Agent A/B.
 - `.\.venv\Scripts\python.exe -X utf8 run_agent.py --help` liệt kê tùy chọn chạy Agent; `-X utf8` giúp hiển thị tiếng Việt trên Windows. Các ca online được hỗ trợ dùng phiên của tài khoản thử, không cần dựng ứng dụng hoặc cơ sở dữ liệu cục bộ. Chế độ LLM cần cấu hình khóa Gemini riêng và kết nối dịch vụ; không lưu khóa vào repo.
 - `run_step7.py` và `run_step8.py` phục vụ đo token và kiểm Oracle trên AuraMart đã chuẩn bị. Xem [báo cáo đo token](docs/bao-cao-do-token-dom.md) và [báo cáo Oracle](docs/bao-cao-kiem-tra-oracle.md) để hiểu cấu hình, phạm vi và các lượt thử.
+- Đối chứng bốn chế độ DOM từ snapshot đã bàn giao, không gọi Gemini hoặc website:
+
+  ```powershell
+  .\.venv\Scripts\python.exe -X utf8 verify_dom_modes.py --snapshot-dir runs/dom_modes/20261207T152756312817Z/snapshots
+  ```
+
+  Chương trình in `DOM_MODES_REPORT=` với đường dẫn báo cáo mới trong `runs/dom_modes/`. Mặc định chỉ có ước lượng regex, không phải token Gemini thực; `--use-gemini-counter` mới gọi API đếm token và cần khóa. Chế độ `--live` cần phiên online và chuẩn bị lại dữ liệu giỏ của tài khoản thử; xem `--help` trước khi chạy.
 - `run_step9.py` phân tích lại log đã có, không gọi Gemini hay mở ứng dụng. Chạy `.\.venv\Scripts\python.exe -X utf8 run_step9.py` để tính lại tập lịch sử: 130 lượt, 58 cặp. Chạy thêm `.\.venv\Scripts\python.exe -X utf8 run_step9.py --sources docs/online-sources-20261205.json` để phân tích riêng 42 lượt online và 14 cặp được nhận diện. Các cặp online chưa đủ điều kiện so sánh có kiểm soát do chưa xác minh phiên bản deployment xuyên suốt; không trộn chúng vào tập lịch sử. Báo cáo mới lưu riêng, không sửa log gốc. Xem [báo cáo đối soát](docs/bao-cao-doi-soat-va-chi-so.md).
+- Phân tích riêng nguồn online ngày 07/12 của Huy: `.\.venv\Scripts\python.exe -X utf8 run_step9.py --sources docs/online-sources-20261207-huy.json`. Lần kiểm tra sau hợp nhất ghi nhận **21 lượt, 7 cặp được nhận diện**; việc nhận diện cặp không tự chứng minh deployment đã được kiểm soát hoặc đủ căn cứ kết luận A/B.
 
 Gói dựng môi trường sạch và việc người khác tái lập toàn bộ pipeline vẫn đang chờ nghiệm thu. Không chia sẻ mật khẩu, API key, cookie, phiên đăng nhập hoặc trace riêng tư qua Git.
 
@@ -117,7 +129,7 @@ Token DOM, số byte DOM và usage API là các số liệu khác nhau. Bộ đ�
 | Nguyễn Thị Cẩm Vân | Đối chứng, thực nghiệm và phân tích |
 | Trang | Ca kiểm thử, biến thể lỗi và xác minh nhãn |
 
-Xem [đặc tả giai đoạn 1](docs/giai-doan-1.md), [phiếu xác minh dành cho Trang](docs/trang_xac_minh_giai_doan_2.md) và [kế hoạch nghiệm thu](docs/ke-hoach-nghiem-thu-giai-doan-1-2.md). Các xác nhận được ghi theo phạm vi thực tế: Mai đã xác nhận kiểm thử và demo Oracle trong [PR #8](https://github.com/thinhtran-18/llm-web-testing-dom-pruning/pull/8), đã hợp nhất; các phần xác minh còn lại xem trong biên bản.
+Xem [đặc tả giai đoạn 1](docs/giai-doan-1.md), [phiếu xác minh dành cho Trang](docs/trang_xac_minh_giai_doan_2.md) và [kế hoạch nghiệm thu](docs/ke-hoach-nghiem-thu-giai-doan-1-2.md). Mai đã xác nhận kiểm thử và demo Oracle trong [PR #8](https://github.com/thinhtran-18/llm-web-testing-dom-pruning/pull/8), sau đó bổ sung [phiếu đối soát Oracle](docs/phieu-doi-soat-oracle-mai.md). [Nhận xét của Trang](docs/ghi-nhan-doi-soat-trang-20261207.md) xác nhận đã rà Mục 1–2 và nêu các điểm cần điều chỉnh; các lượt Mai báo chạy ngày 06/12 vẫn chờ log để xác minh độc lập. Các phần xác minh còn lại xem trong biên bản.
 
 Tạo nhánh công việc từ `main`, mở pull request kèm kiểm tra đã chạy; trưởng nhóm rà soát trước khi merge.
 
