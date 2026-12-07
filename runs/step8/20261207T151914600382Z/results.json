@@ -1,0 +1,315 @@
+[
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 0.625,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-77",
+        "value": "/vi/checkout"
+      }
+    },
+    "after": {
+      "checkout_review_heading": {
+        "present": true,
+        "source_id": "n-32",
+        "value": "Kiểm tra đơn hàng"
+      },
+      "checkout_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-36",
+        "value": "2"
+      },
+      "checkout_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-39",
+        "value": "1"
+      },
+      "checkout_subtotal": {
+        "present": true,
+        "source_id": "n-43",
+        "value": "57970000"
+      },
+      "checkout_shipping": {
+        "present": true,
+        "source_id": "n-45",
+        "value": "30000"
+      },
+      "checkout_total": {
+        "present": true,
+        "source_id": "n-47",
+        "value": "58000000"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-77",
+        "value": "/vi/checkout"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "review-order",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": [
+          {
+            "condition_id": "tt03_path",
+            "target_object": "page_path",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_review",
+            "target_object": "checkout_review_heading",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_samsung",
+            "target_object": "checkout_item_quantity_samsung_s24_ultra",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_iphone",
+            "target_object": "checkout_item_quantity_iphone_16",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_subtotal",
+            "target_object": "checkout_subtotal",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_shipping",
+            "target_object": "checkout_shipping",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_total",
+            "target_object": "checkout_total",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          }
+        ]
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "none",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "PASS",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "none",
+      "injected": false,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {},
+    "total_with_setup_s": 3.219000000040978,
+    "directory": "verification\\1-TT-03-none-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 1,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 28422,
+    "observations": 2,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "agent_blocked",
+    "case_id": "TT-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 0.531,
+    "before": {},
+    "after": {},
+    "steps": [],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "none",
+    "stage": "scripted",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "PASS",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "none",
+      "injected": false,
+      "primary_requested": true
+    },
+    "matches_expected": false,
+    "audit_details": {},
+    "total_with_setup_s": 2.655999999959022,
+    "directory": "scripted\\1-TT-03-none-task_only",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 2,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 14480,
+    "observations": 2,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "TT-03",
+    "decisions": 1,
+    "decision_attempts": 1,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 0.656,
+    "before": {
+      "page_path": {
+        "present": true,
+        "source_id": "n-77",
+        "value": "/vi/checkout"
+      }
+    },
+    "after": {
+      "checkout_review_heading": {
+        "present": true,
+        "source_id": "n-32",
+        "value": "Kiểm tra đơn hàng"
+      },
+      "checkout_item_quantity_samsung_s24_ultra": {
+        "present": true,
+        "source_id": "n-36",
+        "value": "2"
+      },
+      "checkout_item_quantity_iphone_16": {
+        "present": true,
+        "source_id": "n-39",
+        "value": "1"
+      },
+      "checkout_subtotal": {
+        "present": true,
+        "source_id": "n-43",
+        "value": "57970000"
+      },
+      "checkout_shipping": {
+        "present": true,
+        "source_id": "n-45",
+        "value": "30000"
+      },
+      "checkout_total": {
+        "present": true,
+        "source_id": "n-47",
+        "value": "58000000"
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-77",
+        "value": "/vi/checkout"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "review-order",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": [
+          {
+            "condition_id": "tt03_path",
+            "target_object": "page_path",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_review",
+            "target_object": "checkout_review_heading",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_samsung",
+            "target_object": "checkout_item_quantity_samsung_s24_ultra",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_iphone",
+            "target_object": "checkout_item_quantity_iphone_16",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_subtotal",
+            "target_object": "checkout_subtotal",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_shipping",
+            "target_object": "checkout_shipping",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          },
+          {
+            "condition_id": "tt03_total",
+            "target_object": "checkout_total",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          }
+        ]
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "none",
+    "stage": "scripted",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "PASS",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "none",
+      "injected": false,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {},
+    "total_with_setup_s": 3.25,
+    "directory": "scripted\\1-TT-03-none-task_condition",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 1,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 16612,
+    "observations": 2,
+    "dom_token_max": 0
+  }
+]
