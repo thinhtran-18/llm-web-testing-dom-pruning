@@ -1,0 +1,65 @@
+[
+  {
+    "path": "runs/step8/20261207T151835147051Z",
+    "adapter": "step8",
+    "cohort": "huy_online_20261207T151835147051Z",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261207T152413995089Z",
+    "adapter": "step8",
+    "cohort": "huy_online_20261207T152413995089Z",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261207T152452441626Z",
+    "adapter": "step8",
+    "cohort": "huy_online_20261207T152452441626Z",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261207T152508539605Z",
+    "adapter": "step8",
+    "cohort": "huy_online_20261207T152508539605Z",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261207T151914600382Z",
+    "adapter": "step8",
+    "cohort": "huy_online_20261207T151914600382Z",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261207T152536509762Z",
+    "adapter": "step8",
+    "cohort": "huy_online_20261207T152536509762Z",
+    "planned": {
+      "verification": 1,
+      "llm": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261207T152817966633Z",
+    "adapter": "step8",
+    "cohort": "huy_online_20261207T152817966633Z",
+    "planned": {
+      "verification": 1,
+      "llm": 2
+    }
+  }
+]
