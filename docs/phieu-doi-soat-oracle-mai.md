@@ -1,5 +1,7 @@
 ﻿# Phiếu đối soát kết quả Test Oracle & Trace — Giai đoạn 3 (Chu Bách Trúc Mai)
 
+> **Cập nhật 07/12/2026:** Trang đã rà Mục 1 và 2, nêu các điểm cần điều chỉnh trong Mục 1; Mục 3 vẫn chờ log để xác minh độc lập. Xem [ghi nhận ý kiến của Trang](ghi-nhan-doi-soat-trang-20261207.md) và [comment gốc](https://github.com/thinhtran-18/llm-web-testing-dom-pruning/pull/15#issuecomment-7470154769). Nội dung của Mai bên dưới được giữ theo thời điểm lập phiếu.
+
 > **Phạm vi và giới hạn xác nhận:**
 > - **Đã hoàn tất đối soát cá nhân (ký nhận phần này):** Rà soát toàn bộ 19 bản ghi trong `review-needed.json` và đối chiếu số liệu chi tiết từng ca kiểm thử trong `per-case.json` từ bộ log lưu trữ bước 7–9 (`codex/ra-soat-ban-giao`), rà soát giao diện tích hợp và phân loại 4 nhóm nguyên nhân qua `trace`.
 > - **Lượt chạy kiểm tra độc lập của Mai (06/12/2026):** Mai tự chạy độc lập `run_step8.py --agent scripted` cho 5 kịch bản (`GH-06:none`, `GH-02:none`, `TK-03:none`, `TT-03:none`, `GH-06:DELETE_NO_EFFECT`) và ghi nhận tách riêng ở Mục 3 bên dưới (không trộn lẫn mẫu số với tập lịch sử `step9-v1`).
