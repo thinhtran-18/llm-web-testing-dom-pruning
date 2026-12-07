@@ -454,6 +454,27 @@ def capture_live_online_bundles(
     return bundles
 
 
+def archive_snapshot_bundles(bundles: list[dict], out_dir: Path, secrets: tuple[str, ...] = ()) -> None:
+    """Lưu lại bản sao snapshot đã che bí mật theo từng ca trong `<out_dir>/snapshots/` để tái lập ngoại tuyến."""
+    grouped: dict[tuple[str, str], dict[str, dict]] = {}
+    for bundle in bundles:
+        key = (bundle["case_id"], bundle.get("variant", "none"))
+        grouped.setdefault(key, {})[bundle["phase"]] = redact(
+            bundle["snapshot"], secrets, preserve_references=True
+        )
+    snap_root = Path(out_dir) / "snapshots"
+    snap_root.mkdir(parents=True, exist_ok=True)
+    for (case_id, variant), phases in sorted(grouped.items()):
+        frames = [phases[p] for p in ("before", "after") if p in phases]
+        if not frames:
+            continue
+        case_dir = snap_root / f"{case_id}-{variant}"
+        case_dir.mkdir(parents=True, exist_ok=True)
+        (case_dir / "snapshots.json").write_text(
+            json.dumps(frames, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     source_group = parser.add_mutually_exclusive_group(required=True)
@@ -502,7 +523,9 @@ def main(argv=None) -> int:
             source_kind = "live_online"
         else:
             bundles = load_snapshot_bundles(args.snapshot_dir)
-            source_kind = f"snapshot_dir:{args.snapshot_dir}"
+            if bundles:
+                archive_snapshot_bundles(bundles, out_dir, secrets=secrets)
+            source_kind = "snapshots"
 
         if not bundles:
             raise SystemExit("Không tìm thấy snapshot hợp lệ nào để đánh giá.")

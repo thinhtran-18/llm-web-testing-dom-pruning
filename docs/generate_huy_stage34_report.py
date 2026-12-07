@@ -54,51 +54,83 @@ def set_table_borders(table, color="CBD5E1", sz="4") -> None:
     )
 
 
+def _latex_to_unicode(expr: str) -> str:
+    """Chuyển biểu thức LaTeX inline sang ký hiệu toán học Unicode gọn đẹp cho Word."""
+    expr = re.sub(r"\\text\{([^}]*)\}", r"\1", expr)
+    replacements = [
+        (r"\{", "{"),
+        (r"\}", "}"),
+        (r"\dots", "…"),
+        (r"\le", "≤"),
+        (r"\ge", "≥"),
+        (r"\cup", "∪"),
+        (r"\log", "log"),
+        ("v_1", "v₁"),
+        ("v_n", "vₙ"),
+        ("P_1'", "P₁'"),
+        ("P_1", "P₁"),
+        ("P_2", "P₂"),
+        ("P_3", "P₃"),
+        ("P_4", "P₄"),
+    ]
+    for src, dst in replacements:
+        expr = expr.replace(src, dst)
+    return expr
+
+
 def strip_markdown_links(text: str) -> str:
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     text = text.replace("<br>", "\n")
+    text = re.sub(r"\$([^$]+)\$", lambda m: _latex_to_unicode(m.group(1)), text)
     return text
 
 
-def add_inline_formatted_runs(paragraph, text: str, font_size: float = 11.0, base_color=None) -> None:
-    """Chuyển định dạng inline Markdown (**bold**, *italic*, `code`) thành runs Times New Roman."""
+def _emit_code_and_plain(paragraph, text: str, font_size: float, base_color, *, bold: bool = False, italic: bool = False) -> None:
+    """Xử lý inline `code` (kể cả lồng bên trong **bold** hoặc *italic*)."""
+    code_re = re.compile(r"`([^`]+)`")
+    pos = 0
+    for match in code_re.finditer(text):
+        if match.start() > pos:
+            run = paragraph.add_run(text[pos : match.start()])
+            run.font.name = "Times New Roman"
+            run.font.size = Pt(font_size)
+            run.font.bold = bold
+            run.font.italic = italic
+            if base_color:
+                run.font.color.rgb = base_color
+        run = paragraph.add_run(match.group(1))
+        run.font.name = "Consolas"
+        run.font.size = Pt(max(font_size - 0.8, 8.5))
+        run.font.bold = bold
+        run.font.italic = italic
+        run.font.color.rgb = base_color if base_color == RGBColor(255, 255, 255) else RGBColor(31, 78, 121)
+        pos = match.end()
+    if pos < len(text):
+        run = paragraph.add_run(text[pos:])
+        run.font.name = "Times New Roman"
+        run.font.size = Pt(font_size)
+        run.font.bold = bold
+        run.font.italic = italic
+        if base_color:
+            run.font.color.rgb = base_color
+
+
+def add_inline_formatted_runs(paragraph, text: str, font_size: float = 11.0, base_color=None, *, default_bold: bool = False) -> None:
+    """Chuyển định dạng inline Markdown (**bold**, *italic*, `code`, kể cả lồng nhau) thành runs Times New Roman."""
     clean = strip_markdown_links(text)
-    pattern = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)")
+    pattern = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*)")
     pos = 0
     for match in pattern.finditer(clean):
         if match.start() > pos:
-            run = paragraph.add_run(clean[pos : match.start()])
-            run.font.name = "Times New Roman"
-            run.font.size = Pt(font_size)
-            if base_color:
-                run.font.color.rgb = base_color
+            _emit_code_and_plain(paragraph, clean[pos : match.start()], font_size, base_color, bold=default_bold)
         token = match.group(0)
         if token.startswith("**") and token.endswith("**"):
-            run = paragraph.add_run(token[2:-2])
-            run.font.name = "Times New Roman"
-            run.font.size = Pt(font_size)
-            run.font.bold = True
-            if base_color:
-                run.font.color.rgb = base_color
-        elif token.startswith("`") and token.endswith("`"):
-            run = paragraph.add_run(token[1:-1])
-            run.font.name = "Consolas"
-            run.font.size = Pt(max(font_size - 1.0, 8.5))
-            run.font.color.rgb = RGBColor(31, 78, 121)
+            _emit_code_and_plain(paragraph, token[2:-2], font_size, base_color, bold=True)
         elif token.startswith("*") and token.endswith("*"):
-            run = paragraph.add_run(token[1:-1])
-            run.font.name = "Times New Roman"
-            run.font.size = Pt(font_size)
-            run.font.italic = True
-            if base_color:
-                run.font.color.rgb = base_color
+            _emit_code_and_plain(paragraph, token[1:-1], font_size, base_color, bold=default_bold, italic=True)
         pos = match.end()
     if pos < len(clean):
-        run = paragraph.add_run(clean[pos:])
-        run.font.name = "Times New Roman"
-        run.font.size = Pt(font_size)
-        if base_color:
-            run.font.color.rgb = base_color
+        _emit_code_and_plain(paragraph, clean[pos:], font_size, base_color, bold=default_bold)
 
 
 def add_code_block(doc: Document, lines: list[str]) -> None:
@@ -157,7 +189,7 @@ def add_markdown_table(doc: Document, table_lines: list[str]) -> None:
             if r_idx == 0:
                 set_cell_background(cell, "1F4E79")
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                add_inline_formatted_runs(p, f"**{val.replace('**', '')}**", font_size=font_sz, base_color=RGBColor(255, 255, 255))
+                add_inline_formatted_runs(p, val.replace("**", ""), font_size=font_sz, base_color=RGBColor(255, 255, 255), default_bold=True)
             else:
                 if r_idx % 2 == 0:
                     set_cell_background(cell, "F8FAFC")
@@ -215,11 +247,7 @@ def build_docx(source_md: Path = SOURCE_MD, output_docx: Path = OUTPUT_DOCX) -> 
             if first_h1:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 first_h1 = False
-            run = p.add_run(stripped[2:].strip())
-            run.font.name = "Times New Roman"
-            run.font.size = Pt(15)
-            run.font.bold = True
-            run.font.color.rgb = RGBColor(31, 78, 121)
+            add_inline_formatted_runs(p, stripped[2:].strip(), font_size=15.0, base_color=RGBColor(31, 78, 121), default_bold=True)
             i += 1
             continue
 
@@ -227,11 +255,7 @@ def build_docx(source_md: Path = SOURCE_MD, output_docx: Path = OUTPUT_DOCX) -> 
             p = doc.add_paragraph()
             p.paragraph_format.space_before = Pt(11)
             p.paragraph_format.space_after = Pt(4)
-            run = p.add_run(stripped[3:].strip())
-            run.font.name = "Times New Roman"
-            run.font.size = Pt(13)
-            run.font.bold = True
-            run.font.color.rgb = RGBColor(31, 78, 121)
+            add_inline_formatted_runs(p, stripped[3:].strip(), font_size=13.0, base_color=RGBColor(31, 78, 121), default_bold=True)
             i += 1
             continue
 
@@ -239,11 +263,7 @@ def build_docx(source_md: Path = SOURCE_MD, output_docx: Path = OUTPUT_DOCX) -> 
             p = doc.add_paragraph()
             p.paragraph_format.space_before = Pt(8)
             p.paragraph_format.space_after = Pt(3)
-            run = p.add_run(stripped[4:].strip())
-            run.font.name = "Times New Roman"
-            run.font.size = Pt(11.5)
-            run.font.bold = True
-            run.font.color.rgb = RGBColor(45, 55, 72)
+            add_inline_formatted_runs(p, stripped[4:].strip(), font_size=11.5, base_color=RGBColor(45, 55, 72), default_bold=True)
             i += 1
             continue
 

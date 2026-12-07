@@ -242,6 +242,45 @@ class VerifyDomModesTests(unittest.TestCase):
             self.assertIn("task_condition", md)
             self.assertIn("GH-06", md)
 
+    def test_cli_snapshot_dir_archives_snapshots_for_offline_repro(self):
+        import verify_dom_modes
+
+        frames = _sample_gh06_frames()
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "input_snaps" / "verification" / "GH-06-none"
+            src.mkdir(parents=True)
+            (src / "snapshots.json").write_text(json.dumps(frames), encoding="utf-8")
+            out = Path(tmp) / "run_out"
+            rc = verify_dom_modes.main(["--snapshot-dir", str(Path(tmp) / "input_snaps"), "--output", str(out)])
+            self.assertEqual(rc, 0)
+            archived = out / "snapshots" / "GH-06-none" / "snapshots.json"
+            self.assertTrue(archived.is_file())
+            cfg = json.loads((out / "configuration.json").read_text("utf-8"))
+            self.assertEqual(cfg["source_kind"], "snapshots")
+            # Re-running directly on the output folder must succeed offline
+            out2 = Path(tmp) / "repro_out"
+            rc2 = verify_dom_modes.main(["--snapshot-dir", str(out), "--output", str(out2)])
+            self.assertEqual(rc2, 0)
+
+    def test_generate_docx_has_no_raw_latex_or_backticks(self):
+        from docx import Document
+        sys.path.insert(0, str(ROOT / "docs"))
+        import generate_huy_stage34_report
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_docx = Path(tmp) / "test_stage34.docx"
+            generate_huy_stage34_report.build_docx(ROOT / "docs/bao-cao-giai-doan-3-4-huy.md", out_docx)
+            doc = Document(str(out_docx))
+            texts = [p.text for p in doc.paragraphs]
+            for tbl in doc.tables:
+                for row in tbl.rows:
+                    for cell in row.cells:
+                        texts.append(cell.text)
+            joined = "\n".join(texts)
+            self.assertNotIn("`", joined)
+            for latex_marker in ("\\text{", "\\le ", "\\cup", "\\dots", "$S =", "$B_", "$O("):
+                self.assertNotIn(latex_marker, joined)
+
 
 if __name__ == "__main__":
     unittest.main()

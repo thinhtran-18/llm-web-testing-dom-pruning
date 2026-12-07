@@ -13,7 +13,7 @@
 1. **Dựng môi trường sạch và chạy bộ kiểm thử tự động (`unittest`):**
    - Tạo môi trường ảo `.venv` (`Python 3.12.4`, `playwright 1.65.3`, `google-genai 3.6.1`, `jsonschema 4.26.0`) và `.browser-venv` riêng (`browser-use 1.0.9`) theo đúng hướng dẫn nhóm.
    - **Mốc nền `main` (`2be98af`):** Chạy `.\.venv\Scripts\python.exe -m unittest discover -s tests -v` đạt **270/270 kiểm thử PASS (`OK`, mã thoát `0`, 20.21s)**.
-   - **Sau khi bổ sung kiểm thử GĐ3 của Huy:** Mở rộng `SnapshotPruner` hỗ trợ đầy đủ 2 chế độ tham chiếu `full` (ghi nhận tường minh trạng thái vượt trần, không âm thầm cắt nút) và `tag_filter` song song với `integration`/`task_only`/`task_condition`, bổ sung `tests/test_huy_stage3_dom_pruning.py` (8 test) và `tests/test_verify_dom_modes.py` (6 test). Tổng bộ kiểm thử đạt **284/284 PASS (`OK`, mã thoát `0`, 19.37s)**.
+   - **Sau khi bổ sung kiểm thử GĐ3 của Huy:** Mở rộng `SnapshotPruner` hỗ trợ đầy đủ 2 chế độ tham chiếu `full` (ghi nhận tường minh trạng thái vượt trần, không âm thầm cắt nút) và `tag_filter` song song với `integration`/`task_only`/`task_condition`, bổ sung `tests/test_huy_stage3_dom_pruning.py` (8 test) và `tests/test_verify_dom_modes.py` (8 test). Tổng bộ kiểm thử đạt **286/286 PASS (`OK`, mã thoát `0`)**.
 
 2. **Xác nhận bảng ánh xạ 2 tầng (`docs/bang-anh-xa-nghiem-thu.csv` — Mục 10.2):**
    - Tách rõ **tầng Demo GĐ1–2** (`src/webtest/browser/target_mapper.py` trên `demo/store.html`, 23 đối tượng logic) khỏi **tầng AuraMart tích hợp** (`src/webtest/browser/snapshot.py` cho 5 ca `DN-01`, `GH-02`, `GH-06`, `TK-03`, `TT-03`, bao phủ cả đích thao tác `ElementHandle` lẫn 15 đối tượng bằng chứng/witness).
@@ -69,4 +69,4 @@
 
 ## 4. Kết luận xác nhận của Nguyễn Quang Huy
 
-- **Đã xác nhận (07/12/2026):** Phần phụ trách của Huy gồm Playwright/trích DOM, bảng ánh xạ 2 tầng ([bang-anh-xa-nghiem-thu.csv](bang-anh-xa-nghiem-thu.csv)), 4 chế độ cắt tỉa DOM (`full`, `tag_filter`, `task_only`, `task_condition`), phân tách đo token (`dom_bytes` / `regex_tokens` / `gemini_count_tokens`), kiểm thử tự động (**284/284 OK**), tái lập phân tích Bước 9 (`130` lượt lịch sử & `42` lượt online), và kiểm chứng trực tiếp trên AuraMart online (`GH-02`, `GH-06`, `TK-03`, `TT-03`).
+- **Đã xác nhận (07/12/2026):** Phần phụ trách của Huy gồm Playwright/trích DOM, bảng ánh xạ 2 tầng ([bang-anh-xa-nghiem-thu.csv](bang-anh-xa-nghiem-thu.csv)), 4 chế độ cắt tỉa DOM (`full`, `tag_filter`, `task_only`, `task_condition`), phân tách đo token (`dom_bytes` / `regex_tokens` / `gemini_count_tokens`), kiểm thử tự động (**286/286 OK**), tái lập phân tích Bước 9 (`130` lượt lịch sử & `42` lượt online), và kiểm chứng trực tiếp trên AuraMart online (`GH-02`, `GH-06`, `TK-03`, `TT-03`).

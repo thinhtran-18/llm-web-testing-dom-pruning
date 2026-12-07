@@ -1,6 +1,6 @@
 {
   "timestamp_utc": "20261207T152756312817Z",
-  "source_kind": "snapshot_dir:.local\\huy-online-snapshots-20261207",
+  "source_kind": "snapshots",
   "base_url": null,
   "modes": [
     "full",
