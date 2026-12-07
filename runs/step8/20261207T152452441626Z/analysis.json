@@ -1,0 +1,65 @@
+{
+  "scripted:task_condition": {
+    "assigned": 1,
+    "verified_scenarios": 1,
+    "expected_matches": 1,
+    "incorrect_decisive": 0,
+    "verdicts": {
+      "PASS": 1
+    },
+    "inconclusive_reasons": {},
+    "resources": {
+      "observed_input_tokens": null,
+      "observed_output_tokens": null,
+      "observed_total_tokens": null,
+      "calls_missing_usage": null,
+      "generate_calls": 0,
+      "count_calls": 0,
+      "elapsed_s": 1.719,
+      "total_with_setup_s": 3.85999999998603,
+      "median_runner_s": 1.719
+    }
+  },
+  "scripted:task_only": {
+    "assigned": 1,
+    "verified_scenarios": 1,
+    "expected_matches": 1,
+    "incorrect_decisive": 0,
+    "verdicts": {
+      "PASS": 1
+    },
+    "inconclusive_reasons": {},
+    "resources": {
+      "observed_input_tokens": null,
+      "observed_output_tokens": null,
+      "observed_total_tokens": null,
+      "calls_missing_usage": null,
+      "generate_calls": 0,
+      "count_calls": 0,
+      "elapsed_s": 5.109,
+      "total_with_setup_s": 7.23499999998603,
+      "median_runner_s": 5.109
+    }
+  },
+  "verification:integration": {
+    "assigned": 1,
+    "verified_scenarios": 1,
+    "expected_matches": 1,
+    "incorrect_decisive": 0,
+    "verdicts": {
+      "PASS": 1
+    },
+    "inconclusive_reasons": {},
+    "resources": {
+      "observed_input_tokens": null,
+      "observed_output_tokens": null,
+      "observed_total_tokens": null,
+      "calls_missing_usage": null,
+      "generate_calls": 0,
+      "count_calls": 0,
+      "elapsed_s": 1.969,
+      "total_with_setup_s": 3.8130000000819564,
+      "median_runner_s": 1.969
+    }
+  }
+}

@@ -19,7 +19,7 @@ Bằng chứng tái lập: [manifest](../runs/evaluation/20261204T031719432362Z/
 | Người | Phạm vi | Xác nhận/ngày |
 |---|---|---|
 | Trang | Ca, fixture, nhãn | Chưa xác nhận |
-| Huy | DOM, ánh xạ, token | Chưa xác nhận |
+| Huy | DOM, ánh xạ, token | Đã xác nhận (07/12/2026) — Đạt 286/286 unit tests (270 mốc `main` + 16 test GĐ3), lập `docs/bang-anh-xa-nghiem-thu.csv`, kiểm chứng 4 chế độ DOM với `gemini_count_tokens` và chạy độc lập AuraMart online (`GH-02`, `GH-06`, `TK-03`, `TT-03`); xem `docs/bao-cao-xac-nhan-dom-huy.md` |
 | Mai | Oracle, bằng chứng, verdict | Đã xác nhận (04/12/2026) — Đạt 239 unit tests & `run_demo.py`; chờ gói `.local/auramart-step6` từ Thịnh để chạy `run_step8.py` |
 | Vân | Quy tắc, mẫu bảng, chỉ số | Chưa xác nhận |
 | Thịnh | Tích hợp, biên bản, quyết định | Chưa ký |

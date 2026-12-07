@@ -54,11 +54,14 @@ def evidence_from_nodes(nodes: list[dict]) -> dict:
 
 
 class SnapshotPruner:
-    """Chọn nút có giới hạn, giữ cùng định dạng và cách đếm cho A/B."""
+    """Chọn nút có giới hạn, giữ cùng định dạng và cách đếm cho A/B và mốc tham chiếu."""
 
-    def __init__(self, mode: str = 'integration', token_budget: int = 6000, counter=None, model_token_budget=None, secrets=()):
-        """Đặt chế độ nối thử hoặc A/B và bộ đếm token thật tùy chọn."""
-        if mode not in {'integration', 'task_only', 'task_condition'} or token_budget < 1:
+    VALID_MODES = {'integration', 'full', 'tag_filter', 'task_only', 'task_condition'}
+
+    def __init__(self, mode: str = 'integration', token_budget: int = 6000, counter=None, model_token_budget=None,
+                 secrets=(), *, strict_full_budget: bool = False):
+        """Đặt chế độ nối thử, tham chiếu (full/tag_filter) hoặc A/B và bộ đếm token thật tùy chọn."""
+        if mode not in self.VALID_MODES or token_budget < 1:
             raise ValueError('invalid_pruner_config')
         self.mode = mode
         self.token_budget = token_budget
@@ -68,6 +71,7 @@ class SnapshotPruner:
         if model_token_budget is not None and (model_token_budget < 1 or counter is None):
             raise ValueError('model_counter_required')
         self.model_token_budget = model_token_budget
+        self.strict_full_budget = bool(strict_full_budget)
         self._counts = {}
         self.last_pruning = {}
 
@@ -93,21 +97,66 @@ class SnapshotPruner:
                                scope=n.get('scope') or None, is_interactive=bool(n.get('actions')),
                                target_object=n.get('target_object')) for n in nodes],
             )
-            # Không truyền điều kiện/check của Oracle cho nhánh A.
-            target = deepcopy(step.get('target') or {'entity': '__no_target__', 'name': '__no_target__', 'role': 'button'})
-            action_step = {'task': step.get('task', ''), 'target': target}
-            conditions = deepcopy(step.get('conditions', [])) if self.mode == 'task_condition' else None
-            if conditions and any(c.get('comparison_operator') == 'ui_available' and c.get('fatal_markers') for c in conditions):
-                # Dấu hiệu lỗi nghiêm trọng là một phần điều kiện, vẫn phải qua lọc và ngân sách.
-                conditions.append({'target_object': 'application_fatal'})
-            chosen = DOMPruner().prune(source, mode=self.mode, step=action_step,
-                                       conditions=conditions)
+            if self.mode in {'full', 'tag_filter'}:
+                chosen = DOMPruner().prune(source, mode=self.mode)
+            else:
+                # Không truyền điều kiện/check của Oracle cho nhánh A.
+                target = deepcopy(step.get('target') or {'entity': '__no_target__', 'name': '__no_target__', 'role': 'button'})
+                action_step = {'task': step.get('task', ''), 'target': target}
+                conditions = deepcopy(step.get('conditions', [])) if self.mode == 'task_condition' else None
+                if conditions and any(c.get('comparison_operator') == 'ui_available' and c.get('fatal_markers') for c in conditions):
+                    # Dấu hiệu lỗi nghiêm trọng là một phần điều kiện, vẫn phải qua lọc và ngân sách.
+                    conditions.append({'target_object': 'application_fatal'})
+                chosen = DOMPruner().prune(source, mode=self.mode, step=action_step,
+                                           conditions=conditions)
             nodes = [by_id[item.node_id] for item in chosen.nodes]
             reasons = chosen.reasons
         result = {'observation_id': snapshot['observation_id'], 'url': public_url(snapshot['url']),
                   'nodes': [], 'evidence': {},
                   'signals': {k: bool(snapshot.get('signals', {}).get(k, False)) for k in ('crash', 'pageerror')},
                   'token_count': None, 'tokenizer': 'unavailable'}
+        full_budget_exceeded = False
+        budget_overflow_kind = None
+        budget_trimmed = False
+        if self.mode == 'full':
+            # Chế độ full không âm thầm cắt nút khi vượt trần; vượt byte không gọi API đếm.
+            result['nodes'] = list(nodes)
+            result['evidence'] = evidence_from_nodes(result['nodes'])
+            dom = serialize_dom(result)
+            dom_bytes = len(dom.encode('utf-8'))
+            if dom_bytes > self.byte_budget:
+                full_budget_exceeded = True
+                budget_overflow_kind = 'byte'
+            elif self.counter is not None:
+                if dom not in self._counts:
+                    left = None if remaining_s is None else remaining_s - (time.monotonic() - started)
+                    if left is not None and left <= 0:
+                        raise AgentError('time_budget')
+                    measured = self.counter(dom, remaining_s=left)
+                    if type(measured) is not int or measured < 0:
+                        raise AgentError('token_count_unavailable')
+                    self._counts[dom] = measured
+                result['token_count'] = self._counts[dom]
+                result['tokenizer'] = 'gemini_count_tokens'
+                if self.model_token_budget is not None and result['token_count'] > self.model_token_budget:
+                    full_budget_exceeded = True
+                    budget_overflow_kind = 'token'
+            result['dom_sha256'] = hashlib.sha256(dom.encode('utf-8')).hexdigest()
+            self.last_pruning = {'mode': self.mode, 'source_nodes': source_count,
+                                 'retained_nodes': len(result['nodes']),
+                                 'dom_bytes': dom_bytes, 'byte_budget': self.token_budget,
+                                 'dom_tokens': result['token_count'],
+                                 'model_token_budget': self.model_token_budget,
+                                 'token_count': result['token_count'], 'tokenizer': result['tokenizer'],
+                                 'full_budget_exceeded': full_budget_exceeded,
+                                 'budget_overflow_kind': budget_overflow_kind,
+                                 'budget_trimmed': False,
+                                 'reasons': {node['target_id']: reasons[node['target_id']] for node in result['nodes']},
+                                 'selector': 'huy_dom_pruner',
+                                 'candidate_implementation': True}
+            if self.strict_full_budget and full_budget_exceeded:
+                raise AgentError('full_budget_exceeded')
+            return result
         required_ids = {n['target_id'] for n in nodes
                         if reasons[n['target_id']] in {'action_target', 'condition_evidence'}}
         for node in nodes:
@@ -117,6 +166,8 @@ class SnapshotPruner:
                 result = candidate
             elif self.model_token_budget is not None and node['target_id'] in required_ids:
                 raise AgentError('minimal_cluster_byte_limit')
+            else:
+                budget_trimmed = True
         dom = serialize_dom(result)
         if self.counter is not None:
             while True:
@@ -138,6 +189,7 @@ class SnapshotPruner:
                 drop = {n['target_id'] for n in optional[-max(1, (len(optional) + 1) // 2):]}
                 result['nodes'] = [n for n in result['nodes'] if n['target_id'] not in drop]
                 result['evidence'] = evidence_from_nodes(result['nodes'])
+                budget_trimmed = True
                 dom = serialize_dom(result)
             result['tokenizer'] = 'gemini_count_tokens'
         result['dom_sha256'] = hashlib.sha256(dom.encode('utf-8')).hexdigest()
@@ -147,6 +199,9 @@ class SnapshotPruner:
                              'dom_tokens': result['token_count'] if self.counter is not None else None,
                              'model_token_budget': self.model_token_budget,
                              'token_count': result['token_count'], 'tokenizer': result['tokenizer'],
+                             'full_budget_exceeded': False,
+                             'budget_overflow_kind': None,
+                             'budget_trimmed': budget_trimmed,
                              'reasons': {node['target_id']: reasons[node['target_id']] for node in result['nodes']},
                              'selector': 'integration_snapshot' if self.mode == 'integration' else 'huy_dom_pruner',
                              'candidate_implementation': True}

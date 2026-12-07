@@ -1,0 +1,370 @@
+[
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "TK-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 1.5,
+    "before": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-167",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-e9a61b8049c54878bcad35d4c036eff4",
+          "total": 12,
+          "ids": [
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b000hdmu9e",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07sv45hry",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v912pbd",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v3tf841",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v5wyxp5",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07st25wdg",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v843t2d",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07tlyk7bb",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07w4kxhfw",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b015x2ni3k",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b074mfygsf",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07sxc7673"
+          ]
+        },
+        "source_observation_id": "obs-e9a61b8049c54878bcad35d4c036eff4",
+        "value": [
+          "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+        ]
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-168",
+        "value": "/vi/products"
+      }
+    },
+    "after": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-167",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-af7ec3531b46413abc267c698b9e9fde",
+          "total": 12,
+          "ids": [
+            "https://aura-mart-seven.vercel.app/vi/products/demo-xiaomi-14-pro",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-pixel-8-pro",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-galaxy-s23-ultra",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-galaxy-s24-ultra",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-ipad-mini-6",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-iphone-16-pro",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-iphone-16",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-iphone-15",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b0151jf8zq",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b089mq165z",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b00l21kj20",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b082vpqtcn"
+          ]
+        },
+        "source_observation_id": "obs-af7ec3531b46413abc267c698b9e9fde",
+        "value": [
+          "Xiaomi Thiết bị di động Điện thoại Xiaomi 14 Pro 14.990.000 ₫ Còn hàng",
+          "Google Thiết bị di động Điện thoại Google Pixel 8 Pro 13.490.000 ₫ Còn hàng",
+          "Samsung Thiết bị di động Điện thoại Samsung Galaxy S23 Ultra 15.990.000 ₫ Còn hàng",
+          "Samsung Thiết bị di động Điện thoại Samsung Galaxy S24 Ultra 19.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Máy tính bảng Apple iPad mini thế hệ 6 9.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Điện thoại Apple iPhone 16 Pro 22.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Điện thoại Apple iPhone 16 17.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Điện thoại Apple iPhone 15 13.990.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Bộ túi, bàn phím không dây và bút máy tính bảng 549.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Cáp USB-C sang Lightning bọc nylon 290.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Bút cảm ứng điện dung 159.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Cáp USB-A sang Lightning bọc nylon 239.000 ₫ Còn hàng"
+        ]
+      },
+      "page_path": {
+        "present": true,
+        "source_id": "n-168",
+        "value": "/vi/products"
+      }
+    },
+    "steps": [
+      {
+        "step_id": "filter-mobile",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": [
+          {
+            "condition_id": "all-mobile",
+            "target_object": "search_results",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          }
+        ]
+      }
+    ],
+    "mode": "integration",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "none",
+    "stage": "verification",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "PASS",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "none",
+      "injected": false,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "rows": 12,
+      "wrong_category_indices": []
+    },
+    "total_with_setup_s": 2.655999999959022,
+    "directory": "verification\\1-TK-03-none-integration",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 2,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 110181,
+    "observations": 3,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "INCONCLUSIVE",
+    "reason": "missing_evidence",
+    "condition_id": "all-mobile",
+    "details": [
+      {
+        "condition_id": "all-mobile",
+        "target_object": "search_results",
+        "verdict": "INCONCLUSIVE",
+        "reason": "missing_evidence"
+      }
+    ],
+    "case_id": "TK-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 20.609,
+    "before": {},
+    "after": {},
+    "steps": [
+      {
+        "step_id": "filter-mobile",
+        "verdict": "INCONCLUSIVE",
+        "reason": "missing_evidence",
+        "condition_id": "all-mobile",
+        "details": [
+          {
+            "condition_id": "all-mobile",
+            "target_object": "search_results",
+            "verdict": "INCONCLUSIVE",
+            "reason": "missing_evidence"
+          }
+        ]
+      }
+    ],
+    "mode": "task_only",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "none",
+    "stage": "scripted",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "PASS",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "none",
+      "injected": false,
+      "primary_requested": true
+    },
+    "matches_expected": false,
+    "audit_details": {
+      "rows": 12,
+      "wrong_category_indices": []
+    },
+    "total_with_setup_s": 21.515999999945052,
+    "directory": "scripted\\1-TK-03-none-task_only",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 2,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 54330,
+    "observations": 3,
+    "dom_token_max": 0
+  },
+  {
+    "verdict": "PASS",
+    "reason": "all_steps_passed",
+    "case_id": "TK-03",
+    "decisions": 2,
+    "decision_attempts": 2,
+    "generate_calls": 0,
+    "count_calls": 0,
+    "elapsed_s": 1.328,
+    "before": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-167",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-bf0b181a63d24493b3e11a9e648dede2",
+          "total": 12,
+          "ids": [
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b000hdmu9e",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07sv45hry",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v912pbd",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v3tf841",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v5wyxp5",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07st25wdg",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07v843t2d",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07tlyk7bb",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07w4kxhfw",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b015x2ni3k",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b074mfygsf",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b07sxc7673"
+          ]
+        },
+        "source_observation_id": "obs-bf0b181a63d24493b3e11a9e648dede2",
+        "value": [
+          "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+          "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+        ]
+      }
+    },
+    "after": {
+      "search_results": {
+        "present": true,
+        "source_id": "n-167",
+        "visible": true,
+        "proof": {
+          "kind": "collection",
+          "scope": "current_page:catalog",
+          "complete": true,
+          "observation_id": "obs-fc3f225c285f4ce8b52a4842cb48d23f",
+          "total": 12,
+          "ids": [
+            "https://aura-mart-seven.vercel.app/vi/products/demo-xiaomi-14-pro",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-pixel-8-pro",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-galaxy-s23-ultra",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-galaxy-s24-ultra",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-ipad-mini-6",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-iphone-16-pro",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-iphone-16",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-iphone-15",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b0151jf8zq",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b089mq165z",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b00l21kj20",
+            "https://aura-mart-seven.vercel.app/vi/products/demo-b082vpqtcn"
+          ]
+        },
+        "source_observation_id": "obs-fc3f225c285f4ce8b52a4842cb48d23f",
+        "value": [
+          "Xiaomi Thiết bị di động Điện thoại Xiaomi 14 Pro 14.990.000 ₫ Còn hàng",
+          "Google Thiết bị di động Điện thoại Google Pixel 8 Pro 13.490.000 ₫ Còn hàng",
+          "Samsung Thiết bị di động Điện thoại Samsung Galaxy S23 Ultra 15.990.000 ₫ Còn hàng",
+          "Samsung Thiết bị di động Điện thoại Samsung Galaxy S24 Ultra 19.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Máy tính bảng Apple iPad mini thế hệ 6 9.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Điện thoại Apple iPhone 16 Pro 22.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Điện thoại Apple iPhone 16 17.990.000 ₫ Còn hàng",
+          "Apple Thiết bị di động Điện thoại Apple iPhone 15 13.990.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Bộ túi, bàn phím không dây và bút máy tính bảng 549.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Cáp USB-C sang Lightning bọc nylon 290.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Bút cảm ứng điện dung 159.000 ₫ Còn hàng",
+          "Amazon Basics Thiết bị di động Cáp USB-A sang Lightning bọc nylon 239.000 ₫ Còn hàng"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "step_id": "filter-mobile",
+        "verdict": "PASS",
+        "reason": "conditions_match",
+        "details": [
+          {
+            "condition_id": "all-mobile",
+            "target_object": "search_results",
+            "verdict": "PASS",
+            "reason": "condition_matches"
+          }
+        ]
+      }
+    ],
+    "mode": "task_condition",
+    "candidate_pruner": true,
+    "model": "scripted",
+    "resolved_model": null,
+    "variant": "none",
+    "stage": "scripted",
+    "agent": "scripted",
+    "repeat": 1,
+    "expected_oracle": "PASS",
+    "expected_application": "PASS",
+    "application_observed": "PASS",
+    "audit_verified": true,
+    "fault": {
+      "fault": "none",
+      "injected": false,
+      "primary_requested": true
+    },
+    "matches_expected": true,
+    "audit_details": {
+      "rows": 12,
+      "wrong_category_indices": []
+    },
+    "total_with_setup_s": 2.625,
+    "directory": "scripted\\1-TK-03-none-task_condition",
+    "observed_input_tokens": null,
+    "observed_output_tokens": null,
+    "observed_thought_tokens": null,
+    "observed_total_tokens": null,
+    "calls_missing_usage": 2,
+    "dom_tokens_sum": 0,
+    "dom_bytes_sum": 68460,
+    "observations": 3,
+    "dom_token_max": 0
+  }
+]

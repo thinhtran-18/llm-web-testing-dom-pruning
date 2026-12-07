@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "20261207T152756312817Z",
+  "source_kind": "snapshots",
+  "base_url": null,
+  "modes": [
+    "full",
+    "tag_filter",
+    "task_only",
+    "task_condition"
+  ],
+  "byte_budget": 100000,
+  "token_budgets": [
+    1000,
+    3000,
+    6000
+  ],
+  "use_gemini_counter": true,
+  "model": "gemini-3.5-flash-lite",
+  "python": "3.12.4",
+  "bundles_evaluated": 8
+}
