@@ -1,7 +1,9 @@
 # Ghi nhận ý kiến đối soát của Trang về phiếu Oracle của Mai
 
-**Người nhận xét:** Trang (`@thtrang006-afk`).  
-**Ngày nhận xét:** 07/12/2026.  
+**Người nhận xét:** Trang (`@thtrang006-afk`).
+
+**Ngày nhận xét:** 07/12/2026.
+
 **Nguồn:** [comment của Trang trên PR #15](https://github.com/thinhtran-18/llm-web-testing-dom-pruning/pull/15#issuecomment-7470154769). Đây là bản ghi lại comment trên GitHub, không phải file hay commit do Trang trực tiếp tạo.
 
 ## Phạm vi Trang đã rà soát
