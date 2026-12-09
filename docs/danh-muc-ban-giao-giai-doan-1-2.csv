@@ -1,8 +1,8 @@
 ﻿Hạng mục,Đường dẫn,Phụ trách,Tình trạng
 Đặc tả,docs/giai-doan-1.md,Thịnh,"Có, cần xác nhận nhóm"
 Ca JSON,datasets/cases,Trang / Thịnh,"Có, nhãn chờ xác minh"
-Ánh xạ demo,src/webtest/browser/target_mapper.py,Huy,"Đã xác nhận bởi Huy (07/12/2026); đối chiếu tại docs/bang-anh-xa-nghiem-thu.csv"
-Thu snapshot AuraMart,src/webtest/browser/snapshot.py,Huy,"Đã xác nhận bởi Huy trên AuraMart online (07/12/2026); đối chiếu mapping tại docs/bang-anh-xa-nghiem-thu.csv"
+Ánh xạ demo,src/webtest/browser/target_mapper.py,Huy,"Đã xác nhận bởi Huy (07/12/2026, tái xác nhận 09/12/2026); đối chiếu tại docs/bang-anh-xa-nghiem-thu.csv"
+Thu snapshot AuraMart & Holdout,src/webtest/browser/snapshot.py,Huy,"Đã xác nhận & đối soát khóa GĐ3–GĐ4 bởi Huy (09/12/2026): 292/292 OK, check_holdout 11/11 ĐẠT, AuraMart + SauceDemo Holdout tại docs/bang-anh-xa-nghiem-thu.csv"
 Oracle,src/webtest/runner/oracle_adapter.py,Mai,"Có, đã chạy kiểm thử tự động"
 Agent và runner,src/webtest/runner/loop.py,Thịnh,"Có, đã chạy kiểm thử tự động"
 Quy tắc chỉ số,docs/quy-tac-danh-gia.md,Vân / Mai,"Có, chờ xác nhận"
