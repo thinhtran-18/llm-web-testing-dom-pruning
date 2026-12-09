@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.2",
+  "case_id": "SD-09",
+  "goal": "Hoàn tất đơn ở bước Checkout: Overview và kiểm giỏ được làm trống.",
+  "initial": {
+    "path": "/checkout-step-two.html",
+    "fixture_id": "sd-checkout-backpack"
+  },
+  "steps": [
+    {
+      "step_id": "finish-order",
+      "task": "Ở trang Checkout: Overview, bấm Finish. Hoàn tất khi trang Checkout: Complete! hiện lời cảm ơn.",
+      "target": {
+        "entity": "Đơn hàng thử",
+        "role": "button",
+        "name": "Finish",
+        "scope": "Checkout: Overview"
+      },
+      "wait": {
+        "timeout_ms": 10000,
+        "settle_ms": 200
+      },
+      "conditions": [
+        {
+          "condition_id": "sd09_path",
+          "target_object": "page_path",
+          "comparison_operator": "text_equals",
+          "expected_value": "/checkout-complete.html",
+          "observation_milestone": "checkout_complete_loaded"
+        },
+        {
+          "condition_id": "sd09_thanks",
+          "target_object": "complete_header",
+          "comparison_operator": "text_exact_match",
+          "expected_value": "Thank you for your order!",
+          "observation_milestone": "checkout_complete_loaded"
+        },
+        {
+          "condition_id": "sd09_cart_empty",
+          "target_object": "cart_badge_count",
+          "comparison_operator": "is_absent",
+          "expected_value": false,
+          "observation_milestone": "checkout_complete_loaded",
+          "initial_present": true
+        }
+      ]
+    }
+  ]
+}

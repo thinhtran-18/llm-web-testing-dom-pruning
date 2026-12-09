@@ -1,0 +1,59 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "GH-02",
+  "decisions": 3,
+  "decision_attempts": 3,
+  "generate_calls": 3,
+  "count_calls": 6,
+  "elapsed_s": 6.4051,
+  "before": {
+    "cart_item_quantity_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-30",
+      "value": "1"
+    },
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "1"
+    }
+  },
+  "after": {
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-30",
+      "value": "1"
+    },
+    "cart_item_quantity_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "2"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "add-samsung",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "gh02_01",
+          "target_object": "cart_item_quantity_samsung_s24_ultra",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "gh02_02",
+          "target_object": "cart_item_quantity_iphone_16",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

@@ -24,7 +24,7 @@ _HYDRATED_FORM = r"""target => {
     if (!node.isConnected) return true;
     const form = node.form;
     if (!form) return false;
-    const key = Object.keys(form).find(name => name.startsWith('__reactProps$'));
+    const key = Object.keys(form).find(name => name.startsWith('__reactProps$') || name.startsWith('__reactEventHandlers$'));
     return form.method === 'post' || Boolean(key && typeof form[key]?.onSubmit === 'function');
 }"""
 
@@ -42,6 +42,10 @@ def _ready(case_id, label, before, after):
     old_path = urlsplit(before["url"]).path
     path = urlsplit(after["url"]).path
     if case_id == "DN-01" and label in {"đăng nhập", "sign in"} and old_path.endswith("/sign-in"):
+        return path != old_path
+    if case_id == "SD-01" and label == "login" and old_path == "/":
+        return path != old_path
+    if case_id == "SD-10" and label == "continue shopping" and old_path.endswith("/cart.html"):
         return path != old_path
     if case_id == "GH-02" and label.startswith(("thêm vào giỏ", "add to cart")):
         return any(node["name"].casefold().startswith(("đã thêm", "added")) for node in after["nodes"])
@@ -225,7 +229,7 @@ class BrowserSession:
             except Error:
                 return finish({'status': 'rejected', 'action_ok': False, 'dispatched': False,
                                'reason': 'target_unavailable', 'navigation': True, 'started': started})
-        if (action.get("action") == "fill" and value in ("{{secret:email}}", "{{secret:password}}")
+        if (action.get("action") == "fill" and value in ("{{secret:email}}", "{{secret:username}}", "{{secret:password}}")
                 and target and before.get("observation_id") == target["observation_id"] == action.get("observation_id")
                 and not self._signals["crash"]):
             remaining = self._remaining_ms(deadline)

@@ -1,0 +1,168 @@
+{
+  "target_environment": "holdout_saucedemo",
+  "base_url": "https://www.saucedemo.com",
+  "model": "gemini-3.5-flash-lite",
+  "prompt_version": "step8-v1",
+  "byte_limit": 100000,
+  "dom_token_budget": 3000,
+  "max_calls": 8,
+  "max_decisions": 15,
+  "case_timeout_s": 100,
+  "repetitions": 2,
+  "versions": {
+    "playwright": "1.65.2",
+    "google-genai": "3.6.1",
+    "chromium": "159.0.8154.6"
+  },
+  "python": "3.14.3",
+  "oracle_evidence": "step8-proof-v1",
+  "files_sha256": {
+    "src\\webtest\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src\\webtest\\agent\\llm.py": "1ab2cba31c1852e9ebc07f58c26cc15088e5e7c2fbd8dfe1cf8a4de0783718a2",
+    "src\\webtest\\agent\\policy.py": "e4c1e0a28a287d79967fc5855658a1c6b43d4fb6ac05cadc72470d6321d637b3",
+    "src\\webtest\\agent\\scripted.py": "0599745ce5398ea611fe625566f6b1f7495f923cfb52afe2b568a82bde795fe9",
+    "src\\webtest\\agent\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src\\webtest\\browser\\browser_controller.py": "b09df357bbea788260a0e561d82b06ade18e0fc6908f3cdfe73709b75bbb1d38",
+    "src\\webtest\\browser\\dom_extractor.py": "d626600167df7fe2a2effe5dff7770af90b504ee2e2929c4eaaf7c4b3cf156e7",
+    "src\\webtest\\browser\\executor.py": "f4c3239ce39dcc2bee1e90524659bc1e901c15eceb176cf6563047513eb06e69",
+    "src\\webtest\\browser\\models.py": "a5f0b127083b592a0c7c232771361b40ad2f4634e0d83c731952cfe870f0763a",
+    "src\\webtest\\browser\\session.py": "a5eefa7e93c7b5f978464c5968cea92cf7c994c8368758559bfa95e930c8150a",
+    "src\\webtest\\browser\\snapshot.py": "f188ba3aa22423a03d8d40300400727f8b96bd7f2058330d22b41d1b6d3ffb64",
+    "src\\webtest\\browser\\target_mapper.py": "5cb261ded7ae6fa26cb7b2e03fa311a319e5db7c906e2f73cfe30e4b2537b57c",
+    "src\\webtest\\browser\\__init__.py": "56b38f421b3a7cbc789b72edb85b9c423fc4a7c039a4e24af11e37909c9714f8",
+    "src\\webtest\\evaluation\\evidence.py": "00f07af130e58af81d267d70127a22aaedf2d0cdf4ea83259c74556547595a29",
+    "src\\webtest\\evaluation\\metrics.py": "fe96ac436f5b48e2e3f2bd764e2c1019e5b3c272936c93407d3df064b6752286",
+    "src\\webtest\\evaluation\\records.py": "d30b7e9161dfb8eb63089741e3902caa2ba7479f73d7922b2e1ad82569b163bf",
+    "src\\webtest\\oracle\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src\\webtest\\pruning\\adapter.py": "882479fce6ebd95b1c31fb325ad1642b7e5645b52f8412b0e999aa76ed2478bb",
+    "src\\webtest\\pruning\\models.py": "f5b1b9884686abd727798fde61f3a03dace22a7bc72cf48d69733ef4b5dcd9b6",
+    "src\\webtest\\pruning\\pruner.py": "03203a39ef0bfb5f79ff2fc376acf8a7da526c963ebf0dae8798c72e05f74c39",
+    "src\\webtest\\pruning\\tokenizer.py": "e8627643cf1484fd992018c6d82eca72dcabd7f9011b64d385bdefef51fb86a8",
+    "src\\webtest\\pruning\\__init__.py": "2e16623b73db9d5d5d83a92b24cab3b4d61df9c1c9d1a7a125d9679482adcd7d",
+    "src\\webtest\\runner\\cases.py": "1ad891a9c3c628f75d57fbbbf50c9d071c347183f38f39d47a181cdea7b90545",
+    "src\\webtest\\runner\\environment.py": "a518e6d933965c3f2698705bf9c2081a09485c69d0a553e3afaa485018d1cdfd",
+    "src\\webtest\\runner\\logging.py": "587a56183582cb929b40d0b156abbd932611629bee8f5f419c067c33137d2950",
+    "src\\webtest\\runner\\loop.py": "6b911214559f500a9a0ce99dd16de91d70d9eb869958df2d0f179977bd5da703",
+    "src\\webtest\\runner\\measurement.py": "ae95fca32ccdca53715f0f3a85c67089f0ba32a546edd99a28b8be2d1db33b9b",
+    "src\\webtest\\runner\\oracle_adapter.py": "840164c488070c360ce3a70738c4d9588fe3ebaa31bf81bdf20a03df0ee453f8",
+    "src\\webtest\\runner\\private_trace.py": "c1cfec566b21c634e595cfb7aa0f1ffeabd2d772bf7f97c2b3ee382ec4118c05",
+    "src\\webtest\\runner\\security.py": "9665a2d40100a4fe5f18bbe4e1fd21797ab7325618dd1c42ffc5b78eadb4d64f",
+    "src\\webtest\\runner\\validation.py": "9411f816310e76534476735a54d276195d1113365e13d634091c1db570808a61",
+    "src\\webtest\\runner\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "contracts\\agent-action.schema.json": "5c558ed3ed0313f3f2dd82878c7868230aafc4c133ef915735e5f3f4483fe7eb",
+    "contracts\\agent-decision.schema.json": "d0fb63402aa0dbfd2ca68f8f2c238072973570ec4b398fbb7d1b155ef39bdc6c",
+    "contracts\\agent-observation.schema.json": "335ab2af2b79b6e659f7b1b5f7fdf78592c23c70146b8bb35d29c5c83898291b",
+    "contracts\\evaluation-record.schema.json": "58ca93272be74ad7a3abf8830fc3f64700ce890eefeec4f9788ae22532a2d258",
+    "contracts\\test-case.schema.json": "8289950d4ba05386a8b99e0697629c900d84c3e334901b964025c98a2cd77c67",
+    "datasets\\holdout\\saucedemo\\check_holdout.py": "08dafc42c45539280ddebecad4705a69aa53d8522763f1a74e7b8aacab96af83",
+    "datasets\\holdout\\saucedemo\\fixtures.json": "658bcd72bd7142dc8e474b0036ed9843935f3259c5a84ed1a9d077d38de09044",
+    "datasets\\holdout\\saucedemo\\labels.json": "5e75a6d1605290cf8ec9310a9f701210f1ac75e0870839dcbc921e1098d7764d",
+    "datasets\\holdout\\saucedemo\\cases\\sd-01.json": "aa3a7a52d71598ed11930b420182f281322a17dfeae2b95f9db8be49ec07eb8c",
+    "datasets\\holdout\\saucedemo\\cases\\sd-02.json": "1ebf0220b76a38638c941f3d95fc27e143263edd2ad7ec2e6efd0b8966c9d462",
+    "datasets\\holdout\\saucedemo\\cases\\sd-03.json": "e497a9cc55bd0707c4c33050a4de535ba0c824272da85bed7c330d0251511133",
+    "datasets\\holdout\\saucedemo\\cases\\sd-04.json": "cefa1783084bb40486583fb26eba9775baa38f5af7a9e85f1bc2ddb15dce67bb",
+    "datasets\\holdout\\saucedemo\\cases\\sd-05.json": "f979276927959bab56273267806eaaacc9996e009f87e5430e28dc932f93ab2f",
+    "datasets\\holdout\\saucedemo\\cases\\sd-06.json": "1684434f1a600b271cbc1649454ba17c5c5ec4019f7f5f140c4483b224414c31",
+    "datasets\\holdout\\saucedemo\\cases\\sd-07.json": "883fbd206a0b9b0d800432f4513000623a8a139e3e2c78066c274f686ee647cb",
+    "datasets\\holdout\\saucedemo\\cases\\sd-08.json": "ac106ca9799130c9f5e1e974ff7b6f632e50adca18d10316f9f5cd7893504054",
+    "datasets\\holdout\\saucedemo\\cases\\sd-09.json": "bb474234d846e98d5a0e04dc248ec980fe81f1d25cd81a71bdc2882384f485e8",
+    "datasets\\holdout\\saucedemo\\cases\\sd-10.json": "dafceccd8919ae6103964a9f1f757f1571d65389d4463b263a0236758cddff31",
+    "datasets\\holdout\\saucedemo\\cases\\sd-11.json": "d2bd087f2015ca7942c5c042c36800b98f3d9f686a944212d4f5a684e075cf3a"
+  },
+  "entry_sha256": "4c8d8d90d674a6b96425797c544be30dbd8c67caf496e24811e6227299022ea5",
+  "scenarios": [
+    [
+      "SD-01",
+      "standard"
+    ],
+    [
+      "SD-02",
+      "standard"
+    ],
+    [
+      "SD-02",
+      "problem"
+    ],
+    [
+      "SD-02",
+      "error"
+    ],
+    [
+      "SD-03",
+      "standard"
+    ],
+    [
+      "SD-03",
+      "problem"
+    ],
+    [
+      "SD-04",
+      "standard"
+    ],
+    [
+      "SD-04",
+      "problem"
+    ],
+    [
+      "SD-04",
+      "error"
+    ],
+    [
+      "SD-05",
+      "standard"
+    ],
+    [
+      "SD-05",
+      "problem"
+    ],
+    [
+      "SD-06",
+      "standard"
+    ],
+    [
+      "SD-06",
+      "problem"
+    ],
+    [
+      "SD-07",
+      "standard"
+    ],
+    [
+      "SD-07",
+      "problem"
+    ],
+    [
+      "SD-08",
+      "standard"
+    ],
+    [
+      "SD-08",
+      "problem"
+    ],
+    [
+      "SD-09",
+      "standard"
+    ],
+    [
+      "SD-09",
+      "problem"
+    ],
+    [
+      "SD-09",
+      "error"
+    ],
+    [
+      "SD-10",
+      "standard"
+    ],
+    [
+      "SD-10",
+      "performance_glitch"
+    ],
+    [
+      "SD-11",
+      "standard"
+    ]
+  ],
+  "order": "AB/BA alternating, reverse for repeat2"
+}

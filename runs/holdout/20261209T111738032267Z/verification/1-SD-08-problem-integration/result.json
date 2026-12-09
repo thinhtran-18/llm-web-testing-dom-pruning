@@ -1,0 +1,76 @@
+{
+  "verdict": "NLE",
+  "reason": "wrong_stable_path",
+  "condition_id": "sd08_path",
+  "case_id": "SD-08",
+  "decisions": 4,
+  "decision_attempts": 4,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 1.3014,
+  "before": {
+    "cart_badge_count": {
+      "present": true,
+      "source_id": "n-21",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-bc8bc05de16b463fa9153ea99539e10b"
+      },
+      "source_observation_id": "obs-bc8bc05de16b463fa9153ea99539e10b",
+      "value": "1"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "/checkout-step-one.html"
+    }
+  },
+  "after": {
+    "cart_badge_count": {
+      "present": true,
+      "source_id": "n-17",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-2ccb07decc3c4328b5de711cde429afe"
+      },
+      "source_observation_id": "obs-2ccb07decc3c4328b5de711cde429afe",
+      "value": "1"
+    },
+    "checkout_error_message": {
+      "present": true,
+      "source_id": "n-18",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:checkout",
+        "complete": true,
+        "observation_id": "obs-2ccb07decc3c4328b5de711cde429afe"
+      },
+      "source_observation_id": "obs-2ccb07decc3c4328b5de711cde429afe",
+      "value": "Error: Last Name is required"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-19",
+      "value": "/checkout-step-one.html"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "continue-info",
+      "verdict": "NLE",
+      "reason": "wrong_stable_path",
+      "condition_id": "sd08_path"
+    }
+  ],
+  "mode": "integration",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

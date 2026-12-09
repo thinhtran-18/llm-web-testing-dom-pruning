@@ -1,0 +1,48 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "missing_evidence",
+  "condition_id": "sd01_path",
+  "details": [
+    {
+      "condition_id": "sd01_path",
+      "target_object": "page_path",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence"
+    },
+    {
+      "condition_id": "sd01_list",
+      "target_object": "inventory_list",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence"
+    }
+  ],
+  "case_id": "SD-01",
+  "decisions": 4,
+  "decision_attempts": 4,
+  "generate_calls": 4,
+  "count_calls": 5,
+  "elapsed_s": 24.6159,
+  "before": {},
+  "after": {
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-16",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-21",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-31",
+      "value": "Add to cart"
+    }
+  },
+  "steps": [],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

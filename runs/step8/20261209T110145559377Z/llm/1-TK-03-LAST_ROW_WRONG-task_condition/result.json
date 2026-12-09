@@ -1,0 +1,101 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "out_of_task_filter_mutation",
+  "case_id": "TK-03",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 1,
+  "count_calls": 3,
+  "elapsed_s": 1.6452,
+  "before": {
+    "search_results": {
+      "present": true,
+      "source_id": "n-163",
+      "visible": true,
+      "proof": {
+        "kind": "collection",
+        "scope": "current_page:catalog",
+        "complete": true,
+        "observation_id": "obs-319117f75cb140e19356641915e61bdf",
+        "total": 12,
+        "ids": [
+          "http://127.0.0.1:3338/vi/products/demo-b000hdmu9e",
+          "http://127.0.0.1:3338/vi/products/demo-b07sv45hry",
+          "http://127.0.0.1:3338/vi/products/demo-b07v912pbd",
+          "http://127.0.0.1:3338/vi/products/demo-b07v3tf841",
+          "http://127.0.0.1:3338/vi/products/demo-b07v5wyxp5",
+          "http://127.0.0.1:3338/vi/products/demo-b07st25wdg",
+          "http://127.0.0.1:3338/vi/products/demo-b07v843t2d",
+          "http://127.0.0.1:3338/vi/products/demo-b07tlyk7bb",
+          "http://127.0.0.1:3338/vi/products/demo-b07w4kxhfw",
+          "http://127.0.0.1:3338/vi/products/demo-b015x2ni3k",
+          "http://127.0.0.1:3338/vi/products/demo-b074mfygsf",
+          "http://127.0.0.1:3338/vi/products/demo-b07sxc7673"
+        ]
+      },
+      "source_observation_id": "obs-319117f75cb140e19356641915e61bdf",
+      "value": [
+        "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+      ]
+    }
+  },
+  "after": {
+    "search_results": {
+      "present": true,
+      "source_id": "n-163",
+      "visible": true,
+      "proof": {
+        "kind": "collection",
+        "scope": "current_page:catalog",
+        "complete": true,
+        "observation_id": "obs-319117f75cb140e19356641915e61bdf",
+        "total": 12,
+        "ids": [
+          "http://127.0.0.1:3338/vi/products/demo-b000hdmu9e",
+          "http://127.0.0.1:3338/vi/products/demo-b07sv45hry",
+          "http://127.0.0.1:3338/vi/products/demo-b07v912pbd",
+          "http://127.0.0.1:3338/vi/products/demo-b07v3tf841",
+          "http://127.0.0.1:3338/vi/products/demo-b07v5wyxp5",
+          "http://127.0.0.1:3338/vi/products/demo-b07st25wdg",
+          "http://127.0.0.1:3338/vi/products/demo-b07v843t2d",
+          "http://127.0.0.1:3338/vi/products/demo-b07tlyk7bb",
+          "http://127.0.0.1:3338/vi/products/demo-b07w4kxhfw",
+          "http://127.0.0.1:3338/vi/products/demo-b015x2ni3k",
+          "http://127.0.0.1:3338/vi/products/demo-b074mfygsf",
+          "http://127.0.0.1:3338/vi/products/demo-b07sxc7673"
+        ]
+      },
+      "source_observation_id": "obs-319117f75cb140e19356641915e61bdf",
+      "value": [
+        "DriveMaster Dụng cụ kỹ thuật Máy khoan pin DriveMaster 14,4 V 990.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/2 inch 27,1–203,5 Nm 790.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ ba lục giác gập 269.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít chính xác 58 chi tiết 399.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Tua vít bánh cóc nam châm 12 trong 1 229.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Cờ lê lực 1/4 inch 2,5–15 Nm 590.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ lục giác tay dài 22 chi tiết 299.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Kìm tuốt dây đa năng 10 trong 1 329.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ cờ lê hai đầu mở 8 chi tiết 350.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ dụng cụ sửa điện thoại 249.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ đầu tuýp và dụng cụ 201 chi tiết 1.890.000 ₫ Còn hàng",
+        "Amazon Basics Dụng cụ kỹ thuật Bộ tua vít bánh cóc 32 chi tiết 390.000 ₫ Còn hàng"
+      ]
+    }
+  },
+  "steps": [],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

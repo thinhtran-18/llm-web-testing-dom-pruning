@@ -1,0 +1,53 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "missing_evidence",
+  "condition_id": "sd08_path",
+  "details": [
+    {
+      "condition_id": "sd08_path",
+      "target_object": "page_path",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence"
+    },
+    {
+      "condition_id": "sd08_overview",
+      "target_object": "checkout_summary",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence"
+    }
+  ],
+  "case_id": "SD-08",
+  "decisions": 4,
+  "decision_attempts": 4,
+  "generate_calls": 4,
+  "count_calls": 5,
+  "elapsed_s": 26.0836,
+  "before": {},
+  "after": {},
+  "steps": [
+    {
+      "step_id": "continue-info",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence",
+      "condition_id": "sd08_path",
+      "details": [
+        {
+          "condition_id": "sd08_path",
+          "target_object": "page_path",
+          "verdict": "INCONCLUSIVE",
+          "reason": "missing_evidence"
+        },
+        {
+          "condition_id": "sd08_overview",
+          "target_object": "checkout_summary",
+          "verdict": "INCONCLUSIVE",
+          "reason": "missing_evidence"
+        }
+      ]
+    }
+  ],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

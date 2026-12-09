@@ -1,0 +1,17 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "api_error",
+  "case_id": "SD-08",
+  "decisions": 5,
+  "decision_attempts": 5,
+  "generate_calls": 5,
+  "count_calls": 3,
+  "elapsed_s": 6.7075,
+  "before": {},
+  "after": {},
+  "steps": [],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": null
+}

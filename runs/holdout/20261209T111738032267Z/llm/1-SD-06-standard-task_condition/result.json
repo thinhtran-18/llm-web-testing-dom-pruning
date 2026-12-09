@@ -1,0 +1,69 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "SD-06",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 1,
+  "count_calls": 2,
+  "elapsed_s": 1.6367,
+  "before": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-51",
+      "value": "/inventory.html"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-27",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-37",
+      "value": "Add to cart"
+    }
+  },
+  "after": {
+    "detail_item_name": {
+      "present": true,
+      "source_id": "n-5",
+      "value": "Sauce Labs Backpack"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-14",
+      "value": "/inventory-item.html"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "open-backpack",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "sd06_path",
+          "target_object": "page_path",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd06_name",
+          "target_object": "detail_item_name",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,102 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "SD-10",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 5.5796,
+  "before": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-28",
+      "value": "/cart.html"
+    },
+    "cart_badge_count": {
+      "present": true,
+      "source_id": "n-25",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-6f64dd70f5754ad69f66c0e675b16536"
+      },
+      "source_observation_id": "obs-6f64dd70f5754ad69f66c0e675b16536",
+      "value": "1"
+    }
+  },
+  "after": {
+    "inventory_list": {
+      "present": true,
+      "source_id": "n-43",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:inventory",
+        "complete": true,
+        "observation_id": "obs-6ad3982d660c4433803bb3c0a7b94ec9"
+      },
+      "source_observation_id": "obs-6ad3982d660c4433803bb3c0a7b94ec9"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-46",
+      "value": "/inventory.html"
+    },
+    "cart_badge_count": {
+      "present": true,
+      "source_id": "n-42",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-6ad3982d660c4433803bb3c0a7b94ec9"
+      },
+      "source_observation_id": "obs-6ad3982d660c4433803bb3c0a7b94ec9",
+      "value": "1"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-17",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-32",
+      "value": "Add to cart"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "continue-shopping",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "sd10_path",
+          "target_object": "page_path",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd10_list",
+          "target_object": "inventory_list",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

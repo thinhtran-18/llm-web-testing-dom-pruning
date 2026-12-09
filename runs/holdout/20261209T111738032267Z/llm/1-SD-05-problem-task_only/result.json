@@ -1,0 +1,82 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "missing_before",
+  "condition_id": "sd05_keep",
+  "details": [
+    {
+      "condition_id": "sd05_remove",
+      "target_object": "cart_item_presence_onesie",
+      "verdict": "PASS",
+      "reason": "condition_matches"
+    }
+  ],
+  "case_id": "SD-05",
+  "decisions": 1,
+  "decision_attempts": 2,
+  "generate_calls": 2,
+  "count_calls": 2,
+  "elapsed_s": 12.4683,
+  "before": {
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-23",
+      "value": "Remove"
+    },
+    "cart_item_presence_onesie": {
+      "present": true,
+      "source_id": "n-31",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-16ef3b8105414d12abc9a324832aba2b"
+      },
+      "source_observation_id": "obs-16ef3b8105414d12abc9a324832aba2b"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-18",
+      "value": "Remove"
+    }
+  },
+  "after": {
+    "cart_item_presence_onesie": {
+      "present": false,
+      "source_id": "n-20",
+      "visible": false,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-0fe16f597b2548f989054ae4a67bda85"
+      },
+      "source_observation_id": "obs-0fe16f597b2548f989054ae4a67bda85"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-12",
+      "value": "Remove"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "remove-onesie-cart",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_before",
+      "condition_id": "sd05_keep",
+      "details": [
+        {
+          "condition_id": "sd05_remove",
+          "target_object": "cart_item_presence_onesie",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

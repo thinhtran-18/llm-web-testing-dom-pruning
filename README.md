@@ -15,11 +15,16 @@ Luồng chính: **ca JSON → Runner → Playwright → snapshot DOM → bộ l�
 
 ## Tình trạng và phạm vi
 
-Mã nguồn đã có các mô-đun tích hợp, ca mẫu và kiểm thử tự động. Sau khi hợp nhất phần DOM của Huy, đợt kiểm tra ngày 08/12/2026 ghi nhận **286 kiểm thử đạt** trên máy Thịnh; con số này gắn với phiên bản và môi trường của đợt kiểm tra, không phải số cố định cho mọi phiên bản.
+Mã nguồn đã hoàn thiện các mô-đun tích hợp, bộ holdout độc lập, cấu hình khóa thực nghiệm và kiểm thử tự động. Sau khi tích hợp khóa Giai đoạn 3 và bộ holdout SauceDemo, đợt kiểm tra ngày 09/12/2026 ghi nhận **292 kiểm thử đạt** trên máy Thịnh (`286` kiểm thử sau hợp nhất DOM của Huy + `6` kiểm thử hồi quy khóa GĐ 3 và holdout); con số này gắn với phiên bản và môi trường của đợt kiểm tra, không phải số cố định cho mọi phiên bản.
 
 Phần việc của Huy đã bổ sung hai chế độ tham chiếu `full` và `tag_filter` bên cạnh `task_only`, `task_condition`, cùng công cụ đối chứng bốn chế độ trên snapshot. Xem [báo cáo giai đoạn 3–4 của Huy](docs/bao-cao-giai-doan-3-4-huy.md), [bảng ánh xạ nghiệm thu](docs/bang-anh-xa-nghiem-thu.csv) và [phiếu đối soát DOM](docs/phieu-doi-soat-dom-huy.md).
 
-Các kết quả pilot và nhãn tự động **chưa thay thế xác minh độc lập** của Trang, Huy, Mai và Vân; nhóm chưa hoàn tất nghiệm thu giai đoạn 1–2. Không dùng các lượt thử để khẳng định phương pháp B luôn tốt hơn A. Tình trạng và phần việc còn lại nằm trong [tổng hợp công việc](docs/thinh_gd_1+2.md) và [biên bản nghiệm thu](docs/bien-ban-nghiem-thu-giai-doan-1-2.md).
+Phần tích hợp khóa Giai đoạn 3–4 bổ sung:
+- Tham số `--dom-token-budget` trong `run_step8.py` (mặc định `6000`, dùng `3000` cho đợt đo khóa) và cơ chế tự làm mới cookie phiên AuraMart online (`check_online_session` trong `run_step8.py` và `run_agent.py`) khi gặp HTTP 401.
+- Bộ đánh giá holdout độc lập trên **SauceDemo** (`datasets/holdout/saucedemo/`, `11` ca `SD-01`..`SD-11`, `23` biến thể lỗi thật, `check_holdout.py` xác nhận `11/11` hợp lệ schema và `0` lộ nhãn) cùng trình chạy A/B [run_holdout_saucedemo.py](run_holdout_saucedemo.py).
+- Đợt thực nghiệm khóa ngày 09/12/2026 (`gemini-3.5-flash-lite`, `step8-v1`, `dom_token_budget = 3,000`, `repetitions = 2`): AuraMart cục bộ (`89` lượt, `38` cặp A/B), đối chiếu AuraMart online (`15` lượt, `5` cặp) và SauceDemo holdout (`161` lượt trên `23` biến thể). Xem [cấu hình khóa GĐ 3](docs/cau-hinh-khoa-gd3.md), [tổng hợp GĐ 3–4 của Thịnh](docs/thinh-gd3-gd4.md), [tổng hợp GĐ 1–2](docs/thinh_gd_1+2.md) và [biên bản nghiệm thu](docs/bien-ban-nghiem-thu-giai-doan-1-2.md).
+
+Các kết quả tự động **chưa thay thế ký xác minh độc lập** của toàn nhóm. Không diễn giải kết quả trên một cấu hình cố định như khẳng định phương pháp B luôn tốt hơn A trong mọi điều kiện.
 
 AuraMart là ứng dụng thử **riêng**, không nằm trong repository này. Các kết quả thực nghiệm đã bàn giao nằm trong `runs/` để thành viên đối chiếu; file mới tự sinh trong `runs/` vẫn bị Git bỏ qua cho đến khi được chọn bổ sung. `.local/`, file Word, dữ liệu phiên và khóa không được Git chia sẻ. Clone/pull repo chưa có ứng dụng AuraMart, cơ sở dữ liệu hay tài khoản thử.
 
@@ -29,8 +34,9 @@ AuraMart là ứng dụng thử **riêng**, không nằm trong repository này. 
 contracts/                 JSON Schema cho ca, Agent và bản ghi đánh giá
 datasets/cases/            Ca mẫu và các ca AuraMart
 datasets/labels/           Nhãn mẫu phục vụ phát triển
+datasets/holdout/saucedemo/ Bộ holdout độc lập SauceDemo (11 ca, 23 biến thể, 0 lộ nhãn)
 demo/                      Demo HTML, chuẩn bị fixture và biến thể lỗi
-docs/                      Đặc tả, báo cáo, quy tắc và phiếu bàn giao
+docs/                      Đặc tả, cấu hình khóa, quy tắc và phiếu bàn giao
 src/webtest/browser/       Playwright, thu snapshot và ánh xạ phần tử
 src/webtest/pruning/       Bộ lọc DOM và bộ nối A/B
 src/webtest/agent/         Agent viết sẵn và Agent LLM
@@ -38,11 +44,12 @@ src/webtest/runner/        Thực thi, điều phối, Oracle và ghi log
 src/webtest/evaluation/    Đối soát nhãn, bằng chứng và tính chỉ số
 run_agent.py               Chạy Agent trên AuraMart cục bộ hoặc online theo phạm vi hỗ trợ
 run_step7.py, report_step7.py  Đo token và xuất báo cáo
-run_step8.py, report_step8.py  Kiểm Oracle và xuất báo cáo
+run_step8.py, report_step8.py  Kiểm Oracle và xuất báo cáo (hỗ trợ --dom-token-budget)
 run_step9.py, report_step9.py  Phân tích log và xuất chỉ số
+run_holdout_saucedemo.py   Chạy thực nghiệm A/B độc lập trên SauceDemo holdout
 verify_dom_modes.py        Đối chứng bốn chế độ DOM trên snapshot hoặc AuraMart online
 setup_gemini_key.py        Lưu khóa Gemini mã hóa cho tài khoản Windows hiện tại
-tests/                     Kiểm thử hợp đồng và các mô-đun
+tests/                     Kiểm thử hợp đồng, hồi quy khóa GĐ 3 và các mô-đun
 ```
 
 ## Cài đặt và kiểm tra sau khi clone hoặc pull
@@ -110,6 +117,26 @@ Khóa được mã hóa bằng DPAPI, không nằm trong Git. Nếu biến `GEMI
   Chương trình in `DOM_MODES_REPORT=` với đường dẫn báo cáo mới trong `runs/dom_modes/`. Mặc định chỉ có ước lượng regex, không phải token Gemini thực; `--use-gemini-counter` mới gọi API đếm token và cần khóa. Chế độ `--live` cần phiên online và chuẩn bị lại dữ liệu giỏ của tài khoản thử; xem `--help` trước khi chạy.
 - `run_step9.py` phân tích lại log đã có, không gọi Gemini hay mở ứng dụng. Chạy `.\.venv\Scripts\python.exe -X utf8 run_step9.py` để tính lại tập lịch sử: 130 lượt, 58 cặp. Chạy thêm `.\.venv\Scripts\python.exe -X utf8 run_step9.py --sources docs/online-sources-20261205.json` để phân tích riêng 42 lượt online và 14 cặp được nhận diện. Các cặp online chưa đủ điều kiện so sánh có kiểm soát do chưa xác minh phiên bản deployment xuyên suốt; không trộn chúng vào tập lịch sử. Báo cáo mới lưu riêng, không sửa log gốc. Xem [báo cáo đối soát](docs/bao-cao-doi-soat-va-chi-so.md).
 - Phân tích riêng nguồn online ngày 07/12 của Huy: `.\.venv\Scripts\python.exe -X utf8 run_step9.py --sources docs/online-sources-20261207-huy.json`. Lần kiểm tra sau hợp nhất ghi nhận **21 lượt, 7 cặp được nhận diện**; việc nhận diện cặp không tự chứng minh deployment đã được kiểm soát hoặc đủ căn cứ kết luận A/B.
+- Tái lập phân tích đợt đo khóa GĐ 4 ngày 09/12/2026 (không gọi Gemini hay mở trình duyệt):
+
+  ```powershell
+  # 1. AuraMart cục bộ có kiểm soát (3,000 token × 2 lặp): 89 lượt, 38 cặp A/B
+  .\.venv\Scripts\python.exe -X utf8 run_step9.py --sources docs/final-sources-gd4.json
+
+  # 2. AuraMart online đối chiếu (5 kịch bản đại diện, có tự làm mới phiên): 15 lượt, 5 cặp
+  .\.venv\Scripts\python.exe -X utf8 run_step9.py --sources docs/final-online-sources-gd4.json
+
+  # 3. Kiểm tra schema và chống rò rỉ nhãn bộ holdout SauceDemo (11/11 ca, 0 lộ nhãn)
+  .\.venv\Scripts\python.exe -X utf8 -I datasets/holdout/saucedemo/check_holdout.py . datasets/holdout/saucedemo
+  ```
+
+- Chạy lại thực nghiệm A/B trên bộ holdout độc lập **SauceDemo** (cấu hình khóa `3,000` token × `2` lặp, cần mạng và khóa Gemini nếu dùng `--agent both` hoặc `--agent llm`):
+
+  ```powershell
+  .\.venv\Scripts\python.exe -X utf8 run_holdout_saucedemo.py --agent both --model gemini-3.5-flash-lite --dom-token-budget 3000 --repetitions 2 --headless
+  ```
+
+  Kết quả đợt đo khóa đã lưu tại `runs/holdout/20261209T111738032267Z/report.md` (`161` lượt trên `23` biến thể). Chi tiết cấu hình khóa và số liệu tổng hợp xem tại [cấu hình khóa GĐ 3](docs/cau-hinh-khoa-gd3.md) và [tổng hợp GĐ 3–4](docs/thinh-gd3-gd4.md).
 
 Gói dựng môi trường sạch và việc người khác tái lập toàn bộ pipeline vẫn đang chờ nghiệm thu. Không chia sẻ mật khẩu, API key, cookie, phiên đăng nhập hoặc trace riêng tư qua Git.
 

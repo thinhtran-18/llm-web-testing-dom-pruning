@@ -1,0 +1,59 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "missing_before",
+  "condition_id": "sd03_badge",
+  "details": [],
+  "case_id": "SD-03",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 1,
+  "count_calls": 2,
+  "elapsed_s": 11.4128,
+  "before": {
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-23",
+      "value": "Remove"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-28",
+      "value": "Add to cart"
+    }
+  },
+  "after": {
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-17",
+      "value": "Remove"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-32",
+      "value": "Remove"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "add-onesie",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_before",
+      "condition_id": "sd03_badge",
+      "details": []
+    }
+  ],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

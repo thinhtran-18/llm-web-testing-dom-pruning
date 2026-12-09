@@ -1,0 +1,61 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "SD-08",
+  "decisions": 4,
+  "decision_attempts": 4,
+  "generate_calls": 4,
+  "count_calls": 5,
+  "elapsed_s": 6.395,
+  "before": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "/checkout-step-one.html"
+    }
+  },
+  "after": {
+    "checkout_summary": {
+      "present": true,
+      "source_id": "n-27",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:checkout",
+        "complete": true,
+        "observation_id": "obs-1a2d52e82a80471680543536863f460c"
+      },
+      "source_observation_id": "obs-1a2d52e82a80471680543536863f460c"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-28",
+      "value": "/checkout-step-two.html"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "continue-info",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "sd08_path",
+          "target_object": "page_path",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd08_overview",
+          "target_object": "checkout_summary",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

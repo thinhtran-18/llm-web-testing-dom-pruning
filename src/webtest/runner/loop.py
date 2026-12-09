@@ -12,6 +12,8 @@ from ..browser.session import _fingerprint
 
 def is_business_action(case_id: str, action: dict, node: dict, observation: dict) -> bool:
     """Nhận biết thao tác nghiệp vụ từ đích đã xác minh, không từ lời Agent."""
+    if case_id == 'SD-07':
+        return action['action'] == 'select' and node.get('role') == 'combobox' and urlsplit(observation['url']).path.rstrip('/') == '/inventory.html'
     if action['action'] != 'click':
         return False
     name = node.get('name', '').lower()
@@ -29,6 +31,24 @@ def is_business_action(case_id: str, action: dict, node: dict, observation: dict
                 and name in {'xóa', 'remove'} and 'samsung galaxy s24 ultra' in scope)
     if case_id == 'TK-03':
         return path.rstrip('/') == '/vi/products' and node.get('role') == 'button' and name in {'áp dụng', 'apply'}
+    if case_id == 'SD-01':
+        return path.rstrip('/') in {'', '/'} and node.get('role') == 'button' and name == 'login'
+    if case_id == 'SD-02':
+        return path.rstrip('/') == '/inventory.html' and node.get('role') == 'button' and name == 'add to cart' and 'bolt t-shirt' in scope
+    if case_id == 'SD-03':
+        return path.rstrip('/') == '/inventory.html' and node.get('role') == 'button' and name == 'add to cart' and 'onesie' in scope
+    if case_id == 'SD-04':
+        return path.rstrip('/') == '/inventory.html' and node.get('role') == 'button' and name == 'remove' and 'onesie' in scope
+    if case_id == 'SD-05':
+        return path.rstrip('/') == '/cart.html' and node.get('role') == 'button' and name == 'remove' and 'onesie' in scope
+    if case_id == 'SD-06':
+        return path.rstrip('/') == '/inventory.html' and node.get('role') in {'link', 'button'} and 'backpack' in name
+    if case_id in {'SD-08', 'SD-11'}:
+        return path.rstrip('/') == '/checkout-step-one.html' and node.get('role') == 'button' and name == 'continue'
+    if case_id == 'SD-09':
+        return path.rstrip('/') == '/checkout-step-two.html' and node.get('role') == 'button' and name == 'finish'
+    if case_id == 'SD-10':
+        return path.rstrip('/') == '/cart.html' and node.get('role') == 'button' and name == 'continue shopping'
     return True
 
 
@@ -49,6 +69,12 @@ def milestone_reached(case_id: str, observation: dict, primary_done: bool) -> bo
         return path.rstrip('/') == '/vi/cart'
     if case_id == 'TK-03':
         return path.rstrip('/') == '/vi/products'
+    if case_id in {'SD-01', 'SD-02', 'SD-03', 'SD-04', 'SD-07', 'SD-10'}:
+        return path.rstrip('/') == '/inventory.html'
+    if case_id == 'SD-05':
+        return path.rstrip('/') == '/cart.html'
+    if case_id in {'SD-06', 'SD-08', 'SD-09', 'SD-11'}:
+        return True
     return True
 
 
@@ -58,10 +84,18 @@ def action_policy(case_id: str, action: dict, node: dict, observation: dict, pri
     if action['action'] == 'click' and any(
             word in name for word in ('đặt hàng', 'đặt đơn', 'xác nhận thanh toán', 'place order', 'pay now', 'confirm payment')):
         raise CommandError('out_of_task_order')
+    if case_id == 'SD-05' and action['action'] == 'click' and name == 'checkout':
+        raise CommandError('out_of_task_order')
+    if case_id in {'SD-08', 'SD-11'} and action['action'] == 'click' and name == 'cancel':
+        raise CommandError('out_of_task_navigation')
+    if case_id in {'SD-06', 'SD-07'} and action['action'] == 'click' and ('add to cart' in name or 'remove' in name):
+        raise CommandError('out_of_task_cart_mutation')
     primary = is_business_action(case_id, action, node, observation)
     if primary and primary_done:
         raise CommandError('repeated_business_action')
     if case_id == 'GH-06' and not primary:
+        raise CommandError('out_of_task_cart_mutation')
+    if case_id in {'SD-02', 'SD-03', 'SD-04', 'SD-05'} and not primary:
         raise CommandError('out_of_task_cart_mutation')
     if case_id == 'TK-03' and not (primary or (action['action'] == 'select' and action.get('value') == 'mobile')):
         raise CommandError('out_of_task_filter_mutation')
@@ -80,6 +114,8 @@ def action_policy(case_id: str, action: dict, node: dict, observation: dict, pri
 
 def command_timeout_s(case_id: str, action: dict, node: dict, private_target: dict) -> float:
     """Phân loại hạn theo tác vụ đã chốt, không suy từ mọi nút submit."""
+    if case_id == 'SD-10' and action['action'] == 'click':
+        return 15
     if action['action'] != 'click':
         return 10
     name = node.get('name', '').lower()

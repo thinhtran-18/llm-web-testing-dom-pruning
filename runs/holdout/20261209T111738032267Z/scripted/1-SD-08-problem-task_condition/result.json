@@ -1,0 +1,50 @@
+{
+  "verdict": "NLE",
+  "reason": "wrong_stable_path",
+  "condition_id": "sd08_path",
+  "case_id": "SD-08",
+  "decisions": 4,
+  "decision_attempts": 4,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 1.2697,
+  "before": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "/checkout-step-one.html"
+    }
+  },
+  "after": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-19",
+      "value": "/checkout-step-one.html"
+    },
+    "checkout_error_message": {
+      "present": true,
+      "source_id": "n-18",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:checkout",
+        "complete": true,
+        "observation_id": "obs-a25212156c724cc986e92f8f6e2df54f"
+      },
+      "source_observation_id": "obs-a25212156c724cc986e92f8f6e2df54f",
+      "value": "Error: Last Name is required"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "continue-info",
+      "verdict": "NLE",
+      "reason": "wrong_stable_path",
+      "condition_id": "sd08_path"
+    }
+  ],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

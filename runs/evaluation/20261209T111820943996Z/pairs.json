@@ -1,0 +1,75 @@
+{
+  "pairs": [
+    {
+      "key": [
+        "online_crosscheck_gh06_none",
+        "20261209T111601542196Z",
+        "scripted",
+        "GH-06",
+        "none",
+        1
+      ],
+      "A": "20261209T111601542196Z/scripted/GH-06/none/task_only/1",
+      "B": "20261209T111601542196Z/scripted/GH-06/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_crosscheck_gh06_delete_no_effect",
+        "20261209T111632944292Z",
+        "scripted",
+        "GH-06",
+        "DELETE_NO_EFFECT",
+        1
+      ],
+      "A": "20261209T111632944292Z/scripted/GH-06/DELETE_NO_EFFECT/task_only/1",
+      "B": "20261209T111632944292Z/scripted/GH-06/DELETE_NO_EFFECT/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_crosscheck_gh02_none",
+        "20261209T111710513934Z",
+        "scripted",
+        "GH-02",
+        "none",
+        1
+      ],
+      "A": "20261209T111710513934Z/scripted/GH-02/none/task_only/1",
+      "B": "20261209T111710513934Z/scripted/GH-02/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_crosscheck_tk03_none",
+        "20261209T111722774646Z",
+        "scripted",
+        "TK-03",
+        "none",
+        1
+      ],
+      "A": "20261209T111722774646Z/scripted/TK-03/none/task_only/1",
+      "B": "20261209T111722774646Z/scripted/TK-03/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_crosscheck_tt03_none",
+        "20261209T111751531775Z",
+        "scripted",
+        "TT-03",
+        "none",
+        1
+      ],
+      "A": "20261209T111751531775Z/scripted/TT-03/none/task_only/1",
+      "B": "20261209T111751531775Z/scripted/TT-03/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    }
+  ],
+  "unpaired": []
+}

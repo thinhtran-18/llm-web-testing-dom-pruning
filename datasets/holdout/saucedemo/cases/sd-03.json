@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.2",
+  "case_id": "SD-03",
+  "goal": "Thêm Sauce Labs Onesie khi giỏ đã có Sauce Labs Bike Light.",
+  "initial": {
+    "path": "/inventory.html",
+    "fixture_id": "sd-cart-bike-light"
+  },
+  "steps": [
+    {
+      "step_id": "add-onesie",
+      "task": "Trên trang Products, bấm Add to cart ở thẻ Sauce Labs Onesie. Không bấm nút của sản phẩm khác.",
+      "target": {
+        "entity": "Sauce Labs Onesie",
+        "role": "button",
+        "name": "Add to cart",
+        "scope": "Sauce Labs Onesie"
+      },
+      "wait": {
+        "timeout_ms": 10000,
+        "settle_ms": 200
+      },
+      "conditions": [
+        {
+          "condition_id": "sd03_badge",
+          "target_object": "cart_badge_count",
+          "comparison_operator": "increase",
+          "expected_value": 1,
+          "observation_milestone": "inventory_stable",
+          "initial_value": "1"
+        },
+        {
+          "condition_id": "sd03_btn",
+          "target_object": "inventory_button_label_onesie",
+          "comparison_operator": "text_exact_match",
+          "expected_value": "Remove",
+          "observation_milestone": "inventory_stable",
+          "initial_value": "Add to cart"
+        }
+      ]
+    }
+  ]
+}

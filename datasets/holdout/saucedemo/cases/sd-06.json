@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.2",
+  "case_id": "SD-06",
+  "goal": "Mở trang chi tiết của Sauce Labs Backpack từ danh sách sản phẩm.",
+  "initial": {
+    "path": "/inventory.html",
+    "fixture_id": "sd-cart-empty"
+  },
+  "steps": [
+    {
+      "step_id": "open-backpack",
+      "task": "Trên trang Products, bấm vào tên Sauce Labs Backpack để mở trang chi tiết. Không bấm Add to cart.",
+      "target": {
+        "entity": "Sauce Labs Backpack",
+        "role": "link",
+        "name": "Sauce Labs Backpack",
+        "scope": "Sauce Labs Backpack"
+      },
+      "wait": {
+        "timeout_ms": 10000,
+        "settle_ms": 200
+      },
+      "conditions": [
+        {
+          "condition_id": "sd06_path",
+          "target_object": "page_path",
+          "comparison_operator": "text_equals",
+          "expected_value": "/inventory-item.html",
+          "observation_milestone": "detail_loaded"
+        },
+        {
+          "condition_id": "sd06_name",
+          "target_object": "detail_item_name",
+          "comparison_operator": "text_exact_match",
+          "expected_value": "Sauce Labs Backpack",
+          "observation_milestone": "detail_loaded"
+        }
+      ]
+    }
+  ]
+}

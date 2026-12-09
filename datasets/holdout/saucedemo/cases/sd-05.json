@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.2",
+  "case_id": "SD-05",
+  "goal": "Gỡ Sauce Labs Onesie trên trang Your Cart, giữ Sauce Labs Bike Light.",
+  "initial": {
+    "path": "/cart.html",
+    "fixture_id": "sd-cart-onesie-bike-light"
+  },
+  "steps": [
+    {
+      "step_id": "remove-onesie-cart",
+      "task": "Trong trang Your Cart, bấm Remove ở đúng dòng Sauce Labs Onesie. Không gỡ Sauce Labs Bike Light, không bấm Checkout.",
+      "target": {
+        "entity": "Sauce Labs Onesie",
+        "role": "button",
+        "name": "Remove",
+        "scope": "Sauce Labs Onesie"
+      },
+      "wait": {
+        "timeout_ms": 10000,
+        "settle_ms": 200
+      },
+      "conditions": [
+        {
+          "condition_id": "sd05_remove",
+          "target_object": "cart_item_presence_onesie",
+          "comparison_operator": "is_absent",
+          "expected_value": false,
+          "observation_milestone": "cart_stable",
+          "initial_present": true
+        },
+        {
+          "condition_id": "sd05_keep",
+          "target_object": "cart_item_presence_bike_light",
+          "comparison_operator": "is_present",
+          "expected_value": true,
+          "observation_milestone": "cart_stable",
+          "initial_present": true
+        }
+      ]
+    }
+  ]
+}

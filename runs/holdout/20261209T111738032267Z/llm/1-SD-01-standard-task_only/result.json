@@ -1,0 +1,69 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "missing_evidence",
+  "condition_id": "sd01_path",
+  "details": [
+    {
+      "condition_id": "sd01_path",
+      "target_object": "page_path",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence"
+    },
+    {
+      "condition_id": "sd01_list",
+      "target_object": "inventory_list",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence"
+    }
+  ],
+  "case_id": "SD-01",
+  "decisions": 3,
+  "decision_attempts": 3,
+  "generate_calls": 3,
+  "count_calls": 5,
+  "elapsed_s": 24.1614,
+  "before": {},
+  "after": {
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-16",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-21",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-31",
+      "value": "Add to cart"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "sign-in",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence",
+      "condition_id": "sd01_path",
+      "details": [
+        {
+          "condition_id": "sd01_path",
+          "target_object": "page_path",
+          "verdict": "INCONCLUSIVE",
+          "reason": "missing_evidence"
+        },
+        {
+          "condition_id": "sd01_list",
+          "target_object": "inventory_list",
+          "verdict": "INCONCLUSIVE",
+          "reason": "missing_evidence"
+        }
+      ]
+    }
+  ],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

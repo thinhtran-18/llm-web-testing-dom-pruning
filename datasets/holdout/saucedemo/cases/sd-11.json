@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.2",
+  "case_id": "SD-11",
+  "goal": "Bỏ trống Zip/Postal Code và kiểm thông báo lỗi, không sang bước sau.",
+  "initial": {
+    "path": "/checkout-step-one.html",
+    "fixture_id": "sd-checkout-backpack"
+  },
+  "steps": [
+    {
+      "step_id": "continue-missing-zip",
+      "task": "Điền First Name là An, Last Name là Nguyen, để trống Zip/Postal Code, rồi bấm Continue. Không bấm Cancel.",
+      "target": {
+        "entity": "Thông tin giao hàng",
+        "role": "button",
+        "name": "Continue",
+        "scope": "Checkout: Your Information"
+      },
+      "wait": {
+        "timeout_ms": 10000,
+        "settle_ms": 200
+      },
+      "conditions": [
+        {
+          "condition_id": "sd11_error",
+          "target_object": "checkout_error_message",
+          "comparison_operator": "text_contains",
+          "expected_value": "Postal Code is required",
+          "observation_milestone": "checkout_info_stable"
+        },
+        {
+          "condition_id": "sd11_path",
+          "target_object": "page_path",
+          "comparison_operator": "text_equals",
+          "expected_value": "/checkout-step-one.html",
+          "observation_milestone": "checkout_info_stable"
+        }
+      ]
+    }
+  ]
+}

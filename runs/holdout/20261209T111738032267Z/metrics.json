@@ -1,0 +1,909 @@
+{
+  "verification/integration": {
+    "metric_version": "step9-metrics-v1",
+    "counts": {
+      "attempts": 23,
+      "labeled": 23,
+      "known_clean": 14,
+      "known_faults": 9,
+      "unverified": 0,
+      "disputed": 0,
+      "TN_PASS": 14,
+      "FP": 0,
+      "TP": 8,
+      "FN_PASS": 0,
+      "FN_UNCONCLUDED": 1,
+      "FN_TOTAL": 1,
+      "U_clean": 0,
+      "U_fault": 1,
+      "ERROR_clean": 0,
+      "FN_ERROR": 0,
+      "operational_on_fault": 1,
+      "operational_on_clean": 0,
+      "correct_fault_type": 5,
+      "wrong_fault_type": 3,
+      "assigned_fault_scenarios": 9,
+      "assigned_faults_detected": 8,
+      "conclusions": 22,
+      "inconclusive": 1,
+      "primary_status_unknown": 0,
+      "injection_status_unknown_assigned_faults": 0
+    },
+    "metrics": {
+      "precision": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0,
+        "reason": null
+      },
+      "recall_verified_faults": {
+        "numerator": 8,
+        "denominator": 9,
+        "value": 0.8888888888888888,
+        "reason": null
+      },
+      "f1_detection": {
+        "numerator": 16,
+        "denominator": 17,
+        "value": 0.9411764705882353,
+        "reason": null
+      },
+      "FPR_all_valid_normals": {
+        "numerator": 0,
+        "denominator": 14,
+        "value": 0.0,
+        "reason": null
+      },
+      "FPR_decided": {
+        "numerator": 0,
+        "denominator": 14,
+        "value": 0.0,
+        "reason": null
+      },
+      "conclusion_rate": {
+        "numerator": 22,
+        "denominator": 23,
+        "value": 0.9565217391304348,
+        "reason": null
+      },
+      "unknown_rate": {
+        "numerator": 1,
+        "denominator": 23,
+        "value": 0.043478260869565216,
+        "reason": null
+      },
+      "inconclusive_rate": {
+        "numerator": 1,
+        "denominator": 23,
+        "value": 0.043478260869565216,
+        "reason": null
+      },
+      "fault_scenario_yield": {
+        "numerator": 8,
+        "denominator": 9,
+        "value": 0.8888888888888888,
+        "reason": null
+      },
+      "injection_rate": {
+        "numerator": 9,
+        "denominator": 9,
+        "value": 1.0,
+        "reason": null
+      },
+      "fault_type_accuracy_all_known_faults": {
+        "numerator": 5,
+        "denominator": 9,
+        "value": 0.5555555555555556,
+        "reason": null
+      },
+      "fault_type_accuracy_among_tp": {
+        "numerator": 5,
+        "denominator": 8,
+        "value": 0.625,
+        "reason": null
+      }
+    },
+    "confusion_matrix": {
+      "PASS": {
+        "PASS": 14,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 0,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "ONR": {
+        "PASS": 0,
+        "ONR": 5,
+        "NLE": 2,
+        "CRASH": 0,
+        "INCONCLUSIVE": 1,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "NLE": {
+        "PASS": 0,
+        "ONR": 1,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 0,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "CRASH": {
+        "PASS": 0,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 0,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      }
+    },
+    "verdict_counts": {
+      "PASS": 14,
+      "ONR": 6,
+      "INCONCLUSIVE": 1,
+      "NLE": 2
+    },
+    "failure_categories": {
+      "none": 22,
+      "agent": 1
+    },
+    "operational_reasons": {
+      "agent_blocked": 1
+    },
+    "label_status_counts": {
+      "AUTO_OBSERVED": 23
+    },
+    "resources": {
+      "observed_total_tokens": null,
+      "rows_with_token_totals": 0,
+      "rows_without_token_totals": 23,
+      "elapsed_s_sum": 95.5616,
+      "median_elapsed_s": 1.031,
+      "rows_with_elapsed_s": 23,
+      "rows_without_elapsed_s": 0,
+      "observed_input_tokens": null,
+      "observed_output_tokens": null,
+      "observed_thought_tokens": null,
+      "generate_calls": null,
+      "count_calls": null,
+      "calls_missing_usage": 34,
+      "total_with_setup_s": null,
+      "dom_tokens_sum": 0,
+      "dom_bytes_sum": 487170,
+      "observations": null,
+      "dom_token_max": 0
+    }
+  },
+  "scripted/task_only": {
+    "metric_version": "step9-metrics-v1",
+    "counts": {
+      "attempts": 23,
+      "labeled": 23,
+      "known_clean": 14,
+      "known_faults": 9,
+      "unverified": 0,
+      "disputed": 0,
+      "TN_PASS": 1,
+      "FP": 0,
+      "TP": 1,
+      "FN_PASS": 0,
+      "FN_UNCONCLUDED": 8,
+      "FN_TOTAL": 8,
+      "U_clean": 13,
+      "U_fault": 8,
+      "ERROR_clean": 0,
+      "FN_ERROR": 0,
+      "operational_on_fault": 1,
+      "operational_on_clean": 0,
+      "correct_fault_type": 1,
+      "wrong_fault_type": 0,
+      "assigned_fault_scenarios": 9,
+      "assigned_faults_detected": 1,
+      "conclusions": 2,
+      "inconclusive": 21,
+      "primary_status_unknown": 0,
+      "injection_status_unknown_assigned_faults": 0
+    },
+    "metrics": {
+      "precision": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "reason": null
+      },
+      "recall_verified_faults": {
+        "numerator": 1,
+        "denominator": 9,
+        "value": 0.1111111111111111,
+        "reason": null
+      },
+      "f1_detection": {
+        "numerator": 2,
+        "denominator": 10,
+        "value": 0.2,
+        "reason": null
+      },
+      "FPR_all_valid_normals": {
+        "numerator": 0,
+        "denominator": 14,
+        "value": 0.0,
+        "reason": null
+      },
+      "FPR_decided": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "reason": null
+      },
+      "conclusion_rate": {
+        "numerator": 2,
+        "denominator": 23,
+        "value": 0.08695652173913043,
+        "reason": null
+      },
+      "unknown_rate": {
+        "numerator": 21,
+        "denominator": 23,
+        "value": 0.9130434782608695,
+        "reason": null
+      },
+      "inconclusive_rate": {
+        "numerator": 21,
+        "denominator": 23,
+        "value": 0.9130434782608695,
+        "reason": null
+      },
+      "fault_scenario_yield": {
+        "numerator": 1,
+        "denominator": 9,
+        "value": 0.1111111111111111,
+        "reason": null
+      },
+      "injection_rate": {
+        "numerator": 9,
+        "denominator": 9,
+        "value": 1.0,
+        "reason": null
+      },
+      "fault_type_accuracy_all_known_faults": {
+        "numerator": 1,
+        "denominator": 9,
+        "value": 0.1111111111111111,
+        "reason": null
+      },
+      "fault_type_accuracy_among_tp": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "reason": null
+      }
+    },
+    "confusion_matrix": {
+      "PASS": {
+        "PASS": 1,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 13,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "ONR": {
+        "PASS": 0,
+        "ONR": 1,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 7,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "NLE": {
+        "PASS": 0,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 1,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "CRASH": {
+        "PASS": 0,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 0,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      }
+    },
+    "verdict_counts": {
+      "INCONCLUSIVE": 21,
+      "PASS": 1,
+      "ONR": 1
+    },
+    "failure_categories": {
+      "evidence_gap": 20,
+      "agent": 1,
+      "none": 2
+    },
+    "operational_reasons": {
+      "missing_evidence": 7,
+      "missing_before": 13,
+      "agent_blocked": 1
+    },
+    "label_status_counts": {
+      "AUTO_OBSERVED": 23
+    },
+    "resources": {
+      "observed_total_tokens": null,
+      "rows_with_token_totals": 0,
+      "rows_without_token_totals": 23,
+      "elapsed_s_sum": 294.67810000000003,
+      "median_elapsed_s": 10.0555,
+      "rows_with_elapsed_s": 23,
+      "rows_without_elapsed_s": 0,
+      "observed_input_tokens": null,
+      "observed_output_tokens": null,
+      "observed_thought_tokens": null,
+      "generate_calls": null,
+      "count_calls": null,
+      "calls_missing_usage": 34,
+      "total_with_setup_s": null,
+      "dom_tokens_sum": 0,
+      "dom_bytes_sum": 281393,
+      "observations": null,
+      "dom_token_max": 0
+    }
+  },
+  "scripted/task_condition": {
+    "metric_version": "step9-metrics-v1",
+    "counts": {
+      "attempts": 23,
+      "labeled": 23,
+      "known_clean": 14,
+      "known_faults": 9,
+      "unverified": 0,
+      "disputed": 0,
+      "TN_PASS": 14,
+      "FP": 0,
+      "TP": 8,
+      "FN_PASS": 0,
+      "FN_UNCONCLUDED": 1,
+      "FN_TOTAL": 1,
+      "U_clean": 0,
+      "U_fault": 1,
+      "ERROR_clean": 0,
+      "FN_ERROR": 0,
+      "operational_on_fault": 1,
+      "operational_on_clean": 0,
+      "correct_fault_type": 6,
+      "wrong_fault_type": 2,
+      "assigned_fault_scenarios": 9,
+      "assigned_faults_detected": 8,
+      "conclusions": 22,
+      "inconclusive": 1,
+      "primary_status_unknown": 0,
+      "injection_status_unknown_assigned_faults": 0
+    },
+    "metrics": {
+      "precision": {
+        "numerator": 8,
+        "denominator": 8,
+        "value": 1.0,
+        "reason": null
+      },
+      "recall_verified_faults": {
+        "numerator": 8,
+        "denominator": 9,
+        "value": 0.8888888888888888,
+        "reason": null
+      },
+      "f1_detection": {
+        "numerator": 16,
+        "denominator": 17,
+        "value": 0.9411764705882353,
+        "reason": null
+      },
+      "FPR_all_valid_normals": {
+        "numerator": 0,
+        "denominator": 14,
+        "value": 0.0,
+        "reason": null
+      },
+      "FPR_decided": {
+        "numerator": 0,
+        "denominator": 14,
+        "value": 0.0,
+        "reason": null
+      },
+      "conclusion_rate": {
+        "numerator": 22,
+        "denominator": 23,
+        "value": 0.9565217391304348,
+        "reason": null
+      },
+      "unknown_rate": {
+        "numerator": 1,
+        "denominator": 23,
+        "value": 0.043478260869565216,
+        "reason": null
+      },
+      "inconclusive_rate": {
+        "numerator": 1,
+        "denominator": 23,
+        "value": 0.043478260869565216,
+        "reason": null
+      },
+      "fault_scenario_yield": {
+        "numerator": 8,
+        "denominator": 9,
+        "value": 0.8888888888888888,
+        "reason": null
+      },
+      "injection_rate": {
+        "numerator": 9,
+        "denominator": 9,
+        "value": 1.0,
+        "reason": null
+      },
+      "fault_type_accuracy_all_known_faults": {
+        "numerator": 6,
+        "denominator": 9,
+        "value": 0.6666666666666666,
+        "reason": null
+      },
+      "fault_type_accuracy_among_tp": {
+        "numerator": 6,
+        "denominator": 8,
+        "value": 0.75,
+        "reason": null
+      }
+    },
+    "confusion_matrix": {
+      "PASS": {
+        "PASS": 14,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 0,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "ONR": {
+        "PASS": 0,
+        "ONR": 6,
+        "NLE": 2,
+        "CRASH": 0,
+        "INCONCLUSIVE": 0,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "NLE": {
+        "PASS": 0,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 1,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "CRASH": {
+        "PASS": 0,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 0,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      }
+    },
+    "verdict_counts": {
+      "PASS": 14,
+      "ONR": 6,
+      "INCONCLUSIVE": 1,
+      "NLE": 2
+    },
+    "failure_categories": {
+      "none": 22,
+      "agent": 1
+    },
+    "operational_reasons": {
+      "agent_blocked": 1
+    },
+    "label_status_counts": {
+      "AUTO_OBSERVED": 23
+    },
+    "resources": {
+      "observed_total_tokens": null,
+      "rows_with_token_totals": 0,
+      "rows_without_token_totals": 23,
+      "elapsed_s_sum": 95.477,
+      "median_elapsed_s": 1.0406,
+      "rows_with_elapsed_s": 23,
+      "rows_without_elapsed_s": 0,
+      "observed_input_tokens": null,
+      "observed_output_tokens": null,
+      "observed_thought_tokens": null,
+      "generate_calls": null,
+      "count_calls": null,
+      "calls_missing_usage": 34,
+      "total_with_setup_s": null,
+      "dom_tokens_sum": 0,
+      "dom_bytes_sum": 281769,
+      "observations": null,
+      "dom_token_max": 0
+    }
+  },
+  "llm/task_only": {
+    "metric_version": "step9-metrics-v1",
+    "counts": {
+      "attempts": 46,
+      "labeled": 46,
+      "known_clean": 28,
+      "known_faults": 18,
+      "unverified": 0,
+      "disputed": 0,
+      "TN_PASS": 1,
+      "FP": 0,
+      "TP": 2,
+      "FN_PASS": 0,
+      "FN_UNCONCLUDED": 16,
+      "FN_TOTAL": 16,
+      "U_clean": 27,
+      "U_fault": 16,
+      "ERROR_clean": 0,
+      "FN_ERROR": 0,
+      "operational_on_fault": 3,
+      "operational_on_clean": 3,
+      "correct_fault_type": 2,
+      "wrong_fault_type": 0,
+      "assigned_fault_scenarios": 18,
+      "assigned_faults_detected": 2,
+      "conclusions": 3,
+      "inconclusive": 43,
+      "primary_status_unknown": 0,
+      "injection_status_unknown_assigned_faults": 0
+    },
+    "metrics": {
+      "precision": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "reason": null
+      },
+      "recall_verified_faults": {
+        "numerator": 2,
+        "denominator": 18,
+        "value": 0.1111111111111111,
+        "reason": null
+      },
+      "f1_detection": {
+        "numerator": 4,
+        "denominator": 20,
+        "value": 0.2,
+        "reason": null
+      },
+      "FPR_all_valid_normals": {
+        "numerator": 0,
+        "denominator": 28,
+        "value": 0.0,
+        "reason": null
+      },
+      "FPR_decided": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "reason": null
+      },
+      "conclusion_rate": {
+        "numerator": 3,
+        "denominator": 46,
+        "value": 0.06521739130434782,
+        "reason": null
+      },
+      "unknown_rate": {
+        "numerator": 43,
+        "denominator": 46,
+        "value": 0.9347826086956522,
+        "reason": null
+      },
+      "inconclusive_rate": {
+        "numerator": 43,
+        "denominator": 46,
+        "value": 0.9347826086956522,
+        "reason": null
+      },
+      "fault_scenario_yield": {
+        "numerator": 2,
+        "denominator": 18,
+        "value": 0.1111111111111111,
+        "reason": null
+      },
+      "injection_rate": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0,
+        "reason": null
+      },
+      "fault_type_accuracy_all_known_faults": {
+        "numerator": 2,
+        "denominator": 18,
+        "value": 0.1111111111111111,
+        "reason": null
+      },
+      "fault_type_accuracy_among_tp": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "reason": null
+      }
+    },
+    "confusion_matrix": {
+      "PASS": {
+        "PASS": 1,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 27,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "ONR": {
+        "PASS": 0,
+        "ONR": 2,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 14,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "NLE": {
+        "PASS": 0,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 2,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "CRASH": {
+        "PASS": 0,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 0,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      }
+    },
+    "verdict_counts": {
+      "INCONCLUSIVE": 43,
+      "ONR": 2,
+      "PASS": 1
+    },
+    "failure_categories": {
+      "evidence_gap": 36,
+      "infrastructure": 6,
+      "none": 3,
+      "wait_uncertain": 1
+    },
+    "operational_reasons": {
+      "missing_evidence": 13,
+      "missing_before": 23,
+      "api_error": 5,
+      "observation_timeout": 1,
+      "rate_limited": 1
+    },
+    "label_status_counts": {
+      "AUTO_OBSERVED": 43,
+      "HUMAN_VERIFIED": 3
+    },
+    "resources": {
+      "observed_total_tokens": 117940,
+      "rows_with_token_totals": 43,
+      "rows_without_token_totals": 3,
+      "elapsed_s_sum": 610.0693,
+      "median_elapsed_s": 11.50475,
+      "rows_with_elapsed_s": 46,
+      "rows_without_elapsed_s": 0,
+      "observed_input_tokens": 110769,
+      "observed_output_tokens": 7171,
+      "observed_thought_tokens": null,
+      "generate_calls": null,
+      "count_calls": null,
+      "calls_missing_usage": 6,
+      "total_with_setup_s": null,
+      "dom_tokens_sum": 118102,
+      "dom_bytes_sum": 398223,
+      "observations": null,
+      "dom_token_max": 1903
+    }
+  },
+  "llm/task_condition": {
+    "metric_version": "step9-metrics-v1",
+    "counts": {
+      "attempts": 46,
+      "labeled": 46,
+      "known_clean": 28,
+      "known_faults": 18,
+      "unverified": 0,
+      "disputed": 0,
+      "TN_PASS": 25,
+      "FP": 0,
+      "TP": 15,
+      "FN_PASS": 0,
+      "FN_UNCONCLUDED": 3,
+      "FN_TOTAL": 3,
+      "U_clean": 3,
+      "U_fault": 3,
+      "ERROR_clean": 0,
+      "FN_ERROR": 0,
+      "operational_on_fault": 2,
+      "operational_on_clean": 3,
+      "correct_fault_type": 11,
+      "wrong_fault_type": 4,
+      "assigned_fault_scenarios": 18,
+      "assigned_faults_detected": 15,
+      "conclusions": 40,
+      "inconclusive": 6,
+      "primary_status_unknown": 0,
+      "injection_status_unknown_assigned_faults": 0
+    },
+    "metrics": {
+      "precision": {
+        "numerator": 15,
+        "denominator": 15,
+        "value": 1.0,
+        "reason": null
+      },
+      "recall_verified_faults": {
+        "numerator": 15,
+        "denominator": 18,
+        "value": 0.8333333333333334,
+        "reason": null
+      },
+      "f1_detection": {
+        "numerator": 30,
+        "denominator": 33,
+        "value": 0.9090909090909091,
+        "reason": null
+      },
+      "FPR_all_valid_normals": {
+        "numerator": 0,
+        "denominator": 28,
+        "value": 0.0,
+        "reason": null
+      },
+      "FPR_decided": {
+        "numerator": 0,
+        "denominator": 25,
+        "value": 0.0,
+        "reason": null
+      },
+      "conclusion_rate": {
+        "numerator": 40,
+        "denominator": 46,
+        "value": 0.8695652173913043,
+        "reason": null
+      },
+      "unknown_rate": {
+        "numerator": 6,
+        "denominator": 46,
+        "value": 0.13043478260869565,
+        "reason": null
+      },
+      "inconclusive_rate": {
+        "numerator": 6,
+        "denominator": 46,
+        "value": 0.13043478260869565,
+        "reason": null
+      },
+      "fault_scenario_yield": {
+        "numerator": 15,
+        "denominator": 18,
+        "value": 0.8333333333333334,
+        "reason": null
+      },
+      "injection_rate": {
+        "numerator": 18,
+        "denominator": 18,
+        "value": 1.0,
+        "reason": null
+      },
+      "fault_type_accuracy_all_known_faults": {
+        "numerator": 11,
+        "denominator": 18,
+        "value": 0.6111111111111112,
+        "reason": null
+      },
+      "fault_type_accuracy_among_tp": {
+        "numerator": 11,
+        "denominator": 15,
+        "value": 0.7333333333333333,
+        "reason": null
+      }
+    },
+    "confusion_matrix": {
+      "PASS": {
+        "PASS": 25,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 3,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "ONR": {
+        "PASS": 0,
+        "ONR": 11,
+        "NLE": 2,
+        "CRASH": 0,
+        "INCONCLUSIVE": 3,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "NLE": {
+        "PASS": 0,
+        "ONR": 2,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 0,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      },
+      "CRASH": {
+        "PASS": 0,
+        "ONR": 0,
+        "NLE": 0,
+        "CRASH": 0,
+        "INCONCLUSIVE": 0,
+        "AGENT_ERROR": 0,
+        "INFRA_ERROR": 0
+      }
+    },
+    "verdict_counts": {
+      "PASS": 25,
+      "ONR": 13,
+      "INCONCLUSIVE": 6,
+      "NLE": 2
+    },
+    "failure_categories": {
+      "none": 40,
+      "infrastructure": 5,
+      "wait_uncertain": 1
+    },
+    "operational_reasons": {
+      "api_error": 4,
+      "observation_timeout": 1,
+      "rate_limited": 1
+    },
+    "label_status_counts": {
+      "AUTO_OBSERVED": 43,
+      "HUMAN_VERIFIED": 3
+    },
+    "resources": {
+      "observed_total_tokens": 127271,
+      "rows_with_token_totals": 44,
+      "rows_without_token_totals": 2,
+      "elapsed_s_sum": 290.1437,
+      "median_elapsed_s": 4.62665,
+      "rows_with_elapsed_s": 46,
+      "rows_without_elapsed_s": 0,
+      "observed_input_tokens": 119685,
+      "observed_output_tokens": 7586,
+      "observed_thought_tokens": null,
+      "generate_calls": null,
+      "count_calls": null,
+      "calls_missing_usage": 5,
+      "total_with_setup_s": null,
+      "dom_tokens_sum": 137949,
+      "dom_bytes_sum": 452143,
+      "observations": null,
+      "dom_token_max": 2165
+    }
+  }
+}

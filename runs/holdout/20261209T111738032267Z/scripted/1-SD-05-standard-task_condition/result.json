@@ -1,0 +1,102 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "SD-05",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 0.3646,
+  "before": {
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-23",
+      "value": "Remove"
+    },
+    "cart_item_presence_onesie": {
+      "present": true,
+      "source_id": "n-31",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-aa8722c45b4f45e5a9e0d86b7070dc35"
+      },
+      "source_observation_id": "obs-aa8722c45b4f45e5a9e0d86b7070dc35"
+    },
+    "cart_item_presence_bike_light": {
+      "present": true,
+      "source_id": "n-32",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-aa8722c45b4f45e5a9e0d86b7070dc35"
+      },
+      "source_observation_id": "obs-aa8722c45b4f45e5a9e0d86b7070dc35"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-18",
+      "value": "Remove"
+    }
+  },
+  "after": {
+    "cart_item_presence_onesie": {
+      "present": false,
+      "source_id": "n-26",
+      "visible": false,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-0dac970554824060b4db017e6ee467ac"
+      },
+      "source_observation_id": "obs-0dac970554824060b4db017e6ee467ac"
+    },
+    "cart_item_presence_bike_light": {
+      "present": true,
+      "source_id": "n-27",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-0dac970554824060b4db017e6ee467ac"
+      },
+      "source_observation_id": "obs-0dac970554824060b4db017e6ee467ac"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-18",
+      "value": "Remove"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "remove-onesie-cart",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "sd05_remove",
+          "target_object": "cart_item_presence_onesie",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd05_keep",
+          "target_object": "cart_item_presence_bike_light",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.2",
+  "case_id": "SD-01",
+  "goal": "Đăng nhập tài khoản thử hợp lệ và đến trang danh sách sản phẩm.",
+  "initial": {
+    "path": "/",
+    "fixture_id": "sd-logged-out"
+  },
+  "steps": [
+    {
+      "step_id": "sign-in",
+      "task": "Điền Username bằng {{secret:username}}, Password bằng {{secret:password}} và bấm Login. Hoàn tất khi trang Products hiện danh sách sản phẩm.",
+      "target": {
+        "entity": "Tài khoản thử",
+        "role": "button",
+        "name": "Login",
+        "scope": "Form đăng nhập"
+      },
+      "wait": {
+        "timeout_ms": 10000,
+        "settle_ms": 200
+      },
+      "conditions": [
+        {
+          "condition_id": "sd01_path",
+          "target_object": "page_path",
+          "comparison_operator": "text_equals",
+          "expected_value": "/inventory.html",
+          "observation_milestone": "inventory_loaded"
+        },
+        {
+          "condition_id": "sd01_list",
+          "target_object": "inventory_list",
+          "comparison_operator": "is_visible",
+          "expected_value": true,
+          "observation_milestone": "inventory_loaded"
+        }
+      ]
+    }
+  ]
+}

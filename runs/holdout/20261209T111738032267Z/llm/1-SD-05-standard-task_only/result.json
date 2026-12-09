@@ -1,0 +1,67 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "missing_before",
+  "condition_id": "sd05_keep",
+  "details": [
+    {
+      "condition_id": "sd05_remove",
+      "target_object": "cart_item_presence_onesie",
+      "verdict": "PASS",
+      "reason": "condition_matches"
+    }
+  ],
+  "case_id": "SD-05",
+  "decisions": 2,
+  "decision_attempts": 2,
+  "generate_calls": 2,
+  "count_calls": 2,
+  "elapsed_s": 12.577,
+  "before": {
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-23",
+      "value": "Remove"
+    },
+    "cart_item_presence_onesie": {
+      "present": true,
+      "source_id": "n-31",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-7959e08148b84e2d8bd84d5bf1d4e9cd"
+      },
+      "source_observation_id": "obs-7959e08148b84e2d8bd84d5bf1d4e9cd"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-18",
+      "value": "Remove"
+    }
+  },
+  "after": {
+    "cart_item_presence_onesie": {
+      "present": false,
+      "source_id": "n-20",
+      "visible": false,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-ef063f1b81004bf4baee66873005b799"
+      },
+      "source_observation_id": "obs-ef063f1b81004bf4baee66873005b799"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-12",
+      "value": "Remove"
+    }
+  },
+  "steps": [],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

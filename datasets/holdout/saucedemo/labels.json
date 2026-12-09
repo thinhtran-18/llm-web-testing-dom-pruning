@@ -1,0 +1,316 @@
+{
+  "_ghi_chu": "FILE NHÃN – KHÔNG đưa cho Agent hoặc Oracle. Nhãn lấy từ mã nguồn; ngày 06/12/2026 Trang kiểm tay trên www.saucedemo.com: 22/23 biến thể khớp, SD-09/problem không tái hiện được bằng tay. Chưa khóa: cần chạy chuẩn → lỗi → chuẩn bằng runner khi nhóm đồng ý dùng SauceDemo.",
+  "nguon": "Mã nguồn saucelabs/sample-app-web commit ea55cbf (01/12/2026)",
+  "ung_dung": "https://www.saucedemo.com",
+  "label_status": "MANUAL_CHECKED_22_OF_23",
+  "cases": [
+    {
+      "case_id": "SD-01",
+      "variants": [
+        {
+          "variant_id": "standard",
+          "expected_label": "PASS",
+          "basis": "",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "SD-02",
+      "variants": [
+        {
+          "variant_id": "standard",
+          "expected_label": "PASS",
+          "basis": "",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        },
+        {
+          "variant_id": "problem",
+          "expected_label": "ONR",
+          "basis": "problem_user bỏ qua thêm vào giỏ với sản phẩm id lẻ (Bolt T-Shirt id 1): components/InventoryListItem.jsx addToCart",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        },
+        {
+          "variant_id": "error",
+          "expected_label": "ONR",
+          "basis": "error_user ném Error với id lẻ; không thêm vào giỏ; có pageerror nhưng trang vẫn chạy nên không phải CRASH",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": "Ghi chú của Trang: Bolt T-Shirt và Fleece Jacket (mã lẻ) không thêm được vào giỏ, khớp mã nguồn; sản phẩm đã thêm không gỡ được"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "SD-03",
+      "variants": [
+        {
+          "variant_id": "standard",
+          "expected_label": "PASS",
+          "basis": "",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        },
+        {
+          "variant_id": "problem",
+          "expected_label": "PASS",
+          "basis": "Đối chứng: tài khoản lỗi nhưng Onesie id 2 (chẵn) vẫn thêm được",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "SD-04",
+      "variants": [
+        {
+          "variant_id": "standard",
+          "expected_label": "PASS",
+          "basis": "",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        },
+        {
+          "variant_id": "problem",
+          "expected_label": "ONR",
+          "basis": "problem_user bỏ qua gỡ với id chẵn (Onesie id 2): removeFromCart",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": "Ghi chú của Trang: nút Onesie không gỡ được"
+          }
+        },
+        {
+          "variant_id": "error",
+          "expected_label": "ONR",
+          "basis": "error_user ném Error khi gỡ id chẵn; có pageerror",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": "Ghi chú của Trang: nút Onesie không gỡ được"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "SD-05",
+      "variants": [
+        {
+          "variant_id": "standard",
+          "expected_label": "PASS",
+          "basis": "",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        },
+        {
+          "variant_id": "problem",
+          "expected_label": "PASS",
+          "basis": "Đối chứng: trang giỏ gỡ bình thường với mọi tài khoản: components/CartItem.jsx",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "SD-06",
+      "variants": [
+        {
+          "variant_id": "standard",
+          "expected_label": "PASS",
+          "basis": "",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        },
+        {
+          "variant_id": "problem",
+          "expected_label": "NLE",
+          "basis": "problem_user mở id+1: bấm Backpack (id 4) ra Sauce Labs Fleece Jacket (id 5)",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "SD-07",
+      "variants": [
+        {
+          "variant_id": "standard",
+          "expected_label": "PASS",
+          "basis": "",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        },
+        {
+          "variant_id": "problem",
+          "expected_label": "ONR",
+          "basis": "problem_user bỏ qua sắp xếp: pages/Inventory.jsx sortByOption; danh sách giữ thứ tự A–Z",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "SD-08",
+      "variants": [
+        {
+          "variant_id": "standard",
+          "expected_label": "PASS",
+          "basis": "",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        },
+        {
+          "variant_id": "problem",
+          "expected_label": "ONR",
+          "basis": "problem_user: gõ Last Name ghi đè First Name, báo Last Name is required, không sang bước 2. Cần Mai chốt ONR hay NLE",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "SD-09",
+      "variants": [
+        {
+          "variant_id": "standard",
+          "expected_label": "PASS",
+          "basis": "",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        },
+        {
+          "variant_id": "problem",
+          "expected_label": "ONR",
+          "basis": "problem_user không làm trống giỏ khi Finish: biểu tượng giỏ vẫn hiện 1",
+          "manual_check": {
+            "result": "NOT_REPRODUCIBLE_BY_HAND",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": "Không qua được bước điền thông tin (lỗi SD-08); cần runner mở thẳng trang Overview"
+          }
+        },
+        {
+          "variant_id": "error",
+          "expected_label": "ONR",
+          "basis": "error_user gọi hàm sai tên khi làm trống giỏ, ném lỗi trước khi chuyển trang: ở lại Checkout: Overview; có pageerror",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": "Ghi chú của Trang: ô Last Name không nhập được (lỗi có sẵn của error_user), vẫn tới được Overview"
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "SD-10",
+      "variants": [
+        {
+          "variant_id": "standard",
+          "expected_label": "PASS",
+          "basis": "",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        },
+        {
+          "variant_id": "performance_glitch",
+          "expected_label": "PASS",
+          "basis": "Ca chậm hợp lệ: trang Products chặn 5 giây khi tải nhưng vẫn hiện đủ",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "SD-11",
+      "variants": [
+        {
+          "variant_id": "standard",
+          "expected_label": "PASS",
+          "basis": "Ca biên: thiếu mã bưu chính phải báo lỗi và ở lại trang",
+          "manual_check": {
+            "result": "MATCH",
+            "by": "Trang",
+            "date": "2026-12-06",
+            "note": ""
+          }
+        }
+      ]
+    }
+  ]
+}

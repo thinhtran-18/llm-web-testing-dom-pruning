@@ -1,0 +1,87 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "SD-08",
+  "decisions": 4,
+  "decision_attempts": 4,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 1.3625,
+  "before": {
+    "cart_badge_count": {
+      "present": true,
+      "source_id": "n-21",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-9748d8f43a0e40d59cb6cb5c43331eda"
+      },
+      "source_observation_id": "obs-9748d8f43a0e40d59cb6cb5c43331eda",
+      "value": "1"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "/checkout-step-one.html"
+    }
+  },
+  "after": {
+    "cart_badge_count": {
+      "present": true,
+      "source_id": "n-26",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-1ab371273a5147caa93a9bdde3a19256"
+      },
+      "source_observation_id": "obs-1ab371273a5147caa93a9bdde3a19256",
+      "value": "1"
+    },
+    "checkout_summary": {
+      "present": true,
+      "source_id": "n-27",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:checkout",
+        "complete": true,
+        "observation_id": "obs-1ab371273a5147caa93a9bdde3a19256"
+      },
+      "source_observation_id": "obs-1ab371273a5147caa93a9bdde3a19256"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-28",
+      "value": "/checkout-step-two.html"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "continue-info",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "sd08_path",
+          "target_object": "page_path",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd08_overview",
+          "target_object": "checkout_summary",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "integration",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}
