@@ -19,7 +19,7 @@ Bằng chứng tái lập: [manifest](../runs/evaluation/20261204T031719432362Z/
 | Người | Phạm vi | Xác nhận/ngày |
 |---|---|---|
 | Trang | Ca, fixture, nhãn | Đã giao GĐ 1–3 (`holdout-saucedemo` 11 ca / 23 biến thể kiểm tay 22/23, `check_holdout.py` 0 lộ nhãn) |
-| Huy | DOM, ánh xạ, token | Đã xác nhận (07/12/2026) — Đạt 286/286 unit tests (270 mốc `main` + 16 test GĐ3), lập `docs/bang-anh-xa-nghiem-thu.csv`, kiểm chứng 4 chế độ DOM với `gemini_count_tokens` và chạy độc lập AuraMart online (`GH-02`, `GH-06`, `TK-03`, `TT-03`); xem `docs/bao-cao-xac-nhan-dom-huy.md` |
+| Huy | DOM, ánh xạ, token | Đã xác nhận & hoàn tất đối soát khóa GĐ3–GĐ4 (09/12/2026) — Đạt **292/292 unit tests OK** và `check_holdout.py` ĐẠT 11/11; cập nhật `docs/bang-anh-xa-nghiem-thu.csv` thêm tầng `saucedemo_holdout`; kiểm chứng phân tích cắt đuôi `TK-03` trần `3,000` token trong `docs/thinh-gd3-gd4.md` và đối soát thuật toán + 5 cơ chế `ME-1..ME-5` trên toàn bộ tập khóa (`89` AuraMart local + `15` online + `161` SauceDemo holdout); xem `docs/phieu-doi-soat-dom-huy.md` & `docs/bao-cao-giai-doan-3-4-huy.md` |
 | Mai | Oracle, bằng chứng, verdict | Đã xác nhận (04/12/2026) — Đạt 239 unit tests & `run_demo.py`; hoàn tất đối soát bước 9 & phần Oracle GĐ 4 trên Docs |
 | Vân | Quy tắc, mẫu bảng, chỉ số | Đang hoàn thiện chạy thử GĐ 3 online & đối soát `step9-v1` |
 | Thịnh | Tích hợp, biên bản, quyết định | Đã hoàn tất tích hợp khóa GĐ 3 & chạy đo GĐ 4 (09/12/2026): **292/292 unit tests OK**, AuraMart local 3k (89 lượt / 38 cặp), AuraMart online đối chiếu (15 lượt / 5 cặp), SauceDemo holdout (161 lượt / 23 biến thể); xem `docs/cau-hinh-khoa-gd3.md`, `docs/thinh-gd3-gd4.md` |

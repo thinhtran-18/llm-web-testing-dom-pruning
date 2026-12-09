@@ -102,7 +102,40 @@ Nguồn kiểm chứng: [evidence-units.csv](../runs/evaluation/20261204T0317194
 
 ---
 
-## 4. Kết luận của người đối soát (Nguyễn Quang Huy)
+## 4. Kết luận của người đối soát (Nguyễn Quang Huy — Mốc 07/12/2026)
 
-- ☑ **Đồng ý với phần kỹ thuật đã kiểm tra:** Ánh xạ `target_object`/witness/scope, 4 chế độ cắt tỉa DOM, ranh giới đếm token (`dom_bytes` / `regex_tokens` / `gemini_count_tokens`), số liệu `replay.json` (36 dòng) và `step9-v1` (130 lượt / 58 cặp).
-- **Họ tên:** Nguyễn Quang Huy — **Ngày:** 07/12/2026 — **Phạm vi:** Mô-đun thu DOM, ánh xạ phần tử, 4 chế độ cắt tỉa, đo token và phân tích mức giữ bằng chứng (chờ xác nhận chéo từ Thịnh, Mai, Vân và Trang).
+- ☑ **Đồng ý với phần kỹ thuật đã kiểm tra (07/12/2026):** Ánh xạ `target_object`/witness/scope, 4 chế độ cắt tỉa DOM, ranh giới đếm token (`dom_bytes` / `regex_tokens` / `gemini_count_tokens`), số liệu `replay.json` (36 dòng) và `step9-v1` (130 lượt / 58 cặp).
+- **Họ tên:** Nguyễn Quang Huy — **Ngày:** 07/12/2026 — **Phạm vi:** Mô-đun thu DOM, ánh xạ phần tử, 4 chế độ cắt tỉa, đo token và phân tích mức giữ bằng chứng.
+
+---
+
+## 5. Đối soát bổ sung cấu hình khóa GĐ3–GĐ4 (ngày 09/12/2026, nền `main` @ `b22e9dc`)
+
+Sau khi Thịnh hợp nhất PR #21 (`7a8dc82`) và PR #22 (`b22e9dc`, hoàn tất khóa GĐ3, tích hợp holdout SauceDemo và các đợt chạy khóa `3,000` token), Huy đã kéo `origin/main` về kiểm tra lại toàn bộ mã nguồn, nhật ký `events.jsonl` và dữ liệu đánh giá khóa ngày 09/12/2026:
+
+### 5.1. Kiểm tra lại phân tích hiện tượng cắt đuôi ở `TK-03` tại trần `3,000` token trong `docs/thinh-gd3-gd4.md`
+
+Đối chiếu trực tiếp mục II.3 điểm 2 của [thinh-gd3-gd4.md](thinh-gd3-gd4.md#L65) với `events.jsonl` trong `runs/step8/20261209T110145559377Z`, `runs/step8/20261203T171610367744Z`, [pruner.py](../src/webtest/pruning/pruner.py), [adapter.py](../src/webtest/pruning/adapter.py) và [loop.py](../src/webtest/runner/loop.py):
+
+1. **Những điểm đã xác nhận chính xác:**
+   - **Ngữ cảnh DOM nguồn:** Pha `before` của `TK-03` (`verification/1-TK-03-none-integration`) đúng có **`164` nút nguồn** (`35,165` byte), và nút `n-163` (`search_results`) mang trọn bộ **`12` sản phẩm + `12` URL** trong `proof.ids`.
+   - **Quá trình cắt nửa đuôi và rơi `n-28`:** Trên cả 6 lượt LLM nhánh B (`task_condition`) ở đợt `20261209T110145559377Z`, `SnapshotPruner` cắt xuống còn **`23` nút** (`7,817` byte; `2,920–2,936` token Gemini; `budget_trimmed=True`), gồm `n-37` (`action_target`), `n-163` (`condition_evidence`), 6 nhãn `action_label` (`n-26, n-27, n-29, n-31, n-33, n-35`) và **15 nút `interactive_candidate` đầu tiên (`n-1..n-18`)**, cắt bỏ toàn bộ phần còn lại `n-19..n-162` (trong đó có `n-28 combobox Danh mục`). Đúng rằng `interactive_candidate` đứng ở nhóm **`P4` trong `task_condition`** (và `P3` trong `task_only`).
+   - **Hệ quả thực thi:** Chính xác **`5/6` lượt** `TK-03` nhánh B (`1-none`, `1-LAST_ROW_WRONG`, `1-EMPTY_RESULTS`, `2-none`, `2-EMPTY_RESULTS`) bị `action_policy` trong `loop.py:100-101` từ chối ở bước 1 với `reason = out_of_task_filter_mutation` (1/6 còn lại `2-LAST_ROW_WRONG` gặp `api_error`). Trong khi đó, ở trần **`6,000` token lịch sử** (`20261203T171610367744Z`), dù DOM sau 1 vòng cắt còn **`44` nút (`12,854` byte; `4,583–4,587` token Gemini <= 6,000)**, `n-28` vẫn được giữ lại nên `TK-03` hoàn thành bình thường (`1-none`/`2-none` PASS, `1-LAST_ROW_WRONG`/`1-EMPTY_RESULTS` ONR ở các lượt không dính lỗi hạ tầng/API). Còn ở 3k, nhánh A (`task_only`) không giữ `n-163` nên giữ được 43 nút (gồm `n-28`), chọn `mobile` và bấm `Áp dụng` đúng, rồi dừng ở `INCONCLUSIVE (missing_evidence)`.
+   - **Định hướng cải tiến:** Kết luận cần ưu tiên điều khiển biểu mẫu trước liên kết điều hướng là hoàn toàn chính xác.
+
+2. **Ba làm rõ kỹ thuật quan trọng cho bài báo & biên bản:**
+   - **(a) Tỷ trọng thực tế của `search_results` và hiện tượng nhân bản dữ liệu:** Đo trực tiếp chuỗi tuần tự hóa JSON công khai ở khung hình 23 nút (`7,817` byte; `2,920` token Gemini): nút `n-163` chiếm **`2,327` byte** trong mảng `nodes`, nhưng hàm `evidence_from_nodes` (`adapter.py:46-52`) lại **nhân bản** thêm **`2,197` byte** sang khối `observation['evidence']['search_results']`. Chuỗi `serialize_dom` chỉ chứa `n-163` (`nodes` + `evidence`) nặng **`4,445` byte (`56.9%` tổng dung lượng `7,817` byte)**, còn 22 nút còn lại (`n-37`, 6 `action_label`, 15 `interactive_candidate`) chiếm `3,397` byte (`~1,100` token suy từ `task_only`). Như vậy `search_results` (kèm bản sao ở `evidence`) chiếm **hơn một nửa ngân sách (~57% byte / ~60% trần `3,000` token)** chứ không phải một mình chiếm "gần trọn `3,000` token"; tuy nhiên tỷ trọng ~60% đó là đủ lớn để khiến ngưỡng sau vòng cắt 1 (`44` nút, `4,587` token) vượt xa `3,000` và kích hoạt vòng cắt thứ 2 (`44 -> 23` nút).
+   - **(b) Đếm chính xác số điều khiển trước `n-28`:** Trong DOM nguồn `TK-03` (`164` nút), đứng trước `n-28` (`combobox Danh mục`) có tổng cộng **`20` điều khiển tương tác** (`n-1..n-23`, trừ 3 nút văn bản `n-2, n-6, n-7`), gồm **`16` liên kết (`link`) + `3` nút (`button`) + `1` `searchbox`** (`n-10`); còn **`n-18`** (`Điện lạnh & gia dụng`, gồm 15 nút tương tác + 3 nút text) là mốc chỉ số nút cuối cùng còn giữ lại sau vòng cắt 2 chứ không phải "18 liên kết header".
+   - **(c) Vì sao `n-28` rơi xuống `P4`:** Do `target` của `TK-03` là `button Áp dụng` (`n-37`, `scope="Bộ lọc"`), `n-28` (`role="combobox"`) không khớp tiêu chí `role in ("heading","label","text")` hay chuỗi `entity` của `action_label` (`P2`, `pruner.py:248`), và `container_context` (`P3`, `pruner.py:253`) chỉ đọc `check_scope` từ định dạng `step["check"]` cũ (rỗng trong `step8`), nên toàn bộ điều khiển vùng `"Bộ lọc"` (`n-28..n-38`) đều rơi xuống **`P4` (`interactive_candidate`)** xếp theo thứ tự DOM sau 20 điều khiển header/breadcrumb. Khi cắt nửa đuôi hai lần (`84 -> 42 -> 21` nút tùy chọn), vòng 2 giữ `n-1..n-18` ở đầu trang và cắt sạch `n-19..n-65` ở phần thân.
+
+### 5.2. Xác nhận thuật toán & 5 cơ chế mất bằng chứng (`ME-1..ME-5`) trên toàn bộ bộ dữ liệu khóa `09/12/2026`
+
+- **Kiểm thử & toàn vẹn tích hợp trên `main` (`b22e9dc`):**
+  - `.\.venv\Scripts\python.exe -m unittest discover -s tests`: **292/292 kiểm thử PASS (`OK`)**.
+  - `datasets/holdout/saucedemo/check_holdout.py`: **11/11 ca hợp lệ schema, 0 ca lộ nhãn (`KẾT LUẬN: ĐẠT`)**.
+- **Xác nhận thuật toán (`SnapshotPruner` / `DOMPruner` / `PruneAndEnforceBudget`):** Khớp với mã nguồn đóng băng (`adapter.py`, `pruner.py`), chỉ cần bổ sung hai diễn giải chính xác khi đưa vào bài báo: (1) ở vòng lặp kiểm tra `byte_budget`, kích thước `SerializeJSON` được đo sau khi gọi `EvidenceFrom(Kept + [v])`; (2) trên định dạng ca `step8`, nhóm `P3 container_context` thực tế rỗng vì `check_scope` không còn dùng, nên mọi điều khiển tương tác ngoài `target` (kể cả cùng `target.scope` như `combobox Danh mục` ở `TK-03`) nằm trong `P4`.
+- **Xác nhận `ME-1..ME-5` trên dữ liệu khóa `09/12/2026`:**
+  - **AuraMart local `3,000` token (`89` lượt / `38` cặp):** `ME-1` (`DN-01` 0/4; `TT-03` 0/14 ở cả chính lẫn bổ sung — riêng `TT-03` nhánh `llm/task_only` tự gọi `finish` rồi bị `milestone_reached` chặn thành `INCONCLUSIVE (milestone_not_stable)`, còn `scripted` trả `agent_blocked`), `ME-2` + `ME-4` đồng thời kích hoạt ở `GH-06` dưới trần `3,000` token (`task_only` cắt 76 -> 24 nút ngay pha `before`, làm mất cả `cart_heading` lẫn `cart_item_quantity_iphone_16`, gây `8/8` lượt không `FILTERED` dừng ngay ở `missing_before`), `ME-3` (`TK-03 task_only` 0/6 mất `search_results`), và `ME-5` (`GH-06:FILTERED` tiếp tục dừng `initial_scope_mismatch` với `FP = 0`).
+  - **SauceDemo holdout `3,000` token (`161` lượt / `23` biến thể, `0` lượt phải `budget_trimmed`):** Nhánh `task_only` chỉ đạt Recall **`2/18 (11.1%)`** và độ phủ **`74/162 (45.7%)`**, mất hàng loạt bằng chứng thuộc `ME-1` (`page_path`, `cart_badge_count`, `complete_header`, `cart_item_presence_bike_light` do khác thực thể `"Onesie"`) và `ME-2` (`inventory_list`, `checkout_summary`), trong khi `SD-07` (`first_item_name`, `first_item_price`) sống sót ngẫu nhiên nhờ trùng `scope="Products"` trong `action_label`. Nhánh `task_condition` giữ **`165/170 (97.1%)`**, nâng tỷ lệ có kết luận từ **`6.5%` -> `87.0%`**, Recall lên **`15/18 (83.3%)`**, `Precision = 100%`, `FPR = 0%`. Hai lượt `NLE (wrong_stable_path)` ở `SD-08:problem` và `SD-09:error` ghi nhận `MISSING` ở cả `verification`, `scripted` và `task_condition` là lỗi điều hướng thật của ứng dụng, không phải lỗi cắt tỉa.
+
+- **Người xác nhận:** Nguyễn Quang Huy — **Ngày:** 09/12/2026 (đối chiếu đồng bộ với `main` @ `b22e9dc`; xác nhận trên Google Docs cần đối chiếu thêm trực tiếp trên tài liệu chung của nhóm).
