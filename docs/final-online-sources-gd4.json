@@ -1,0 +1,47 @@
+[
+  {
+    "path": "runs/step8/20261209T111601542196Z",
+    "adapter": "step8",
+    "cohort": "online_crosscheck_gh06_none",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261209T111632944292Z",
+    "adapter": "step8",
+    "cohort": "online_crosscheck_gh06_delete_no_effect",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261209T111710513934Z",
+    "adapter": "step8",
+    "cohort": "online_crosscheck_gh02_none",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261209T111722774646Z",
+    "adapter": "step8",
+    "cohort": "online_crosscheck_tk03_none",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  },
+  {
+    "path": "runs/step8/20261209T111751531775Z",
+    "adapter": "step8",
+    "cohort": "online_crosscheck_tt03_none",
+    "planned": {
+      "verification": 1,
+      "scripted": 2
+    }
+  }
+]

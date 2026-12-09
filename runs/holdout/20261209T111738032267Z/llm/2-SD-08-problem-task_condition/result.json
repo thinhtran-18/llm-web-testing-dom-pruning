@@ -1,0 +1,29 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "rate_limited",
+  "case_id": "SD-08",
+  "decisions": 8,
+  "decision_attempts": 8,
+  "generate_calls": 8,
+  "count_calls": 3,
+  "elapsed_s": 10.045,
+  "before": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "/checkout-step-one.html"
+    }
+  },
+  "after": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-16",
+      "value": "/checkout-step-one.html"
+    }
+  },
+  "steps": [],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": null
+}

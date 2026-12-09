@@ -1,0 +1,29 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "api_error",
+  "case_id": "SD-01",
+  "decisions": 2,
+  "decision_attempts": 2,
+  "generate_calls": 2,
+  "count_calls": 2,
+  "elapsed_s": 3.0437,
+  "before": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-9",
+      "value": "/"
+    }
+  },
+  "after": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-9",
+      "value": "/"
+    }
+  },
+  "steps": [],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": null
+}

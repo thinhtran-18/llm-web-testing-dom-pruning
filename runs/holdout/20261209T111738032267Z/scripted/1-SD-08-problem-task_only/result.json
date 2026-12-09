@@ -1,0 +1,67 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "missing_evidence",
+  "condition_id": "sd08_path",
+  "details": [
+    {
+      "condition_id": "sd08_path",
+      "target_object": "page_path",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence"
+    },
+    {
+      "condition_id": "sd08_overview",
+      "target_object": "checkout_summary",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence"
+    }
+  ],
+  "case_id": "SD-08",
+  "decisions": 4,
+  "decision_attempts": 4,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 21.0557,
+  "before": {},
+  "after": {
+    "checkout_error_message": {
+      "present": true,
+      "source_id": "n-18",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:checkout",
+        "complete": true,
+        "observation_id": "obs-76f66c9bbbbe4d13a055892f6f3bd7a5"
+      },
+      "source_observation_id": "obs-76f66c9bbbbe4d13a055892f6f3bd7a5",
+      "value": "Error: Last Name is required"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "continue-info",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence",
+      "condition_id": "sd08_path",
+      "details": [
+        {
+          "condition_id": "sd08_path",
+          "target_object": "page_path",
+          "verdict": "INCONCLUSIVE",
+          "reason": "missing_evidence"
+        },
+        {
+          "condition_id": "sd08_overview",
+          "target_object": "checkout_summary",
+          "verdict": "INCONCLUSIVE",
+          "reason": "missing_evidence"
+        }
+      ]
+    }
+  ],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

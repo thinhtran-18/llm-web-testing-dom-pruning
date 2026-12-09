@@ -1,0 +1,147 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "SD-07",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 0.3814,
+  "before": {
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-27",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-37",
+      "value": "Add to cart"
+    },
+    "cart_badge_count": {
+      "present": false,
+      "source_id": "n-47",
+      "visible": false,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-c5665f29d44548de885804f6e8c8d096"
+      },
+      "source_observation_id": "obs-c5665f29d44548de885804f6e8c8d096"
+    },
+    "inventory_list": {
+      "present": true,
+      "source_id": "n-48",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:inventory",
+        "complete": true,
+        "observation_id": "obs-c5665f29d44548de885804f6e8c8d096"
+      },
+      "source_observation_id": "obs-c5665f29d44548de885804f6e8c8d096"
+    },
+    "first_item_name": {
+      "present": true,
+      "source_id": "n-49",
+      "value": "Sauce Labs Backpack"
+    },
+    "first_item_price": {
+      "present": true,
+      "source_id": "n-50",
+      "value": "$29.99"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-51",
+      "value": "/inventory.html"
+    }
+  },
+  "after": {
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-17",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-27",
+      "value": "Add to cart"
+    },
+    "cart_badge_count": {
+      "present": false,
+      "source_id": "n-47",
+      "visible": false,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-7f6fbced15fa488b8751639b67a27e7d"
+      },
+      "source_observation_id": "obs-7f6fbced15fa488b8751639b67a27e7d"
+    },
+    "inventory_list": {
+      "present": true,
+      "source_id": "n-48",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:inventory",
+        "complete": true,
+        "observation_id": "obs-7f6fbced15fa488b8751639b67a27e7d"
+      },
+      "source_observation_id": "obs-7f6fbced15fa488b8751639b67a27e7d"
+    },
+    "first_item_name": {
+      "present": true,
+      "source_id": "n-49",
+      "value": "Sauce Labs Onesie"
+    },
+    "first_item_price": {
+      "present": true,
+      "source_id": "n-50",
+      "value": "$7.99"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-51",
+      "value": "/inventory.html"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "sort-price-asc",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "sd07_first",
+          "target_object": "first_item_price",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd07_first_name",
+          "target_object": "first_item_name",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "integration",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

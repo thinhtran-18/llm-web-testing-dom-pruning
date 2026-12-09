@@ -1,0 +1,306 @@
+{
+  "auramart_local_3k_main/llm/task_condition": {
+    "PASS": {
+      "PASS": 6,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 8,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 1,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 4,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "auramart_local_3k_main/llm/task_only": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 13,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 6,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 2,
+      "INCONCLUSIVE": 2,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "auramart_local_3k_main/scripted/task_condition": {
+    "PASS": {
+      "PASS": 6,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 2,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 2,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "auramart_local_3k_main/scripted/task_only": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 6,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 3,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 1,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "auramart_local_3k_main/verification/integration": {
+    "PASS": {
+      "PASS": 6,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 3,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 2,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "auramart_local_3k_supp_tt03/llm/task_condition": {
+    "PASS": {
+      "PASS": 2,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "auramart_local_3k_supp_tt03/llm/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 2,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "auramart_local_3k_supp_tt03/verification/integration": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  }
+}

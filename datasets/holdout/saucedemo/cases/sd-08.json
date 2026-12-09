@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.2",
+  "case_id": "SD-08",
+  "goal": "Nhập đủ thông tin giao hàng và sang bước Checkout: Overview.",
+  "initial": {
+    "path": "/checkout-step-one.html",
+    "fixture_id": "sd-checkout-backpack"
+  },
+  "steps": [
+    {
+      "step_id": "continue-info",
+      "task": "Điền First Name là An, Last Name là Nguyen, Zip/Postal Code là 10000, rồi bấm Continue. Không bấm Cancel.",
+      "target": {
+        "entity": "Thông tin giao hàng",
+        "role": "button",
+        "name": "Continue",
+        "scope": "Checkout: Your Information"
+      },
+      "wait": {
+        "timeout_ms": 10000,
+        "settle_ms": 200
+      },
+      "conditions": [
+        {
+          "condition_id": "sd08_path",
+          "target_object": "page_path",
+          "comparison_operator": "text_equals",
+          "expected_value": "/checkout-step-two.html",
+          "observation_milestone": "checkout_overview_loaded"
+        },
+        {
+          "condition_id": "sd08_overview",
+          "target_object": "checkout_summary",
+          "comparison_operator": "is_visible",
+          "expected_value": true,
+          "observation_milestone": "checkout_overview_loaded"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "SD-10",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 0.5569,
+  "before": {
+    "cart_badge_count": {
+      "present": true,
+      "source_id": "n-25",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-696eef9e4b1d48a4b56cfaab8d368835"
+      },
+      "source_observation_id": "obs-696eef9e4b1d48a4b56cfaab8d368835",
+      "value": "1"
+    },
+    "cart_item_presence_onesie": {
+      "present": false,
+      "source_id": "n-26",
+      "visible": false,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-696eef9e4b1d48a4b56cfaab8d368835"
+      },
+      "source_observation_id": "obs-696eef9e4b1d48a4b56cfaab8d368835"
+    },
+    "cart_item_presence_bike_light": {
+      "present": false,
+      "source_id": "n-27",
+      "visible": false,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-696eef9e4b1d48a4b56cfaab8d368835"
+      },
+      "source_observation_id": "obs-696eef9e4b1d48a4b56cfaab8d368835"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-28",
+      "value": "/cart.html"
+    }
+  },
+  "after": {
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-17",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-32",
+      "value": "Add to cart"
+    },
+    "cart_badge_count": {
+      "present": true,
+      "source_id": "n-42",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-7137102500de4284b4f9edf461086fd2"
+      },
+      "source_observation_id": "obs-7137102500de4284b4f9edf461086fd2",
+      "value": "1"
+    },
+    "inventory_list": {
+      "present": true,
+      "source_id": "n-43",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:inventory",
+        "complete": true,
+        "observation_id": "obs-7137102500de4284b4f9edf461086fd2"
+      },
+      "source_observation_id": "obs-7137102500de4284b4f9edf461086fd2"
+    },
+    "first_item_name": {
+      "present": true,
+      "source_id": "n-44",
+      "value": "Sauce Labs Backpack"
+    },
+    "first_item_price": {
+      "present": true,
+      "source_id": "n-45",
+      "value": "$29.99"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-46",
+      "value": "/inventory.html"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "continue-shopping",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "sd10_path",
+          "target_object": "page_path",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd10_list",
+          "target_object": "inventory_list",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "integration",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

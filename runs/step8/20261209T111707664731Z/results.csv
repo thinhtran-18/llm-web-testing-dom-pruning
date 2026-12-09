@@ -1,0 +1,6 @@
+﻿stage,case_id,variant,mode,repeat,expected_oracle,verdict,reason,application_observed,audit_verified,matches_expected,elapsed_s,total_with_setup_s,generate_calls,count_calls,observed_total_tokens,calls_missing_usage,directory
+verification,TT-03,none,integration,1,PASS,PASS,all_steps_passed,PASS,True,True,0.5581,2.1608335999999326,0,0,,1,verification\1-TT-03-none-integration
+llm,TT-03,none,task_only,1,PASS,INCONCLUSIVE,milestone_not_stable,PASS,True,False,4.1082,5.451679700000568,2,2,6362,0,llm\1-TT-03-none-task_only
+llm,TT-03,none,task_condition,1,PASS,PASS,all_steps_passed,PASS,True,True,2.0495,3.2429032000000007,1,2,3327,0,llm\1-TT-03-none-task_condition
+llm,TT-03,none,task_condition,2,PASS,PASS,all_steps_passed,PASS,True,True,2.2678,3.6404749000002994,1,2,3324,0,llm\2-TT-03-none-task_condition
+llm,TT-03,none,task_only,2,PASS,INCONCLUSIVE,milestone_not_stable,PASS,True,False,3.9857,5.332028099999661,3,2,9489,0,llm\2-TT-03-none-task_only

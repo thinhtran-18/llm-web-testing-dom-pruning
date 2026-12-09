@@ -1,0 +1,22 @@
+[
+  {
+    "path": "runs/step8/20261209T110145559377Z",
+    "adapter": "step8",
+    "cohort": "auramart_local_3k_main",
+    "planned": {
+      "verification": 12,
+      "scripted": 24,
+      "llm": 48
+    }
+  },
+  {
+    "path": "runs/step8/20261209T111707664731Z",
+    "adapter": "step8",
+    "cohort": "auramart_local_3k_supp_tt03",
+    "planned": {
+      "verification": 1,
+      "llm": 4
+    },
+    "supplement_of": "20261209T110145559377Z"
+  }
+]

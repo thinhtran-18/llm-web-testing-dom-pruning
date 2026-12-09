@@ -1,0 +1,105 @@
+{
+  "verdict": "ONR",
+  "reason": "conditions_mismatch",
+  "condition_id": "sd07_first",
+  "details": [
+    {
+      "condition_id": "sd07_first",
+      "target_object": "first_item_price",
+      "verdict": "ONR",
+      "reason": "condition_mismatch"
+    },
+    {
+      "condition_id": "sd07_first_name",
+      "target_object": "first_item_name",
+      "verdict": "ONR",
+      "reason": "condition_mismatch"
+    }
+  ],
+  "case_id": "SD-07",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 1,
+  "count_calls": 2,
+  "elapsed_s": 11.4942,
+  "before": {
+    "first_item_name": {
+      "present": true,
+      "source_id": "n-49",
+      "value": "Sauce Labs Backpack"
+    },
+    "first_item_price": {
+      "present": true,
+      "source_id": "n-50",
+      "value": "$29.99"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-27",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-37",
+      "value": "Add to cart"
+    }
+  },
+  "after": {
+    "first_item_name": {
+      "present": true,
+      "source_id": "n-43",
+      "value": "Sauce Labs Backpack"
+    },
+    "first_item_price": {
+      "present": true,
+      "source_id": "n-44",
+      "value": "$29.99"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-16",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-21",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-31",
+      "value": "Add to cart"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "sort-price-asc",
+      "verdict": "ONR",
+      "reason": "conditions_mismatch",
+      "condition_id": "sd07_first",
+      "details": [
+        {
+          "condition_id": "sd07_first",
+          "target_object": "first_item_price",
+          "verdict": "ONR",
+          "reason": "condition_mismatch"
+        },
+        {
+          "condition_id": "sd07_first_name",
+          "target_object": "first_item_name",
+          "verdict": "ONR",
+          "reason": "condition_mismatch"
+        }
+      ]
+    }
+  ],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

@@ -11,7 +11,7 @@ from ..runner.environment import origin_key, normalize_origin
 
 _OPERATIONS = {"click", "fill", "select", "check", "uncheck"}
 _VALUE_OPERATIONS = {"fill", "select"}
-_LOGIN_REFS = {"{{secret:email}}": "email", "{{secret:password}}": "password"}
+_LOGIN_REFS = {"{{secret:email}}": "email", "{{secret:username}}": "username", "{{secret:password}}": "password"}
 _IDENTIFIER = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
 
 

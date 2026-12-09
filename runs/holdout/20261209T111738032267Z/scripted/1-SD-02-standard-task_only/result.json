@@ -1,0 +1,59 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "missing_before",
+  "condition_id": "sd02_badge",
+  "details": [],
+  "case_id": "SD-02",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 10.053,
+  "before": {
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-28",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-23",
+      "value": "Remove"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "Add to cart"
+    }
+  },
+  "after": {
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-17",
+      "value": "Remove"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "Remove"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-32",
+      "value": "Add to cart"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "add-bolt",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_before",
+      "condition_id": "sd02_badge",
+      "details": []
+    }
+  ],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

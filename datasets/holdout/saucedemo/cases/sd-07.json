@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.2",
+  "case_id": "SD-07",
+  "goal": "Sắp xếp sản phẩm theo giá từ thấp đến cao.",
+  "initial": {
+    "path": "/inventory.html",
+    "fixture_id": "sd-cart-empty"
+  },
+  "steps": [
+    {
+      "step_id": "sort-price-asc",
+      "task": "Trên trang Products, chọn Price (low to high) trong ô sắp xếp. Không bấm Add to cart.",
+      "target": {
+        "entity": "Ô sắp xếp sản phẩm",
+        "role": "combobox",
+        "name": "Price (low to high)",
+        "scope": "Products"
+      },
+      "wait": {
+        "timeout_ms": 10000,
+        "settle_ms": 200
+      },
+      "conditions": [
+        {
+          "condition_id": "sd07_first",
+          "target_object": "first_item_price",
+          "comparison_operator": "text_exact_match",
+          "expected_value": "$7.99",
+          "observation_milestone": "inventory_stable",
+          "initial_value": "$29.99"
+        },
+        {
+          "condition_id": "sd07_first_name",
+          "target_object": "first_item_name",
+          "comparison_operator": "text_exact_match",
+          "expected_value": "Sauce Labs Onesie",
+          "observation_milestone": "inventory_stable",
+          "initial_value": "Sauce Labs Backpack"
+        }
+      ]
+    }
+  ]
+}

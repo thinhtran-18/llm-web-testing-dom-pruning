@@ -189,7 +189,7 @@ def main(argv=None) -> int:
         raise ValueError('variant_requires_matching_single_case')
     if online:
         from run_step8 import (AuditController, CART_PATH, OnlineSetupError, audit_safely, audit_state,
-                               guard_online_case, online_login, online_user, prepare_online_checkout)
+                               check_online_session, guard_online_case, online_login, online_user, prepare_online_checkout)
 
         login = online_login('DN-01:none') if 'DN-01' in cases else {}
         state_file = args.storage_state
@@ -241,9 +241,7 @@ def main(argv=None) -> int:
                 if online:
                     if case_id == 'TT-03' and online_user(context, origin).get('emailVerified') is not True:
                         raise OnlineSetupError('online_checkout_verified_account_required')
-                    status = context.request.get(origin + CART_PATH, max_redirects=0, timeout=15000).status
-                    if status != (401 if case_id == 'DN-01' else 200):
-                        raise OnlineSetupError(f'online_session_check_http_{status}')
+                    check_online_session(context, origin, CART_PATH, expect_unauthenticated=(case_id == 'DN-01'))
                 elif case_id != 'DN-01' and ensure_user_session(context, origin, case_login, authenticate_local):
                     context.storage_state(path=str(state_file))
                 fixture = (prepare_online_checkout(context, page, origin, case) if guarded and case_id == 'TT-03'

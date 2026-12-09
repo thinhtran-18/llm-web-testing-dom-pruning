@@ -1,0 +1,89 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "SD-07",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 0.3857,
+  "before": {
+    "first_item_name": {
+      "present": true,
+      "source_id": "n-49",
+      "value": "Sauce Labs Backpack"
+    },
+    "first_item_price": {
+      "present": true,
+      "source_id": "n-50",
+      "value": "$29.99"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-27",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-37",
+      "value": "Add to cart"
+    }
+  },
+  "after": {
+    "first_item_name": {
+      "present": true,
+      "source_id": "n-49",
+      "value": "Sauce Labs Onesie"
+    },
+    "first_item_price": {
+      "present": true,
+      "source_id": "n-50",
+      "value": "$7.99"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-17",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-27",
+      "value": "Add to cart"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "sort-price-asc",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "sd07_first",
+          "target_object": "first_item_price",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd07_first_name",
+          "target_object": "first_item_name",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

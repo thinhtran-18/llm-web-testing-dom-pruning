@@ -1,0 +1,46 @@
+{
+  "verdict": "INCONCLUSIVE",
+  "reason": "missing_evidence",
+  "condition_id": "sd11_path",
+  "details": [
+    {
+      "condition_id": "sd11_error",
+      "target_object": "checkout_error_message",
+      "verdict": "PASS",
+      "reason": "condition_matches"
+    },
+    {
+      "condition_id": "sd11_path",
+      "target_object": "page_path",
+      "verdict": "INCONCLUSIVE",
+      "reason": "missing_evidence"
+    }
+  ],
+  "case_id": "SD-11",
+  "decisions": 4,
+  "decision_attempts": 4,
+  "generate_calls": 4,
+  "count_calls": 4,
+  "elapsed_s": 25.9507,
+  "before": {},
+  "after": {
+    "checkout_error_message": {
+      "present": true,
+      "source_id": "n-18",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:checkout",
+        "complete": true,
+        "observation_id": "obs-5f58ed013686443ba62dd59a40bf7af6"
+      },
+      "source_observation_id": "obs-5f58ed013686443ba62dd59a40bf7af6",
+      "value": "Error: Postal Code is required"
+    }
+  },
+  "steps": [],
+  "mode": "task_only",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

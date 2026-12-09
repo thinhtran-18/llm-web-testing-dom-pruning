@@ -1,0 +1,537 @@
+{
+  "pairs": [
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "scripted",
+        "DN-01",
+        "none",
+        1
+      ],
+      "A": "20261209T110145559377Z/scripted/DN-01/none/task_only/1",
+      "B": "20261209T110145559377Z/scripted/DN-01/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "scripted",
+        "GH-02",
+        "none",
+        1
+      ],
+      "A": "20261209T110145559377Z/scripted/GH-02/none/task_only/1",
+      "B": "20261209T110145559377Z/scripted/GH-02/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "scripted",
+        "TT-03",
+        "none",
+        1
+      ],
+      "A": "20261209T110145559377Z/scripted/TT-03/none/task_only/1",
+      "B": "20261209T110145559377Z/scripted/TT-03/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "scripted",
+        "GH-06",
+        "none",
+        1
+      ],
+      "A": "20261209T110145559377Z/scripted/GH-06/none/task_only/1",
+      "B": "20261209T110145559377Z/scripted/GH-06/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "scripted",
+        "TK-03",
+        "none",
+        1
+      ],
+      "A": "20261209T110145559377Z/scripted/TK-03/none/task_only/1",
+      "B": "20261209T110145559377Z/scripted/TK-03/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "scripted",
+        "GH-06",
+        "DELETE_NO_EFFECT",
+        1
+      ],
+      "A": "20261209T110145559377Z/scripted/GH-06/DELETE_NO_EFFECT/task_only/1",
+      "B": "20261209T110145559377Z/scripted/GH-06/DELETE_NO_EFFECT/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "scripted",
+        "GH-06",
+        "FILTERED",
+        1
+      ],
+      "A": "20261209T110145559377Z/scripted/GH-06/FILTERED/task_only/1",
+      "B": "20261209T110145559377Z/scripted/GH-06/FILTERED/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "scripted",
+        "GH-06",
+        "FATAL_SCREEN",
+        1
+      ],
+      "A": "20261209T110145559377Z/scripted/GH-06/FATAL_SCREEN/task_only/1",
+      "B": "20261209T110145559377Z/scripted/GH-06/FATAL_SCREEN/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "scripted",
+        "GH-06",
+        "PAGEERROR_ONLY",
+        1
+      ],
+      "A": "20261209T110145559377Z/scripted/GH-06/PAGEERROR_ONLY/task_only/1",
+      "B": "20261209T110145559377Z/scripted/GH-06/PAGEERROR_ONLY/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "scripted",
+        "GH-06",
+        "CRASH",
+        1
+      ],
+      "A": "20261209T110145559377Z/scripted/GH-06/CRASH/task_only/1",
+      "B": "20261209T110145559377Z/scripted/GH-06/CRASH/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "scripted",
+        "TK-03",
+        "LAST_ROW_WRONG",
+        1
+      ],
+      "A": "20261209T110145559377Z/scripted/TK-03/LAST_ROW_WRONG/task_only/1",
+      "B": "20261209T110145559377Z/scripted/TK-03/LAST_ROW_WRONG/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "scripted",
+        "TK-03",
+        "EMPTY_RESULTS",
+        1
+      ],
+      "A": "20261209T110145559377Z/scripted/TK-03/EMPTY_RESULTS/task_only/1",
+      "B": "20261209T110145559377Z/scripted/TK-03/EMPTY_RESULTS/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "DN-01",
+        "none",
+        1
+      ],
+      "A": "20261209T110145559377Z/llm/DN-01/none/task_only/1",
+      "B": "20261209T110145559377Z/llm/DN-01/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-02",
+        "none",
+        1
+      ],
+      "A": "20261209T110145559377Z/llm/GH-02/none/task_only/1",
+      "B": "20261209T110145559377Z/llm/GH-02/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "TT-03",
+        "none",
+        1
+      ],
+      "A": "20261209T110145559377Z/llm/TT-03/none/task_only/1",
+      "B": "20261209T110145559377Z/llm/TT-03/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-06",
+        "none",
+        1
+      ],
+      "A": "20261209T110145559377Z/llm/GH-06/none/task_only/1",
+      "B": "20261209T110145559377Z/llm/GH-06/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "TK-03",
+        "none",
+        1
+      ],
+      "A": "20261209T110145559377Z/llm/TK-03/none/task_only/1",
+      "B": "20261209T110145559377Z/llm/TK-03/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-06",
+        "DELETE_NO_EFFECT",
+        1
+      ],
+      "A": "20261209T110145559377Z/llm/GH-06/DELETE_NO_EFFECT/task_only/1",
+      "B": "20261209T110145559377Z/llm/GH-06/DELETE_NO_EFFECT/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-06",
+        "FILTERED",
+        1
+      ],
+      "A": "20261209T110145559377Z/llm/GH-06/FILTERED/task_only/1",
+      "B": "20261209T110145559377Z/llm/GH-06/FILTERED/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-06",
+        "FATAL_SCREEN",
+        1
+      ],
+      "A": "20261209T110145559377Z/llm/GH-06/FATAL_SCREEN/task_only/1",
+      "B": "20261209T110145559377Z/llm/GH-06/FATAL_SCREEN/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-06",
+        "PAGEERROR_ONLY",
+        1
+      ],
+      "A": "20261209T110145559377Z/llm/GH-06/PAGEERROR_ONLY/task_only/1",
+      "B": "20261209T110145559377Z/llm/GH-06/PAGEERROR_ONLY/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-06",
+        "CRASH",
+        1
+      ],
+      "A": "20261209T110145559377Z/llm/GH-06/CRASH/task_only/1",
+      "B": "20261209T110145559377Z/llm/GH-06/CRASH/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "TK-03",
+        "LAST_ROW_WRONG",
+        1
+      ],
+      "A": "20261209T110145559377Z/llm/TK-03/LAST_ROW_WRONG/task_only/1",
+      "B": "20261209T110145559377Z/llm/TK-03/LAST_ROW_WRONG/task_condition/1",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "TK-03",
+        "EMPTY_RESULTS",
+        1
+      ],
+      "A": "20261209T110145559377Z/llm/TK-03/EMPTY_RESULTS/task_only/1",
+      "B": "20261209T110145559377Z/llm/TK-03/EMPTY_RESULTS/task_condition/1",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "DN-01",
+        "none",
+        2
+      ],
+      "A": "20261209T110145559377Z/llm/DN-01/none/task_only/2",
+      "B": "20261209T110145559377Z/llm/DN-01/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-02",
+        "none",
+        2
+      ],
+      "A": "20261209T110145559377Z/llm/GH-02/none/task_only/2",
+      "B": "20261209T110145559377Z/llm/GH-02/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "TT-03",
+        "none",
+        2
+      ],
+      "A": "20261209T110145559377Z/llm/TT-03/none/task_only/2",
+      "B": "20261209T110145559377Z/llm/TT-03/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-06",
+        "none",
+        2
+      ],
+      "A": "20261209T110145559377Z/llm/GH-06/none/task_only/2",
+      "B": "20261209T110145559377Z/llm/GH-06/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "TK-03",
+        "none",
+        2
+      ],
+      "A": "20261209T110145559377Z/llm/TK-03/none/task_only/2",
+      "B": "20261209T110145559377Z/llm/TK-03/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-06",
+        "DELETE_NO_EFFECT",
+        2
+      ],
+      "A": "20261209T110145559377Z/llm/GH-06/DELETE_NO_EFFECT/task_only/2",
+      "B": "20261209T110145559377Z/llm/GH-06/DELETE_NO_EFFECT/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-06",
+        "FILTERED",
+        2
+      ],
+      "A": "20261209T110145559377Z/llm/GH-06/FILTERED/task_only/2",
+      "B": "20261209T110145559377Z/llm/GH-06/FILTERED/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-06",
+        "FATAL_SCREEN",
+        2
+      ],
+      "A": "20261209T110145559377Z/llm/GH-06/FATAL_SCREEN/task_only/2",
+      "B": "20261209T110145559377Z/llm/GH-06/FATAL_SCREEN/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-06",
+        "PAGEERROR_ONLY",
+        2
+      ],
+      "A": "20261209T110145559377Z/llm/GH-06/PAGEERROR_ONLY/task_only/2",
+      "B": "20261209T110145559377Z/llm/GH-06/PAGEERROR_ONLY/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "GH-06",
+        "CRASH",
+        2
+      ],
+      "A": "20261209T110145559377Z/llm/GH-06/CRASH/task_only/2",
+      "B": "20261209T110145559377Z/llm/GH-06/CRASH/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "TK-03",
+        "LAST_ROW_WRONG",
+        2
+      ],
+      "A": "20261209T110145559377Z/llm/TK-03/LAST_ROW_WRONG/task_only/2",
+      "B": "20261209T110145559377Z/llm/TK-03/LAST_ROW_WRONG/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_main",
+        "20261209T110145559377Z",
+        "llm",
+        "TK-03",
+        "EMPTY_RESULTS",
+        2
+      ],
+      "A": "20261209T110145559377Z/llm/TK-03/EMPTY_RESULTS/task_only/2",
+      "B": "20261209T110145559377Z/llm/TK-03/EMPTY_RESULTS/task_condition/2",
+      "label_comparable": false,
+      "reason": "unverified_or_disagreeing_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_supp_tt03",
+        "20261209T111707664731Z",
+        "llm",
+        "TT-03",
+        "none",
+        1
+      ],
+      "A": "20261209T111707664731Z/llm/TT-03/none/task_only/1",
+      "B": "20261209T111707664731Z/llm/TT-03/none/task_condition/1",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    },
+    {
+      "key": [
+        "auramart_local_3k_supp_tt03",
+        "20261209T111707664731Z",
+        "llm",
+        "TT-03",
+        "none",
+        2
+      ],
+      "A": "20261209T111707664731Z/llm/TT-03/none/task_only/2",
+      "B": "20261209T111707664731Z/llm/TT-03/none/task_condition/2",
+      "label_comparable": true,
+      "reason": "same_verified_label"
+    }
+  ],
+  "unpaired": []
+}

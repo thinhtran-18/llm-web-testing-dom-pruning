@@ -1,0 +1,78 @@
+{
+  "_ghi_chu": "FILE CHO RUNNER – KHÔNG đưa cho Agent. Tên tài khoản tiết lộ biến thể, nên runner đặt cookie trực tiếp; Agent không thấy tên tài khoản.",
+  "base_url": "https://www.saucedemo.com",
+  "variant_accounts": {
+    "standard": "standard_user",
+    "problem": "problem_user",
+    "error": "error_user",
+    "performance_glitch": "performance_glitch_user"
+  },
+  "session": {
+    "cookie": {
+      "name": "session-username",
+      "domain": "www.saucedemo.com",
+      "path": "/"
+    },
+    "password_secret": "secret_sauce (mật khẩu demo công khai)"
+  },
+  "reset": "Xóa cookie và localStorage, sau đó đặt cookie session-username theo biến thể và localStorage cart-contents theo fixture; mở initial.path.",
+  "fixtures": {
+    "sd-logged-out": {
+      "logged_in": false,
+      "cart_contents": []
+    },
+    "sd-cart-empty": {
+      "logged_in": true,
+      "cart_contents": []
+    },
+    "sd-cart-bike-light": {
+      "logged_in": true,
+      "cart_contents": [
+        0
+      ]
+    },
+    "sd-cart-onesie-bike-light": {
+      "logged_in": true,
+      "cart_contents": [
+        0,
+        2
+      ]
+    },
+    "sd-cart-backpack": {
+      "logged_in": true,
+      "cart_contents": [
+        4
+      ]
+    },
+    "sd-checkout-backpack": {
+      "logged_in": true,
+      "cart_contents": [
+        4
+      ]
+    }
+  },
+  "inventory_ids": {
+    "0": "Sauce Labs Bike Light",
+    "1": "Sauce Labs Bolt T-Shirt",
+    "2": "Sauce Labs Onesie",
+    "3": "Test.allTheThings() T-Shirt (Red)",
+    "4": "Sauce Labs Backpack",
+    "5": "Sauce Labs Fleece Jacket"
+  },
+  "target_map_goi_y_cho_Huy": {
+    "page_path": "location.pathname",
+    "inventory_list": "[data-test=inventory-list]",
+    "cart_badge_count": "[data-test=shopping-cart-badge]",
+    "inventory_button_label_bolt_t_shirt": "[data-test=add-to-cart-sauce-labs-bolt-t-shirt], [data-test=remove-sauce-labs-bolt-t-shirt]",
+    "inventory_button_label_bike_light": "[data-test=add-to-cart-sauce-labs-bike-light], [data-test=remove-sauce-labs-bike-light]",
+    "inventory_button_label_onesie": "[data-test=add-to-cart-sauce-labs-onesie], [data-test=remove-sauce-labs-onesie]",
+    "cart_item_presence_onesie": "[data-test=inventory-item]:has([data-test=item-2-title-link])",
+    "cart_item_presence_bike_light": "[data-test=inventory-item]:has([data-test=item-0-title-link])",
+    "detail_item_name": "[data-test=inventory-item-name]",
+    "first_item_name": "[data-test=inventory-item-name] >> nth=0",
+    "first_item_price": "[data-test=inventory-item-price] >> nth=0",
+    "checkout_summary": "[data-test=checkout-summary-container]",
+    "complete_header": "[data-test=complete-header]",
+    "checkout_error_message": "[data-test=error]"
+  }
+}

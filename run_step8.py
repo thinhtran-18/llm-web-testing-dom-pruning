@@ -106,6 +106,18 @@ def online_user(context, origin):
     return (payload or {}).get('user') or {}
 
 
+def check_online_session(context, origin, cart_path, *, expect_unauthenticated=False):
+    """Kiểm tra phiên online và tự làm mới access cookie 15 phút khi cần."""
+    status = context.request.get(origin + cart_path, max_redirects=0, timeout=15000).status
+    if not expect_unauthenticated and status == 401:
+        context.request.get(origin + '/api/auth/get-session', max_redirects=0, timeout=15000)
+        status = context.request.get(origin + cart_path, max_redirects=0, timeout=15000).status
+    expected = 401 if expect_unauthenticated else 200
+    if status != expected:
+        raise OnlineSetupError(f'online_session_check_http_{status}')
+    return status
+
+
 def prepare_online_checkout(context, page, origin, case):
     """Xác nhận dữ liệu dùng được trước khi fixture thay đổi giỏ thử."""
     from playwright.sync_api import expect
@@ -256,9 +268,12 @@ def main():
     parser.add_argument('--save-login-state', action='store_true', help='Xuất riêng phiên DN-01 online sau hậu kiểm.')
     parser.add_argument('--application-revision', help='Phiên bản ứng dụng do người chạy khai báo.')
     parser.add_argument('--model', default='gemini-3.5-flash-lite', help='Tên model Gemini dùng cho lượt LLM.')
+    parser.add_argument('--dom-token-budget', type=int, default=6000, help='Trần token Gemini cho DOM mỗi snapshot.')
     args = parser.parse_args()
     if args.repetitions < 1:
         parser.error('repetitions must be positive')
+    if args.dom_token_budget < 1:
+        parser.error('dom_token_budget must be positive')
     scenarios = [s for s in SCENARIOS if args.scenario is None or f'{s[0]}:{s[1]}' == args.scenario]
     if not scenarios:
         parser.error('unknown scenario')
@@ -281,7 +296,7 @@ def main():
     out = ROOT / 'runs/step8' / datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     out.mkdir(parents=True)
     config = {'model': args.model, 'prompt_version': LLMAgent.prompt_version,
-              'byte_limit': 100000, 'dom_token_budget': 6000, 'max_calls': 8, 'max_decisions': 15,
+              'byte_limit': 100000, 'dom_token_budget': args.dom_token_budget, 'max_calls': 8, 'max_decisions': 15,
               'case_timeout_s': 100, 'repetitions': args.repetitions,
               'versions': {name: version(name) for name in ('playwright', 'google-genai')},
               'python': platform.python_version(), 'oracle_evidence': 'step8-proof-v1',
@@ -349,9 +364,7 @@ def main():
                             if online:
                                 if case_id == 'TT-03' and online_user(context, origin).get('emailVerified') is not True:
                                     raise OnlineSetupError('online_checkout_verified_account_required')
-                                status = context.request.get(origin + CART_PATH, max_redirects=0, timeout=15000).status
-                                if status != (401 if online_dn else 200):
-                                    raise OnlineSetupError(f'online_session_check_http_{status}')
+                                check_online_session(context, origin, CART_PATH, expect_unauthenticated=online_dn)
                             elif case_id != 'DN-01' and ensure_user_session(context, origin, login, authenticate_local):
                                 context.storage_state(path=str(state))
                             phase = 'case_and_fault'

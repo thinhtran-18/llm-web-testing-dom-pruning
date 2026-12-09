@@ -1,0 +1,155 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "SD-02",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 0.4534,
+  "before": {
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-23",
+      "value": "Remove"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-28",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "Add to cart"
+    },
+    "cart_badge_count": {
+      "present": true,
+      "source_id": "n-48",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-446ad3df075047748d2906469c42ca7d"
+      },
+      "source_observation_id": "obs-446ad3df075047748d2906469c42ca7d",
+      "value": "1"
+    },
+    "inventory_list": {
+      "present": true,
+      "source_id": "n-49",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:inventory",
+        "complete": true,
+        "observation_id": "obs-446ad3df075047748d2906469c42ca7d"
+      },
+      "source_observation_id": "obs-446ad3df075047748d2906469c42ca7d"
+    },
+    "first_item_name": {
+      "present": true,
+      "source_id": "n-50",
+      "value": "Sauce Labs Backpack"
+    },
+    "first_item_price": {
+      "present": true,
+      "source_id": "n-51",
+      "value": "$29.99"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-52",
+      "value": "/inventory.html"
+    }
+  },
+  "after": {
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-23",
+      "value": "Remove"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-28",
+      "value": "Remove"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "Add to cart"
+    },
+    "cart_badge_count": {
+      "present": true,
+      "source_id": "n-48",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-94f16220e874480d976fd69d8d49a908"
+      },
+      "source_observation_id": "obs-94f16220e874480d976fd69d8d49a908",
+      "value": "2"
+    },
+    "inventory_list": {
+      "present": true,
+      "source_id": "n-49",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:inventory",
+        "complete": true,
+        "observation_id": "obs-94f16220e874480d976fd69d8d49a908"
+      },
+      "source_observation_id": "obs-94f16220e874480d976fd69d8d49a908"
+    },
+    "first_item_name": {
+      "present": true,
+      "source_id": "n-50",
+      "value": "Sauce Labs Backpack"
+    },
+    "first_item_price": {
+      "present": true,
+      "source_id": "n-51",
+      "value": "$29.99"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-52",
+      "value": "/inventory.html"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "add-bolt",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "sd02_badge",
+          "target_object": "cart_badge_count",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd02_btn",
+          "target_object": "inventory_button_label_bolt_t_shirt",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd02_keep",
+          "target_object": "inventory_button_label_bike_light",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "integration",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

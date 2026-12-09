@@ -1,0 +1,76 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "SD-01",
+  "decisions": 3,
+  "decision_attempts": 3,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 1.0406,
+  "before": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-9",
+      "value": "/"
+    }
+  },
+  "after": {
+    "inventory_list": {
+      "present": true,
+      "source_id": "n-48",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:inventory",
+        "complete": true,
+        "observation_id": "obs-b5514724b49242329cbde57ca4b59730"
+      },
+      "source_observation_id": "obs-b5514724b49242329cbde57ca4b59730"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-51",
+      "value": "/inventory.html"
+    },
+    "inventory_button_label_bike_light": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_bolt_t_shirt": {
+      "present": true,
+      "source_id": "n-27",
+      "value": "Add to cart"
+    },
+    "inventory_button_label_onesie": {
+      "present": true,
+      "source_id": "n-37",
+      "value": "Add to cart"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "sign-in",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "sd01_path",
+          "target_object": "page_path",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd01_list",
+          "target_object": "inventory_list",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

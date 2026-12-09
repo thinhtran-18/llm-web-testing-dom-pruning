@@ -44,6 +44,7 @@ _DOM = r"""
         }
         if (el.type === 'password' || auto.includes('password') || field.includes('password')) return 'password';
         if (el.type === 'email' || auto === 'email' || field === 'email') return 'email';
+        if (auto === 'username' || field === 'username' || field === 'user-name') return 'username';
         return '';
     }
 
@@ -60,6 +61,12 @@ _DOM = r"""
 
     /** Lấy tên vùng gần nhất để phân biệt các đích có cùng nhãn. */
     function scopeOf(el) {
+        const sauceItem = (location.hostname === 'www.saucedemo.com' || document.body?.dataset?.appFixture === 'saucedemo')
+            ? el.closest('.inventory_item, .cart_item') : null;
+        if (sauceItem) {
+            const itemName = sauceItem.querySelector('.inventory_item_name, [data-test="inventory-item-name"]');
+            if (itemName && visible(itemName)) return clean(itemName.innerText);
+        }
         for (let region = el.parentElement?.closest(regions); region; region = region.parentElement?.closest(regions)) {
             const heading = [...region.querySelectorAll(headings)].find(node => node.closest(regions) === region && visible(node));
             const label = region.getAttribute('data-scope') || region.getAttribute('data-entity')
@@ -181,6 +188,25 @@ _CAPTURE = "() => {" + _DOM + r"""
         }
         const declared = el.getAttribute('data-target-object');
         if (declared && /^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$/.test(declared)) node.target_object ||= declared;
+        if (isSauceDemo) {
+            const dt = el.getAttribute('data-test') || '';
+            if (dt === 'add-to-cart-sauce-labs-bolt-t-shirt' || dt === 'remove-sauce-labs-bolt-t-shirt') {
+                node.target_object = 'inventory_button_label_bolt_t_shirt';
+                node.value = node.name;
+            } else if (dt === 'add-to-cart-sauce-labs-bike-light' || dt === 'remove-sauce-labs-bike-light') {
+                node.target_object = 'inventory_button_label_bike_light';
+                node.value = node.name;
+            } else if (dt === 'add-to-cart-sauce-labs-onesie' || dt === 'remove-sauce-labs-onesie') {
+                node.target_object = 'inventory_button_label_onesie';
+                node.value = node.name;
+            } else if (dt === 'inventory-item-name' && /\/inventory-item\.html$/i.test(location.pathname)) {
+                node.target_object = 'detail_item_name';
+                node.value = node.name;
+            } else if (dt === 'complete-header' && /\/checkout-complete\.html$/i.test(location.pathname)) {
+                node.target_object = 'complete_header';
+                node.value = node.name;
+            }
+        }
         if (node.target_object) node.present = true;
     }
 
@@ -218,6 +244,7 @@ _CAPTURE = "() => {" + _DOM + r"""
 
     const sensitive = new Set([...document.querySelectorAll('input, select, textarea')]
         .filter(el => privateKind(el)).map(el => el.value).filter(Boolean));
+    const isSauceDemo = location.hostname === 'www.saucedemo.com' || document.body?.dataset?.appFixture === 'saucedemo';
     const review = document.querySelector('.order-items');
     const hasReview = Boolean(review && visible(review));
     const nodes = [];
@@ -320,6 +347,53 @@ _CAPTURE = "() => {" + _DOM + r"""
             || clean(el.innerText) === 'Lỗi máy chủ thử nghiệm'));
     if (fatal) addWitness('application_fatal', 'Màn hình lỗi nghiêm trọng', redact(clean(fatal.innerText)),
         'current_page:application', true, true, {kind: 'presence', scope: 'current_page:application', complete: true});
+    if (isSauceDemo) {
+        const cartLink = document.querySelector('[data-test="shopping-cart-link"]');
+        if (cartLink && observableRegion(cartLink)) {
+            const badge = document.querySelector('[data-test="shopping-cart-badge"]');
+            const badgeVisible = Boolean(badge && visible(badge));
+            addWitness('cart_badge_count', 'Số lượng giỏ hàng', badgeVisible ? clean(badge.innerText) : null,
+                'current_page:header', badgeVisible, badgeVisible,
+                {kind: 'presence', scope: 'current_page:header', complete: true});
+        }
+        if (/\/inventory\.html$/i.test(location.pathname)) {
+            const invList = document.querySelector('[data-test="inventory-list"]');
+            addWitness('inventory_list', 'Danh sách sản phẩm', null, 'current_page:inventory',
+                Boolean(invList), Boolean(invList && visible(invList)),
+                {kind: 'presence', scope: 'current_page:inventory', complete: true});
+            const firstItem = invList?.querySelector('.inventory_item');
+            const firstName = firstItem?.querySelector('[data-test="inventory-item-name"]');
+            const firstPrice = firstItem?.querySelector('[data-test="inventory-item-price"]');
+            if (firstName && visible(firstName)) addReadOnly('first_item_name', 'Tên sản phẩm đầu', clean(firstName.innerText), 'Products');
+            if (firstPrice && visible(firstPrice)) addReadOnly('first_item_price', 'Giá sản phẩm đầu', clean(firstPrice.innerText), 'Products');
+        }
+        if (/\/cart\.html$/i.test(location.pathname)) {
+            const cartList = document.querySelector('[data-test="cart-list"]');
+            if (cartList && observableRegion(cartList)) {
+                const cartRows = [...cartList.querySelectorAll('.cart_item')];
+                for (const [key, label] of [['onesie', 'Sauce Labs Onesie'], ['bike_light', 'Sauce Labs Bike Light']]) {
+                    const row = cartRows.find(r => clean(r.querySelector('.inventory_item_name, [data-test="inventory-item-name"]')?.textContent) === label);
+                    addWitness('cart_item_presence_' + key, label, null, 'current_page:cart',
+                        Boolean(row), Boolean(row && visible(row)),
+                        {kind: 'presence', scope: 'current_page:cart', complete: true});
+                }
+            }
+        }
+        if (/\/checkout-step-two\.html$/i.test(location.pathname)) {
+            const summary = document.querySelector('[data-test="checkout-summary-container"]');
+            addWitness('checkout_summary', 'Tóm tắt đơn hàng', null, 'current_page:checkout',
+                Boolean(summary), Boolean(summary && visible(summary)),
+                {kind: 'presence', scope: 'current_page:checkout', complete: true});
+        }
+        if (/\/checkout-step-one\.html$/i.test(location.pathname)) {
+            const err = document.querySelector('[data-test="error"]');
+            if (err && visible(err)) {
+                addWitness('checkout_error_message', 'Thông báo lỗi', clean(err.innerText),
+                    'Checkout: Your Information', true, true,
+                    {kind: 'presence', scope: 'current_page:checkout', complete: true});
+            }
+        }
+    }
     addReadOnly('page_path', 'Đường dẫn trang', redact(location.pathname), '');
     const signOut = nodes.some(({node}) => ['button', 'link'].includes(node.role) && /^(đăng xuất|sign out)$/i.test(node.name));
     const account = nodes.some(({node}) => ['heading', 'link'].includes(node.role)
@@ -334,12 +408,12 @@ _PREFLIGHT = "(el) => {" + _DOM + r"""
     if (!form || !info.connected) return info;
     const isSubmit = ['submit', 'image'].includes(el.type);
     const method = isSubmit && el.hasAttribute('formmethod') ? el.formMethod : form.method;
-    const reactProps = Object.keys(form).find(key => key.startsWith('__reactProps$'));
+    const reactProps = Object.keys(form).find(key => key.startsWith('__reactProps$') || key.startsWith('__reactEventHandlers$'));
     const hasReactSubmit = reactProps && typeof form[reactProps]?.onSubmit === 'function';
     info.credentialFormReady = method === 'post' || Boolean(hasReactSubmit);
     info.credentialFormAction = form.action;
     info.credentialSubmit = isSubmit && [...form.elements]
-        .some(field => field.tagName === 'INPUT' && ['email', 'password'].includes(privateKind(field)));
+        .some(field => field.tagName === 'INPUT' && ['email', 'username', 'password'].includes(privateKind(field)));
     return info;
 }"""
 

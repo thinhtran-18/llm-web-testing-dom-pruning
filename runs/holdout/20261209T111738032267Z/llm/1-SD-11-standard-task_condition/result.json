@@ -1,0 +1,62 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "SD-11",
+  "decisions": 3,
+  "decision_attempts": 3,
+  "generate_calls": 3,
+  "count_calls": 4,
+  "elapsed_s": 4.7783,
+  "before": {
+    "page_path": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "/checkout-step-one.html"
+    }
+  },
+  "after": {
+    "checkout_error_message": {
+      "present": true,
+      "source_id": "n-18",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:checkout",
+        "complete": true,
+        "observation_id": "obs-04c4f1906ce84824bf5691e17c268059"
+      },
+      "source_observation_id": "obs-04c4f1906ce84824bf5691e17c268059",
+      "value": "Error: Postal Code is required"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-19",
+      "value": "/checkout-step-one.html"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "continue-missing-zip",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "sd11_error",
+          "target_object": "checkout_error_message",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd11_path",
+          "target_object": "page_path",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "task_condition",
+  "candidate_pruner": true,
+  "model": "gemini-3.5-flash-lite",
+  "resolved_model": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,88 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "SD-11",
+  "decisions": 3,
+  "decision_attempts": 3,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 1.0529,
+  "before": {
+    "cart_badge_count": {
+      "present": true,
+      "source_id": "n-21",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-6e05facdfad049d99cb86d520e1dec3f"
+      },
+      "source_observation_id": "obs-6e05facdfad049d99cb86d520e1dec3f",
+      "value": "1"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-22",
+      "value": "/checkout-step-one.html"
+    }
+  },
+  "after": {
+    "cart_badge_count": {
+      "present": true,
+      "source_id": "n-17",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:header",
+        "complete": true,
+        "observation_id": "obs-45eda63a89fa4b3e934c7c6a332336c4"
+      },
+      "source_observation_id": "obs-45eda63a89fa4b3e934c7c6a332336c4",
+      "value": "1"
+    },
+    "checkout_error_message": {
+      "present": true,
+      "source_id": "n-18",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:checkout",
+        "complete": true,
+        "observation_id": "obs-45eda63a89fa4b3e934c7c6a332336c4"
+      },
+      "source_observation_id": "obs-45eda63a89fa4b3e934c7c6a332336c4",
+      "value": "Error: Postal Code is required"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-19",
+      "value": "/checkout-step-one.html"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "continue-missing-zip",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "sd11_error",
+          "target_object": "checkout_error_message",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "sd11_path",
+          "target_object": "page_path",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "integration",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}
