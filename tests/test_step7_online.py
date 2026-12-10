@@ -16,6 +16,7 @@ class Step7OnlineTests(unittest.TestCase):
     origin = 'https://aura-mart-seven.vercel.app'
 
     def test_rejects_implicit_or_unsupported_online_scenario_before_setup(self):
+        """Từ chối kịch bản online không tường minh hoặc không được hỗ trợ trước khi thiết lập phiên."""
         for origin, options in (
             (self.origin, []),
             (self.origin, ['--storage-state', 'private.json']),
@@ -31,6 +32,7 @@ class Step7OnlineTests(unittest.TestCase):
                 self.assertEqual(error.exception.code, 2)
 
     def test_online_verification_uses_private_state_without_loading_gemini(self):
+        """Xác nhận chế độ xác minh dùng trạng thái riêng và không cần tải cấu hình Gemini."""
         for case_id, status, acted, exit_code in (
             ('GH-02', 200, True, 0), ('GH-02', 401, False, 1),
             ('GH-06', 200, True, 0), ('TK-03', 200, True, 0),
@@ -116,6 +118,7 @@ class Step7OnlineTests(unittest.TestCase):
                     self.assertNotIn(state_file.name, artifact.read_text('utf-8'))
 
     def test_online_browser_route_blocks_non_cart_writes_and_external_navigation(self):
+        """Kiểm tra quy tắc route từ chối điều hướng ngoài origin và ghi ngoài API giỏ hàng."""
         for method, destination, navigation, allowed in (
             ('GET', self.origin + '/vi/cart', True, True),
             ('PUT', self.origin + '/api/cart?locale=vi', False, True),

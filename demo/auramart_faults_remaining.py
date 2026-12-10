@@ -16,6 +16,7 @@ FAULTS = [f"L-{number:02d}" for number in range(6, 16)]
 
 
 def reset_cart(context, origin, samsung=1, iphone=1):
+    """Ghi hai sản phẩm thử với số lượng đã chỉ định vào giỏ cục bộ."""
     items = [{"sku": SAMSUNG, "quantity": samsung}, {"sku": IPHONE, "quantity": iphone}]
     response = context.request.put(origin + "/api/cart?locale=vi", headers={"Origin": origin}, data={"items": items})
     if not response.ok:
@@ -23,21 +24,25 @@ def reset_cart(context, origin, samsung=1, iphone=1):
 
 
 def open_cart(page, origin):
+    """Mở giỏ và chờ đủ hai dòng sản phẩm thử trước khi quan sát."""
     page.goto(origin + "/vi/cart", wait_until="domcontentloaded")
     page.get_by_role("link", name=SAMSUNG_NAME, exact=True).wait_for(timeout=20000)
     page.get_by_role("link", name=IPHONE_NAME, exact=True).wait_for(timeout=20000)
 
 
 def amount(text):
+    """Đọc số tiền nguyên từ chuỗi hiển thị có dấu phân cách hoặc ký hiệu tiền."""
     return int("".join(c for c in text if c.isdigit()))
 
 
 def checkout_review(page, origin, fault=None):
+    """Điền địa chỉ thử và chờ màn hình xem lại hoặc đích sai của ca L-11."""
     page.goto(origin + "/vi/checkout", wait_until="domcontentloaded")
     page.locator('[autocomplete="shipping name"]').fill("Khach thu nghiem")
     page.locator('[autocomplete="shipping tel"]').fill("0901234567")
     page.locator('[autocomplete="shipping street-address"]').fill("12 Duong thu nghiem Ha Noi")
     page.get_by_role("button", name="Kiểm tra đơn hàng", exact=True).wait_for(state="visible", timeout=20000)
+    # Ca L-11 chủ động thay đổi điểm đến trong fixture cục bộ.
     if fault == "L-11":
         page.locator("form").filter(has=page.locator('[autocomplete="shipping name"]')).evaluate("""form => form.addEventListener('submit', event => {
             event.preventDefault(); event.stopImmediatePropagation(); location.assign('/vi/cart');
@@ -50,6 +55,7 @@ def checkout_review(page, origin, fault=None):
 
 
 def run_variant(page, context, origin, fault, inject):
+    """Chạy thao tác nghiệp vụ và thu các tín hiệu cần xác minh cho một biến thể."""
     if fault == "L-09":
         login_file = Path(os.environ.get("TEMP", ".")) / "auramart-research-login.json"
         credentials = json.loads(login_file.read_text(encoding="utf-8"))
@@ -123,6 +129,7 @@ def run_variant(page, context, origin, fault, inject):
         page.locator(".product-card").first.wait_for(timeout=20000)
         if inject:
             def unfiltered(route):
+                """Cung cấp dữ liệu đối chứng không áp bộ lọc cho biến thể danh mục."""
                 response = context.request.get(origin + "/api/catalog?locale=vi")
                 if not response.ok:
                     raise RuntimeError("Không tải được danh sách gốc")
@@ -181,6 +188,7 @@ def run_variant(page, context, origin, fault, inject):
             }""")
         if inject and fault == "L-13":
             def fail_order(route):
+                """Mô phỏng phản hồi đặt hàng thất bại trong ca kiểm thử cục bộ."""
                 route.fulfill(status=500, content_type="application/json", body='{"error":"RESEARCH_FATAL"}')
                 page.evaluate("""() => {
                     document.open();
@@ -253,6 +261,7 @@ def run_variant(page, context, origin, fault, inject):
 
 
 def main():
+    """Chạy từng biến thể cục bộ và ghi bằng chứng cho hai lượt chuẩn bao quanh."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", default="http://127.0.0.1:3338")
     parser.add_argument("--storage-state", required=True)

@@ -14,6 +14,7 @@ KEY_FILE = ROOT / '.local' / 'gemini-key.dpapi'
 
 
 def main():
+    """Kiểm tra khả năng giải mã DPAPI trước khi thay tệp khóa cục bộ."""
     if os.name != 'nt':
         print('Lệnh này cần Windows; trên hệ điều hành khác dùng biến môi trường GEMINI_API_KEY.')
         return 1

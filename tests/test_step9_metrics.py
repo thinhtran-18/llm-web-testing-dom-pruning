@@ -25,6 +25,7 @@ class MetricTests(unittest.TestCase):
         self.assertEqual(result['counts']['TN_PASS'], 6)
         self.assertEqual(result['counts']['U_clean'], 3)
         self.assertEqual(result['metrics']['FPR_all_valid_normals']['value'], .1)
+        # FPR theo lượt có kết luận loại ba lượt INCONCLUSIVE khỏi mẫu số 10.
         self.assertEqual(result['metrics']['FPR_decided']['denominator'], 7)
         self.assertEqual(result['metrics']['conclusion_rate']['value'], .7)
 

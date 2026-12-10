@@ -1,4 +1,4 @@
-"""DOM Extractor: Extracts structured observable nodes and snapshots from Playwright pages."""
+"""Thu các phần tử quan sát được từ Playwright và gắn định danh nghiệp vụ khi có ánh xạ."""
 
 import time
 from uuid import uuid4
@@ -204,13 +204,14 @@ JS_EXTRACTOR_SCRIPT = """
 
 
 class DOMExtractor:
-    """Extracts structured DOM nodes and snapshots from Playwright pages or HTML."""
+    """Chuyển dữ liệu JavaScript của trang thành DOMSnapshot."""
 
     def __init__(self, target_mapper: Optional[TargetObjectMapper] = None):
+        """Nhận ánh xạ đích của bên gọi hoặc dùng cấu hình mặc định."""
         self.target_mapper = target_mapper or TargetObjectMapper()
 
     def extract_from_page(self, page, observation_id: Optional[str] = None) -> DOMSnapshot:
-        """Extract observable snapshot from a live Playwright page."""
+        """Đọc URL, tiêu đề và các nút quan sát tại một lần chụp trang."""
         obs_id = observation_id or f"obs-{uuid4().hex}"
         url = page.url
         title = page.title()
@@ -224,7 +225,7 @@ class DOMExtractor:
             el_id = attrs.get("id")
             selector = item.get("selector", "")
 
-            # 1. Match by data-testid
+            # Ưu tiên data-testid, sau đó thử selector và ID làm phương án dự phòng.
             target_obj = None
             if testid:
                 if testid in self.target_mapper._map:
@@ -232,11 +233,9 @@ class DOMExtractor:
                 else:
                     target_obj = self.target_mapper.find_target_object_by_selector(f'[data-testid="{testid}"]')
 
-            # 2. Match by selector
             if not target_obj:
                 target_obj = self.target_mapper.find_target_object_by_selector(selector)
 
-            # 3. Match by ID
             if not target_obj and el_id:
                 target_obj = self.target_mapper.find_target_object_by_selector(f"#{el_id}")
 

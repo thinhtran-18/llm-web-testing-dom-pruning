@@ -41,6 +41,7 @@ LIVE_CASES = ("GH-02", "GH-06", "TK-03", "TT-03")
 
 
 def _snapshot_sha256(snapshot: dict) -> str:
+    """Băm JSON theo thứ tự khóa ổn định để đối chiếu snapshot giữa các đợt đo."""
     payload = json.dumps(snapshot, ensure_ascii=False, sort_keys=True).encode("utf-8")
     return hashlib.sha256(payload).hexdigest()
 
@@ -209,6 +210,7 @@ def evaluate_bundle_four_modes(
             count_calls = 0
 
             def _wrapped_counter(text: str, *, remaining_s: float | None = None):
+                """Ghi số lần gọi bộ đếm mô hình cho chế độ và ngân sách đang đo."""
                 nonlocal count_calls
                 count_calls += 1
                 return counter(text, remaining_s=remaining_s)
@@ -476,6 +478,7 @@ def archive_snapshot_bundles(bundles: list[dict], out_dir: Path, secrets: tuple[
 
 
 def main(argv=None) -> int:
+    """Chọn nguồn snapshot, thiết lập bộ đếm và xuất kết quả đối chứng bốn chế độ."""
     parser = argparse.ArgumentParser(description=__doc__)
     source_group = parser.add_mutually_exclusive_group(required=True)
     source_group.add_argument("--snapshot-dir", type=Path, help="Thư mục chứa snapshot JSON hoặc runs/step7/<ts>/verification.")

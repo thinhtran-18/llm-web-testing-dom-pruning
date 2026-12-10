@@ -39,6 +39,7 @@ def validate_action(action: dict, observation: dict) -> dict:
         raise CommandError('invalid_action')
     if action['observation_id'] != observation['observation_id']:
         raise CommandError('stale_observation')
+    # Kể cả ID hợp lệ theo schema vẫn có thể trùng trong một snapshot.
     nodes = [n for n in observation['nodes'] if n['target_id'] == action['target_id']]
     if len(nodes) != 1:
         raise CommandError('ambiguous_or_missing_target')

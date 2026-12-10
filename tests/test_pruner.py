@@ -1,4 +1,4 @@
-"""Tests for DOMPruner across all 4 modes, token budget, and Minimal Evidence constraint."""
+"""So sánh bốn chế độ cắt tỉa DOM, ngân sách token và ràng buộc bằng chứng tối thiểu."""
 
 import json
 from pathlib import Path
@@ -15,6 +15,7 @@ from webtest.pruning import DOMPruner, DOMTokenizer
 class TestDOMPruner(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        """Thu một snapshot demo và nạp bước chuẩn dùng chung cho các phép so sánh."""
         cls.demo_url = (ROOT / "demo" / "store.html").resolve().as_uri()
         cls.controller = BrowserController(headless=True)
         cls.controller.start()
@@ -28,9 +29,11 @@ class TestDOMPruner(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        """Đóng Chromium dùng chung cho các ca kiểm tra cắt tỉa."""
         cls.controller.close()
 
     def test_mode_full(self):
+        """Xác nhận chế độ full giữ trọn snapshot, kèm lý do giữ cho từng nút."""
         result = self.pruner.prune(self.snapshot, mode="full")
         self.assertEqual(result.mode, "full")
         self.assertEqual(len(result.nodes), len(self.snapshot.nodes))
@@ -40,6 +43,7 @@ class TestDOMPruner(unittest.TestCase):
         self.assertFalse(result.budget_exceeded)
 
     def test_mode_tag_filter(self):
+        """Xác nhận tag_filter thu nhỏ snapshot theo nhóm thẻ tương tác và tiêu đề."""
         result = self.pruner.prune(self.snapshot, mode="tag_filter")
         self.assertEqual(result.mode, "tag_filter")
         self.assertLess(len(result.nodes), len(self.snapshot.nodes))
@@ -135,6 +139,7 @@ class TestDOMPruner(unittest.TestCase):
         self.assertIn("cart_item_quantity_A", res_b.pruned_dom_targets)
 
     def test_text_serialization_and_reasons_mapping(self):
+        """Đối chiếu biểu diễn văn bản và lý do giữ của từng nút sau lọc."""
         result = self.pruner.prune(
             self.snapshot,
             mode="task_condition",

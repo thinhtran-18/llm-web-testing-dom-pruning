@@ -1,4 +1,7 @@
-"""Chỉ số bước 9 với nhãn chuẩn, chưa kết luận và mẫu số được tách rõ."""
+"""Chỉ số bước 9 với nhãn chuẩn, chưa kết luận và mẫu số được tách rõ.
+
+Chỉ đưa lượt có nhãn ứng dụng hợp lệ vào ma trận; vẫn đếm lượt chưa xác minh trong tổng số.
+"""
 
 from collections import Counter
 import math
@@ -91,7 +94,7 @@ def summarize_records(records: list[dict]) -> dict:
     fn_errors = sum(r['verdict'] in {'AGENT_ERROR', 'INFRA_ERROR'} for r in faulty)
     correct_type = sum(r['verdict'] == r['application_label'] for r in faulty)
     assigned_faults = [r for r in rows if r['intended_label'] in FAULTS]
-    # Chỉ số kịch bản dùng cùng tập ở tử và mẫu, kể cả phát hiện lỗi ngoài dự kiến.
+    # Chỉ số kịch bản chỉ xét lượt được giao biến thể lỗi ở cả tử số và mẫu số.
     assigned_detected = sum(r['application_label'] in FAULTS and r['verdict'] in FAULTS for r in assigned_faults)
     conclusions = sum(r['verdict'] in LABELS for r in rows)
     counts = {'attempts': len(rows), 'labeled': len(known), 'known_clean': len(clean),

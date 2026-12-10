@@ -54,6 +54,7 @@ def scripted_saucedemo_agent(case_id: str) -> ScriptedAgent:
         decisions = [choose_action('button', 'Remove', scope='Sauce Labs Onesie')]
     elif case_id == 'SD-06':
         def choose_backpack(observation, context):
+            """Tìm ứng viên thao tác Backpack từ DOM quan sát cho ca SD-06."""
             nodes = [
                 n for n in observation['nodes']
                 if n.get('role') in {'link', 'button'}
@@ -263,6 +264,7 @@ def write_holdout_report(out: Path, rows: list[dict], metrics: dict, coverage_su
         r = summary['resources']
         cov = coverage_summary.get(key, {})
         def pct(ratio):
+            """Định dạng tỷ lệ Bước 9; hiển thị N/A nếu không biết mẫu số."""
             val = ratio.get('value') if isinstance(ratio, dict) else ratio
             return f"{val * 100:.1f}%" if isinstance(val, (int, float)) else 'N/A'
         cov_str = f"{cov.get('num', 0)}/{cov.get('den', 0)} ({pct(cov.get('val'))})" if cov.get('den') else 'N/A'
@@ -302,6 +304,7 @@ def write_holdout_report(out: Path, rows: list[dict], metrics: dict, coverage_su
 
 
 def main(argv=None):
+    """Chạy nhóm xác minh, scripted và LLM theo cấu hình khóa rồi xuất kết quả holdout."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--agent', choices=['scripted', 'llm', 'both'], default='both')
     parser.add_argument('--repetitions', type=int, default=2)
@@ -429,6 +432,7 @@ def main(argv=None):
                         except Exception as error:
                             if result is None:
                                 result = {'case_id': case_id, 'verdict': 'INCONCLUSIVE', 'reason': 'setup_or_audit_error', 'error_type': type(error).__name__}
+                                # Giữ kết quả runtime riêng với nhãn và kết quả hậu kiểm.
                                 logger.save_result(result)
                             save(directory / 'failure.json', redact({'error': str(error), 'type': type(error).__name__}, secrets))
                         finally:

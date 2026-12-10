@@ -1,4 +1,4 @@
-"""DOM Pruning package."""
+"""Giao diện lọc DOM và mô hình kết quả có kiểm soát ngân sách."""
 
 from .models import PrunedDOMResult, PrunedNode
 from .pruner import DOMPruner

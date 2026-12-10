@@ -1,6 +1,7 @@
 """Đọc toàn bộ log bước 7, xuất bảng số liệu và báo cáo dễ đọc."""
 
 import argparse
+from collections import Counter
 import csv
 import hashlib
 import html
@@ -79,10 +80,14 @@ def main():
                'supplemental_verification': str(supplemental) if supplemental else None,
                'measurement_source_sha256': hashlib.sha256((Path(__file__).parent / 'src/webtest/runner/measurement.py').read_bytes()).hexdigest(),
                'report_source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    # Đếm một lượt và vẫn xuất số 0 cho tổ hợp vắng mặt để giữ cấu trúc báo cáo cũ.
+    replay_counts = Counter((r['budget'], r['mode'], r['status']) for r in replay)
+    replay_statuses = sorted({r['status'] for r in replay})
     for budget in sorted({r['budget'] for r in replay}):
         summary['replay_statuses'][str(budget)] = {
-            mode: {status: sum(r['budget'] == budget and r['mode'] == mode and r['status'] == status for r in replay)
-                   for status in sorted({r['status'] for r in replay})} for mode in metrics}
+            mode: {status: replay_counts[budget, mode, status] for status in replay_statuses}
+            for mode in metrics
+        }
     (root / 'analysis.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding='utf-8')
     fields = list(dict.fromkeys(k for row in rows for k in row if k not in {'before', 'after', 'steps', 'fault'}))
     with (root / 'results.csv').open('w', encoding='utf-8-sig', newline='') as stream:

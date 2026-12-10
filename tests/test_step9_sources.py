@@ -10,6 +10,7 @@ class SourceTests(unittest.TestCase):
     """Giữ nguồn nguyên vẹn và liên kết A/B đúng phiên bản."""
 
     def test_source_manifest_is_read_and_validated(self):
+        """Đọc và ghi nhận manifest hợp lệ, từ chối mục có đường dẫn thoát khỏi phạm vi."""
         import json
         with tempfile.TemporaryDirectory() as name:
             path = Path(name) / 'sources.json'
@@ -23,16 +24,19 @@ class SourceTests(unittest.TestCase):
                 read_sources(InputReader(), path)
 
     def test_online_unknown_revision_is_not_a_comparable_pair(self):
+        """Xác nhận hai lượt online chưa xác minh phiên bản không tạo thành cặp có thể đối chiếu nhãn."""
         common = {'cohort': 'online', 'run_id': 'run', 'stage': 'llm', 'case_id': 'GH-06',
                   'variant': 'none', 'repeat': 1, 'application_label': 'PASS',
                   'configuration_signature': 'same', 'revision_controlled': False}
         a = {**common, 'mode': 'task_only', 'attempt_id': 'a'}
         b = {**common, 'mode': 'task_condition', 'attempt_id': 'b'}
+        # Ngay cả hai dòng có cùng chữ ký cấu hình cũng cần xác minh phiên bản ngoài hệ thống.
         pairs, _ = pair_records([a, b])
         self.assertFalse(pairs[0]['label_comparable'])
         self.assertEqual(pairs[0]['reason'], 'deployment_revision_uncontrolled')
 
     def test_unverified_online_runs_cannot_share_aggregate_cohort(self):
+        """Xác nhận hai lượt online thiếu phiên bản không được gộp chung vào một nhóm phân tích."""
         cohorts = {}
         online = {'target_environment': 'online', 'base_url': 'https://aura-mart-seven.vercel.app'}
         check_cohort(cohorts, 'shared', online, 'run1')
@@ -64,6 +68,7 @@ class SourceTests(unittest.TestCase):
             compatible_reference(base, ref)
 
     def test_unknown_online_revision_cannot_validate_external_reference(self):
+        """Xác nhận origin trùng nhau không đủ để kiểm chứng tham chiếu nếu chưa biết phiên bản triển khai."""
         config = {'target_environment': 'online', 'base_url': 'https://aura-mart-seven.vercel.app',
                   'app_source_sha256': None, 'files_sha256': {}}
         with self.assertRaisesRegex(ValueError, 'reference_app_version_unverified'):

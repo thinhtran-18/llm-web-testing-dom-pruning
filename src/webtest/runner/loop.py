@@ -1,4 +1,7 @@
-"""Vòng lặp một quyết định mỗi lượt với ngân sách và bằng chứng cố định."""
+"""Vòng lặp một quyết định mỗi lượt với ngân sách và bằng chứng cố định.
+
+Bằng chứng trước thao tác, hạn của lệnh và hạn của ca có vòng đời riêng.
+"""
 
 from copy import deepcopy
 import time
@@ -185,6 +188,7 @@ def run_case(case: dict, agent, browser, pruner, oracle, config: dict) -> dict:
             if raw.get('signals', {}).get('crash'):
                 return finish({'verdict': 'CRASH', 'reason': 'page_crash'})
             observation = prune(raw, step, case_deadline, 'before')
+            # Ghim mốc trước thao tác để các lần quan sát lại không đổi số gốc.
             before = deepcopy(observation['evidence'])
             before_observation_id = observation['observation_id']
             after = deepcopy(before)
@@ -263,6 +267,7 @@ def run_case(case: dict, agent, browser, pruner, oracle, config: dict) -> dict:
                 primary = is_business_action(case['case_id'], action, chosen, observation)
                 timeout_s = command_timeout_s(case['case_id'], action, chosen, targets.get(action['target_id'], {}))
                 deadline = min(case_deadline, clock() + timeout_s)
+                # Trình duyệt giữ bảng định vị riêng; chỉ bản quan sát công khai vào log.
                 execution = browser.execute(action, targets, deadline)
                 raw = execution.pop('post_snapshot', None)
                 targets = execution.pop('post_targets', {})

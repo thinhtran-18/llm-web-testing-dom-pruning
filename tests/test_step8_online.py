@@ -16,6 +16,7 @@ LOGIN = {'email': 'fixture@example.test', 'password': 'mock-secret'}
 
 class Step8OnlineTests(unittest.TestCase):
     def test_login_requires_both_environment_variables(self):
+        """Xác nhận thông tin đăng nhập chỉ hợp lệ khi đủ cả hai biến môi trường."""
         with patch.dict(os.environ, {'AURAMART_TEST_EMAIL': LOGIN['email']}, clear=True):
             self.assertEqual(run_step8.online_login('TT-03:none'), {})
             with self.assertRaisesRegex(ValueError, '^online_login_credentials_required$'):
@@ -24,6 +25,7 @@ class Step8OnlineTests(unittest.TestCase):
             self.assertEqual(run_step8.online_login('DN-01:none'), LOGIN)
 
     def test_checkout_network_guard_blocks_order_and_payment_paths(self):
+        """Kiểm tra hàng rào lưu lượng của checkout từ chối đường dẫn đặt hàng và thanh toán."""
         for method, path, navigation, blocked in (
             ('GET', '/vi/checkout', True, False),
             ('GET', '/api/cart?locale=vi', False, False),
@@ -43,6 +45,7 @@ class Step8OnlineTests(unittest.TestCase):
                 (route.continue_ if blocked else route.abort).assert_not_called()
 
     def test_password_post_requires_exact_auramart_origin(self):
+        """Xác nhận lệnh gửi mật khẩu chỉ hợp lệ trên đúng origin AuraMart."""
         for url, blocked in ((ORIGIN + '/api/auth/sign-in/email', False),
                              (ORIGIN + '.example.test/api/auth/sign-in/email', True),
                              (ORIGIN + '/api/auth/sign-up/email', True)):
@@ -53,6 +56,7 @@ class Step8OnlineTests(unittest.TestCase):
             (route.abort if blocked else route.continue_).assert_called_once()
 
     def test_login_audit_requires_matching_account_before_optional_export(self):
+        """Xác nhận hậu kiểm không xuất trạng thái nếu tài khoản đăng nhập không khớp."""
         page = Mock(url=ORIGIN + '/vi/account')
         page.get_by_role.return_value.is_visible.return_value = True
         context = Mock()
@@ -78,6 +82,7 @@ class Step8OnlineTests(unittest.TestCase):
             self.assertNotIn(LOGIN['password'], path.read_text(encoding='utf-8'))
 
     def test_checkout_fixture_stops_before_reset_on_shipping_mismatch(self):
+        """Xác nhận fixture checkout dừng trước khi đặt lại giỏ nếu địa chỉ giao hàng không khớp."""
         context, page = Mock(), Mock()
         case = run_step8.load_case(run_step8.ROOT / 'datasets/cases/tt-03-auramart.json')
         config = Mock(ok=True)
@@ -89,6 +94,7 @@ class Step8OnlineTests(unittest.TestCase):
             prepare.assert_not_called()
 
     def test_checkout_fixture_requires_the_dataset_products_and_costs(self):
+        """Đối chiếu sản phẩm và chi phí của fixture checkout với bộ dữ liệu nghiên cứu."""
         context, page = Mock(), Mock()
         case = run_step8.load_case(run_step8.ROOT / 'datasets/cases/tt-03-auramart.json')
         config = {'shippingFee': 30000}

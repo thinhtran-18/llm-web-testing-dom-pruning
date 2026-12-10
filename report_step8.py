@@ -38,6 +38,7 @@ def write_report(directory):
         if stage != 'llm':
             resources['calls_missing_usage'] = None  # Không gọi Gemini nên usage không áp dụng.
         groups[stage + ':' + mode] = {**metrics, 'resources': resources}
+    # Các tệp tổng hợp nằm cạnh log; giữ results.json để có thể phân tích lại.
     (root / 'analysis.json').write_text(json.dumps(groups, ensure_ascii=False, indent=2), encoding='utf-8')
     keys = ['stage', 'case_id', 'variant', 'mode', 'repeat', 'expected_oracle', 'verdict', 'reason',
             'application_observed', 'audit_verified', 'matches_expected', 'elapsed_s', 'total_with_setup_s',

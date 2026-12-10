@@ -1,4 +1,7 @@
-"""Lưu sự kiện đã che bí mật và kết luận gốc cho một lượt chạy."""
+"""Lưu sự kiện đã che bí mật và kết luận gốc cho một lượt chạy.
+
+Sự kiện được nối vào JSONL; kết luận gốc dùng tệp chỉ tạo một lần.
+"""
 
 import json
 from pathlib import Path
@@ -26,5 +29,6 @@ class RunLogger:
     def save_result(self, result: dict) -> None:
         """Lưu kết luận đã che bí mật, báo lỗi nếu kết luận gốc đã có."""
         payload = json.dumps(redact(result, self._secrets), ensure_ascii=False, indent=2)
+        # Chế độ x từ chối ghi đè ngay cả khi hai tiến trình dùng cùng thư mục.
         with self.result_path.open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(payload + "\n")

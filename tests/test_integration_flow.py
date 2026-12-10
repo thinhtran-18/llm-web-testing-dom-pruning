@@ -1,4 +1,4 @@
-"""End-to-End integration test combining BrowserController and DOMPruner."""
+"""Kiểm thử luồng thêm sản phẩm từ snapshot cục bộ qua cắt tỉa đến đối chiếu số lượng."""
 
 import json
 from pathlib import Path
@@ -13,10 +13,11 @@ from webtest.pruning import DOMPruner
 
 
 class TestIntegrationFlow(unittest.TestCase):
-    """Verifies full flow: snapshot -> prune -> action execution -> post-action snapshot -> condition verification."""
+    """Đối chiếu số lượng quan sát được sau khi thao tác bằng đích từ DOM đã lọc."""
 
     @classmethod
     def setUpClass(cls):
+        """Khởi tạo Chromium, bộ cắt tỉa và bước tăng số lượng từ bộ dữ liệu mẫu."""
         cls.demo_url = (ROOT / "demo" / "store.html").resolve().as_uri()
         cls.controller = BrowserController(headless=True)
         cls.controller.start()
@@ -27,13 +28,16 @@ class TestIntegrationFlow(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        """Đóng trình duyệt sau khi kiểm thử tích hợp hoàn tất."""
         cls.controller.close()
 
     def setUp(self):
+        """Tải lại trang mẫu để chuẩn bị một trạng thái giỏ cố định."""
         self.controller.navigate(self.demo_url)
 
     def test_full_cycle_add_to_cart_with_pruning(self):
         # 1. Capture snapshot before action
+        """Theo dõi số lượng từ snapshot đã lọc trước và sau khi thêm sản phẩm."""
         snap_before = self.controller.capture_snapshot("obs-pre")
 
         # 2. Prune DOM using task_condition
@@ -73,7 +77,7 @@ class TestIntegrationFlow(unittest.TestCase):
         # Settle
         self.controller.wait_for_settle(settle_ms=100)
 
-        # 5. Capture snapshot after action
+        # Thu lại và lọc trạng thái sau thao tác để tránh so sánh bằng chứng từ snapshot cũ.
         snap_after = self.controller.capture_snapshot("obs-post")
         pruned_after = self.pruner.prune(
             snap_after,

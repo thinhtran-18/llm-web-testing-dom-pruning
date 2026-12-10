@@ -58,6 +58,7 @@ class BrowserSessionTests(unittest.TestCase):
             session.BrowserSession(self.page, 'DN-01', expected_origin='http://localhost:6321')
 
     def test_https_default_port_equivalence(self):
+        """Xác nhận cổng HTTPS 443 tường minh tương đương cổng mặc định."""
         self.page.route('https://shop.example.test/**', lambda route: route.fulfill(
             content_type='text/html', body='<main>Online</main>'))
         self.page.goto('https://shop.example.test/')

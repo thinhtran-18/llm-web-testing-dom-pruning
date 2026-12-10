@@ -1,4 +1,4 @@
-"""Thực thi lệnh v0.1 trên đích đã được quan sát."""
+"""Kiểm tra và thực thi lệnh v0.1 trong phạm vi trang và ảnh chụp đã được xác nhận."""
 
 import re
 import time
@@ -88,6 +88,7 @@ def execute_action(page, action, target_map, deadline, *, secrets=None, clock=ti
         value = secrets[kind]
         secret_fill = True
 
+    # Kiểm tra lại đúng phần tử ngay trước thao tác vì DOM có thể đổi sau khi chụp.
     handle = entry["handle"]
     remaining = (deadline - clock()) * 1000
     if remaining < 1:
@@ -116,7 +117,9 @@ def execute_action(page, action, target_map, deadline, *, secrets=None, clock=ti
     url_before = page.url
     fingerprint = actual["fingerprint"]
     local_origin = _local_origin(url_before)
+
     def allowed_origin(destination):
+        """Chấp nhận đích cùng origin đã cấu hình hoặc cùng origin cục bộ."""
         if expected_origin is None:
             return local_origin is not None and _local_origin(destination) == local_origin
         try:
@@ -138,6 +141,7 @@ def execute_action(page, action, target_map, deadline, *, secrets=None, clock=ti
         return result("timeout", "deadline_expired")
 
     navigation = operation == "click" and bool(entry["navigation"])
+    # Sau bước này timeout không chứng minh rằng thao tác chưa tác động lên ứng dụng.
     dispatched = True
     try:
         if operation == "fill":

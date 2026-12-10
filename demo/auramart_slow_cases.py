@@ -17,6 +17,7 @@ DELAY_SECONDS = 4
 
 
 def remaining(start, limit):
+    """Tính số mili giây còn lại của thời hạn chung cho các thao tác kế tiếp."""
     milliseconds = int((limit - (time.monotonic() - start)) * 1000)
     if milliseconds <= 0:
         raise TimeoutError(f"Đã vượt thời hạn chung {limit} giây")
@@ -24,6 +25,7 @@ def remaining(start, limit):
 
 
 def write_cart(context, origin, items):
+    """Ghi trạng thái đầu và đối chiếu số lượng trả về trước khi chạy ca chậm."""
     response = context.request.put(origin + "/api/cart?locale=vi", headers={"Origin": origin}, data={"items": items})
     if not response.ok:
         raise RuntimeError(f"Reset giỏ thất bại: HTTP {response.status}")
@@ -34,12 +36,14 @@ def write_cart(context, origin, items):
 
 
 def delayed(route):
+    """Giữ phản hồi đã tải trong thời gian giả lập rồi mới chuyển tiếp."""
     response = route.fetch(timeout=20000)
     time.sleep(DELAY_SECONDS)
     route.fulfill(response=response)
 
 
 def run_case(context, origin, case_id, output):
+    """Đo một ca phản hồi chậm trong giới hạn chung và xác minh trạng thái cuối."""
     page = context.new_page()
     page.set_default_timeout(20000)
     started = 0.0
@@ -53,6 +57,7 @@ def run_case(context, origin, case_id, output):
         button = page.get_by_role("button", name="Thêm vào giỏ", exact=True)
         button.wait_for(state="visible")
         def slow_cart(route):
+            """Chỉ trì hoãn yêu cầu ghi giỏ của ca, giữ nguyên các yêu cầu đọc."""
             if route.request.method == "PUT":
                 delayed(route)
             else:
@@ -80,6 +85,7 @@ def run_case(context, origin, case_id, output):
         search.fill("Samsung")
         search_delayed = False
         def slow_search(route):
+            """Chỉ trì hoãn truy vấn Samsung đầu tiên để đo đúng một lần chờ."""
             nonlocal search_delayed
             if "q=Samsung" in route.request.url and not search_delayed:
                 search_delayed = True
@@ -101,6 +107,7 @@ def run_case(context, origin, case_id, output):
         checkout_review(page, origin)
         button = page.get_by_role("button", name="Đặt hàng", exact=True)
         def slow_order(route):
+            """Ghi bằng chứng trạng thái đang xử lý trong lúc trì hoãn phản hồi đặt hàng."""
             if route.request.method == "POST":
                 response = route.fetch(timeout=20000)
                 page.evaluate("""() => {
@@ -145,6 +152,7 @@ def run_case(context, origin, case_id, output):
 
 
 def main():
+    """Tạo context cho các ca chậm đã chọn và ghi báo cáo xác minh cục bộ."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", default="http://127.0.0.1:3338")
     parser.add_argument("--storage-state", required=True)

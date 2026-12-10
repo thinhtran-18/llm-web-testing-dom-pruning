@@ -1,4 +1,7 @@
-"""Chuẩn hóa ca v0.1 và v0.2, giữ nguyên ngữ nghĩa điều kiện cũ."""
+"""Chuẩn hóa ca v0.1 và v0.2, giữ nguyên ngữ nghĩa điều kiện cũ.
+
+Luôn trả bản sao đã kiểm tra; đầu vào có thể dùng chung cho nhiều lượt.
+"""
 
 from copy import deepcopy
 import json
@@ -43,6 +46,7 @@ def normalize_case(raw: dict) -> dict:
             if identity in seen_conditions:
                 raise CommandError('duplicate_condition')
             seen_conditions.add(identity)
+    # Giữ phiên bản nguồn để phân biệt định dạng lưu trên đĩa và hợp đồng runtime.
     result['source_schema_version'] = raw['schema_version']
     result['schema_version'] = 'runner-0.1'
     return result

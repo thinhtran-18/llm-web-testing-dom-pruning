@@ -1,4 +1,4 @@
-"""Data models for DOM nodes and snapshots."""
+"""Mô hình nút DOM và ảnh chụp dùng chung cho trình duyệt và bộ lọc."""
 
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
@@ -6,7 +6,7 @@ from typing import Any, Dict, List, Optional
 
 @dataclass
 class DOMNode:
-    """Represents an observable element in the DOM tree."""
+    """Biểu diễn một phần tử quan sát được và thông tin định vị của nó."""
     node_id: str
     tag: str
     role: str
@@ -22,6 +22,7 @@ class DOMNode:
     target_object: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:
+        """Biểu diễn nút cùng siêu dữ liệu phục vụ đối soát."""
         return {
             "node_id": self.node_id,
             "tag": self.tag,
@@ -39,7 +40,7 @@ class DOMNode:
         }
 
     def format_line(self) -> str:
-        """Format node for compact serialized representation."""
+        """Tuần tự hóa nút gọn để đo token và ghi kết quả lọc."""
         role_tag = self.role or self.tag
         el_id = self.attributes.get("id")
         testid = self.attributes.get("data-testid")
@@ -62,7 +63,7 @@ class DOMNode:
 
 @dataclass
 class DOMSnapshot:
-    """Snapshot of observable DOM state at a specific observation milestone."""
+    """Biểu diễn tập phần tử DOM quan sát trong một lần chụp cụ thể."""
     observation_id: str
     url: str
     title: str = ""
@@ -70,12 +71,14 @@ class DOMSnapshot:
     nodes: List[DOMNode] = field(default_factory=list)
 
     def get_node_by_id(self, node_id: str) -> Optional[DOMNode]:
+        """Trả nút đầu tiên mang ID trong phạm vi ảnh chụp."""
         for node in self.nodes:
             if node.node_id == node_id:
                 return node
         return None
 
     def get_node_by_selector(self, selector: str) -> Optional[DOMNode]:
+        """Trả nút đầu tiên có CSS selector khớp chính xác."""
         for node in self.nodes:
             if node.selector == selector:
                 return node
@@ -89,7 +92,7 @@ class DOMSnapshot:
         entity: Optional[str] = None,
         is_interactive: Optional[bool] = None,
     ) -> List[DOMNode]:
-        """Find matching nodes with optional filters."""
+        """Lọc theo các thuộc tính được truyền và giữ thứ tự xuất hiện trong DOM."""
         results = []
         for node in self.nodes:
             if role and node.role != role:
@@ -112,6 +115,7 @@ class DOMSnapshot:
         return results
 
     def to_dict(self) -> Dict[str, Any]:
+        """Tuần tự hóa ảnh chụp cùng mã quan sát, vị trí trang và các nút."""
         return {
             "observation_id": self.observation_id,
             "url": self.url,

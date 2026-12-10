@@ -256,6 +256,7 @@ class BrowserSession:
         if execution["status"] != "ok" or self._signals["crash"]:
             return finish(execution)
 
+        # Tính cửa sổ ổn định chỉ sau khi hiệu ứng nghiệp vụ dự kiến xuất hiện.
         last = None
         since = None
         while self._remaining_ms(deadline) >= 1 and not self._signals["crash"]:

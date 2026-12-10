@@ -30,6 +30,7 @@ class BrowserStep6Tests(unittest.TestCase):
         self.addCleanup(self.page.close)
 
     def test_https_navigation_requires_explicit_trusted_origin(self):
+        """Xác nhận điều hướng HTTPS bị chặn khi chưa khai báo origin tin cậy."""
         self.page.route('https://shop.example.test/**', lambda route: route.fulfill(
             status=200, content_type='text/html', body='<a href="/next">Next</a>'))
         self.page.goto('https://shop.example.test/')
@@ -41,6 +42,7 @@ class BrowserStep6Tests(unittest.TestCase):
         self.assertEqual(self.page.url, 'https://shop.example.test/next')
 
     def test_https_navigation_blocks_another_origin_even_when_configured(self):
+        """Xác nhận origin được phép không cấp quyền điều hướng sang origin khác."""
         self.page.route('https://shop.example.test/**', lambda route: route.fulfill(
             status=200, content_type='text/html', body='<a href="https://other.example.test/">Other</a>'))
         self.page.goto('https://shop.example.test/')

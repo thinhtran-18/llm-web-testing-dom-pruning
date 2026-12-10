@@ -1,4 +1,4 @@
-"""Target Object Mapper: maps logical target object identifiers to selectors and vice versa."""
+"""Ánh xạ định danh đích nghiệp vụ sang CSS selector và tra cứu theo chiều ngược lại."""
 
 from typing import Dict, List, Optional, Tuple
 
@@ -141,16 +141,17 @@ SELECTOR_ALIASES: Dict[str, str] = {
 
 
 class TargetObjectMapper:
-    """Manages mapping between logical target object IDs, entity references, and real CSS selectors."""
+    """Liên kết định danh nghiệp vụ, tham chiếu theo trường và selector hiện hành."""
 
     def __init__(self, mapping: Optional[Dict[str, Dict[str, str]]] = None):
+        """Khởi tạo ánh xạ mặc định rồi chồng cấu hình tùy chỉnh lên trên."""
         self._map = dict(DEFAULT_TARGET_OBJECT_MAP)
         if mapping:
             self._map.update(mapping)
         self._aliases = dict(SELECTOR_ALIASES)
 
     def register(self, target_object: str, selector: str, description: str = "", scope: str = "") -> None:
-        """Register or override a target object mapping."""
+        """Đăng ký hoặc thay ánh xạ và bổ sung bí danh tra ngược theo selector."""
         self._map[target_object] = {
             "selector": selector,
             "description": description,
@@ -159,15 +160,16 @@ class TargetObjectMapper:
         self._aliases[selector] = target_object
 
     def get_selector(self, target_object: str) -> Optional[str]:
-        """Get CSS selector for target object."""
+        """Tra CSS selector theo định danh bằng chứng nghiệp vụ."""
         entry = self._map.get(target_object)
         return entry["selector"] if entry else None
 
     def get_info(self, target_object: str) -> Optional[Dict[str, str]]:
+        """Trả mục ánh xạ gồm selector, mô tả và phạm vi nếu có."""
         return self._map.get(target_object)
 
     def find_target_object_by_selector(self, selector: str) -> Optional[str]:
-        """Reverse lookup: find target_object by selector."""
+        """Ưu tiên bí danh khớp nguyên dạng rồi tìm selector không phân biệt hoa thường."""
         if selector in self._aliases:
             return self._aliases[selector]
 
@@ -181,12 +183,12 @@ class TargetObjectMapper:
         return None
 
     def find_target_object_by_ref(self, scope: str, entity: str, field: str) -> Optional[str]:
-        """Lookup target object using (scope, entity, field) reference from test-case.schema.json."""
+        """Chuyển tham chiếu phạm vi, thực thể và trường của ca kiểm thử thành định danh đích."""
         s_scope = scope.lower()
         s_entity = entity.lower()
         s_field = field.lower()
 
-        # Direct check for cart quantity
+        # Nhận dạng tham chiếu số lượng A/B trước vì hai sản phẩm dùng cấu trúc DOM giống nhau.
         if "giỏ hàng" in s_scope or "cart" in s_scope:
             if "sản phẩm a" in s_entity or "product a" in s_entity or s_entity == "a":
                 if "số lượng" in s_field or "quantity" in s_field:
@@ -204,5 +206,5 @@ class TargetObjectMapper:
         return None
 
     def all_mappings(self) -> Dict[str, Dict[str, str]]:
-        """Return a copy of all mappings."""
+        """Trả bản sao cấp ngoài của bảng ánh xạ."""
         return dict(self._map)

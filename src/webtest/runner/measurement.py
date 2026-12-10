@@ -1,4 +1,7 @@
-"""Tổng hợp kết quả thực nghiệm, giữ rõ lượt lỗi và nhãn chưa xác minh."""
+"""Tổng hợp kết quả thực nghiệm, giữ rõ lượt lỗi và nhãn chưa xác minh.
+
+Báo cáo bước 7 dùng bộ đếm này; bước 9 có quy tắc mẫu số riêng.
+"""
 
 from collections import Counter
 
@@ -7,6 +10,7 @@ FAULTS = {'ONR', 'NLE', 'CRASH'}
 
 def summarize(rows):
     """Tính chỉ số đầu-cuối; lượt chưa kết luận có lỗi thật vẫn là bỏ sót."""
+    # Nhãn chưa xác minh vẫn nằm trong số lượt chạy, ngoài mẫu số đúng/sai.
     scored = [r for r in rows if r.get('label') in FAULTS | {'PASS'}]
     faulty = [r for r in scored if r['label'] in FAULTS]
     clean = [r for r in scored if r['label'] == 'PASS']

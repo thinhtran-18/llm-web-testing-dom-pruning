@@ -24,6 +24,7 @@ HOLDOUT = ROOT / 'datasets/holdout/saucedemo'
 
 class SauceDemoHoldoutTests(unittest.TestCase):
     def test_check_holdout_script_passes_without_label_leak(self):
+        """Chạy trình kiểm tra schema và ranh giới nhãn bằng dữ liệu holdout cục bộ."""
         proc = subprocess.run(
             [sys.executable, '-X', 'utf8', '-I', str(HOLDOUT / 'check_holdout.py'), str(ROOT), str(HOLDOUT)],
             capture_output=True, text=True, encoding='utf-8', check=False,
@@ -35,6 +36,7 @@ class SauceDemoHoldoutTests(unittest.TestCase):
             self.assertTrue(loaded['case_id'].startswith('SD-'))
 
     def test_sd07_select_is_business_action_and_milestones(self):
+        """Đối chiếu thao tác chọn sắp xếp SD-07 và các mốc quan sát trong đặc tả."""
         obs = {'url': 'https://www.saucedemo.com/inventory.html', 'nodes': []}
         select_action = {'action': 'select', 'value': 'lohi'}
         combo = {'role': 'combobox', 'name': 'Name (A to Z)'}
@@ -44,6 +46,7 @@ class SauceDemoHoldoutTests(unittest.TestCase):
         self.assertFalse(milestone_reached('SD-01', {'url': 'https://www.saucedemo.com/'}, True))
 
     def test_saucedemo_snapshot_extracts_evidence_and_absence_proof_offline(self):
+        """Kiểm tra bằng chứng DOM và chứng cứ vắng mặt trên fixture SauceDemo ngoại tuyến."""
         inventory_html = """
         <html><body data-app-fixture="saucedemo">
           <a data-test="shopping-cart-link" href="/cart.html"><span data-test="shopping-cart-badge">1</span></a>

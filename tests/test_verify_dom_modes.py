@@ -15,6 +15,7 @@ from webtest.pruning.tokenizer import DOMTokenizer
 
 
 def _sample_gh06_frames():
+    """Dựng hai snapshot mẫu GH-06 với trạng thái giỏ trước và sau thao tác."""
     before = {
         "observation_id": "obs-gh06-before",
         "url": "https://aura-mart-seven.vercel.app/vi/cart",
@@ -127,6 +128,7 @@ class VerifyDomModesTests(unittest.TestCase):
     """Kiểm chứng logic đọc snapshot, chấm bằng chứng step9-v1, đếm token và xuất báo cáo."""
 
     def test_evaluate_observation_evidence_validates_absence_witness_and_flags_missing(self):
+        """Xác nhận phép đo nhận chứng cứ vắng mặt đủ nguồn và chỉ rõ điều kiện còn thiếu."""
         import verify_dom_modes
 
         case = json.loads((ROOT / "datasets/cases/gh-06-auramart.json").read_text("utf-8"))
@@ -155,6 +157,7 @@ class VerifyDomModesTests(unittest.TestCase):
         self.assertEqual(missing_absence["reason"], "missing_target")
 
     def test_load_snapshot_bundles_handles_single_frame_without_duplicating_after(self):
+        """Xác nhận đầu vào một snapshot không bị nhân đôi thành trạng thái sau."""
         import verify_dom_modes
 
         before, _ = _sample_gh06_frames()
@@ -169,6 +172,7 @@ class VerifyDomModesTests(unittest.TestCase):
             self.assertEqual(bundles[0]["phase"], "before")
 
     def test_load_snapshot_bundles_reads_step7_verification_layout(self):
+        """Đọc cặp snapshot trước–sau từ cấu trúc tệp xác minh bước 7."""
         import verify_dom_modes
 
         frames = _sample_gh06_frames()
@@ -181,10 +185,12 @@ class VerifyDomModesTests(unittest.TestCase):
             self.assertEqual([(b["case_id"], b["phase"]) for b in bundles], [("GH-06", "before"), ("GH-06", "after")])
 
     def test_evaluate_bundle_offline_uses_byte_only_and_separates_regex_metrics(self):
+        """Xác nhận chế độ ngoại tuyến áp trần byte và giữ riêng số đếm regex."""
         import verify_dom_modes
 
         _, after = _sample_gh06_frames()
         bundle = {"case_id": "GH-06", "variant": "none", "phase": "after", "snapshot": after}
+        # Số đếm regex vẫn dùng được khi offline nhưng không thay số token mô hình.
         rows = verify_dom_modes.evaluate_bundle_four_modes(bundle, byte_budget=100000, counter=None)
 
         self.assertEqual([r["mode"] for r in rows], ["full", "tag_filter", "task_only", "task_condition"])
@@ -203,12 +209,14 @@ class VerifyDomModesTests(unittest.TestCase):
         self.assertEqual(row_b["regex_tokens"], DOMTokenizer.count_tokens(serialize_dom(obs_b)))
 
     def test_evaluate_bundle_with_counter_sweeps_three_token_budgets(self):
+        """Đối chiếu số tổ hợp kiểm tra và trạng thái vượt trần khi quét ba mức token."""
         import verify_dom_modes
 
         _, after = _sample_gh06_frames()
         bundle = {"case_id": "GH-06", "variant": "none", "phase": "after", "snapshot": after}
 
         def counter(text, *, remaining_s=None):
+            """Trả số token dựa trên số nút để mô phỏng mức chi phí xác định."""
             data = json.loads(text)
             return 200 + len(data["nodes"]) * 400
 
@@ -225,6 +233,7 @@ class VerifyDomModesTests(unittest.TestCase):
         self.assertEqual(full_1000["retained_nodes"], len(after["nodes"]))
 
     def test_write_dom_modes_report_creates_json_csv_and_markdown(self):
+        """Xác nhận báo cáo đối chứng sinh dữ liệu JSON, bảng CSV và mô tả Markdown."""
         import verify_dom_modes
 
         _, after = _sample_gh06_frames()
@@ -243,6 +252,7 @@ class VerifyDomModesTests(unittest.TestCase):
             self.assertIn("GH-06", md)
 
     def test_cli_snapshot_dir_archives_snapshots_for_offline_repro(self):
+        """Xác nhận CLI lưu lại snapshot đầu vào để có thể tái lập ngoại tuyến."""
         import verify_dom_modes
 
         frames = _sample_gh06_frames()
@@ -263,6 +273,7 @@ class VerifyDomModesTests(unittest.TestCase):
             self.assertEqual(rc2, 0)
 
     def test_generate_docx_has_no_raw_latex_or_backticks(self):
+        """Kiểm tra tài liệu Word đã kết xuất biểu thức và mã thay vì để lại cú pháp thô."""
         from docx import Document
         sys.path.insert(0, str(ROOT / "docs"))
         import generate_huy_stage34_report

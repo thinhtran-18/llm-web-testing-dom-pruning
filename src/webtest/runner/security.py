@@ -1,4 +1,7 @@
-"""Đọc khóa cục bộ và che dữ liệu xác thực trước khi tuần tự hóa."""
+"""Đọc khóa cục bộ và che dữ liệu xác thực trước khi tuần tự hóa.
+
+Lớp ghi log và lớp gửi quan sát dùng chung quy tắc che dữ liệu; chỉ lớp gửi quan sát cần giữ định danh hợp lệ.
+"""
 
 import base64
 import ctypes
@@ -38,6 +41,7 @@ _ASSIGNED_SECRET = re.compile(
 
 def redact(value, secrets=(), *, preserve_references=False):
     """Trả bản sao của dữ liệu với trường nhạy cảm và bí mật đã được che."""
+    # Dữ liệu xác thực có thể xuất hiện ở dạng gốc hoặc đã mã hóa cho URL.
     variants = {
         variant
         for secret in secrets if secret

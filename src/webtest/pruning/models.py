@@ -1,4 +1,4 @@
-"""Data models for DOM pruning results and pruned nodes."""
+"""Mô hình kết quả lọc DOM, lý do giữ nút và chi phí token."""
 
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
@@ -8,47 +8,55 @@ from ..browser.models import DOMNode
 
 @dataclass
 class PrunedNode:
-    """A DOM node retained during pruning, tagged with retention reason and token cost."""
+    """Nút DOM được giữ lại cùng lý do chọn và chi phí token."""
     node: DOMNode
     reason: str  # e.g., 'action_target', 'action_label', 'condition_evidence', 'container_context', 'tag_interactive', 'full_snapshot'
     token_cost: int = 0
 
     @property
     def node_id(self) -> str:
+        """Trả ID của nút trong ảnh chụp."""
         return self.node.node_id
 
     @property
     def role(self) -> str:
+        """Trả vai trò mà bộ thu DOM quan sát được."""
         return self.node.role
 
     @property
     def name(self) -> str:
+        """Trả tên hoặc nhãn định vị của nút."""
         return self.node.name
 
     @property
     def text(self) -> str:
+        """Trả văn bản quan sát được của nút."""
         return self.node.text
 
     @property
     def selector(self) -> str:
+        """Trả CSS selector gốc dùng khi tái định vị."""
         return self.node.selector
 
     @property
     def scope(self) -> Optional[str]:
+        """Trả ngữ cảnh vùng chứa dùng để phân biệt các nhãn trùng."""
         return self.node.scope
 
     @property
     def target_object(self) -> Optional[str]:
+        """Trả tên bằng chứng nghiệp vụ nếu nút đã được ánh xạ."""
         return self.node.target_object
 
     def format_line(self) -> str:
+        """Tuần tự hóa một nút kèm lý do được giữ."""
         base = self.node.format_line()
         return f"{base} [reason={self.reason}]"
 
 
 @dataclass
 class PrunedDOMResult:
-    """Encapsulates the pruned DOM representation, tokens, reasons, and target sets for Oracle."""
+    """Kết quả lọc gồm biểu diễn DOM, ngân sách và tập mã đích để đối soát."""
     observation_id: str
     mode: str
     nodes: List[PrunedNode] = field(default_factory=list)
@@ -60,28 +68,24 @@ class PrunedDOMResult:
 
     @property
     def kept_node_ids(self) -> List[str]:
-        """List of node IDs retained in pruned DOM."""
+        """Trả danh sách ID các nút được giữ theo thứ tự đã xếp hạng."""
         return [p.node.node_id for p in self.nodes]
 
     @property
     def kept_selectors(self) -> List[str]:
-        """List of selectors retained in pruned DOM."""
+        """Trả CSS selector của các nút được giữ."""
         return [p.node.selector for p in self.nodes]
 
     @property
     def reasons(self) -> Dict[str, str]:
-        """Mapping from node_id to retention reason."""
+        """Tra lý do chọn theo mã nút."""
         return {p.node.node_id: p.reason for p in self.nodes}
 
     @property
     def pruned_dom_targets(self) -> List[str]:
-        """List of target identifiers retained in pruned DOM for Test Oracle evaluate_conditions.
-        Contains:
-        1. target_object names (e.g., 'cart_item_quantity_A')
-        2. selectors (e.g., '#cart-item-a .item-qty')
-        3. node_ids (e.g., 'n-21')
-        4. scope/entity descriptions (e.g., 'Giỏ hàng:Sản phẩm A:Số lượng')
-        These identifiers do not themselves establish before/after evidence compatibility.
+        """Gom định danh nghiệp vụ, selector, ID, phạm vi và nhãn để Oracle tra cứu.
+
+        Tập định danh không đủ để xác nhận bằng chứng trước và sau cùng nguồn.
         """
         targets = set()
         for p in self.nodes:
@@ -98,7 +102,7 @@ class PrunedDOMResult:
         return sorted(list(targets))
 
     def to_text(self) -> str:
-        """Compact serialized text representation for LLM prompt."""
+        """Trả văn bản DOM gọn, dùng lại chuỗi đã tính khi có sẵn."""
         if self.serialized_text:
             return self.serialized_text
         lines = [f"# Observation: {self.observation_id}"]
@@ -108,6 +112,7 @@ class PrunedDOMResult:
         return self.serialized_text
 
     def to_dict(self) -> Dict[str, Any]:
+        """Tuần tự hóa kết quả cùng lý do giữ, chuỗi DOM và siêu dữ liệu đo."""
         return {
             "observation_id": self.observation_id,
             "mode": self.mode,

@@ -1,4 +1,4 @@
-"""Browser and DOM extraction package."""
+"""Giao diện thu thập DOM và điều khiển trình duyệt bằng Playwright."""
 
 from .browser_controller import BrowserController
 from .dom_extractor import DOMExtractor

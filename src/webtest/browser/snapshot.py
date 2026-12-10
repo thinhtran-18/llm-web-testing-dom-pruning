@@ -1,4 +1,4 @@
-"""Ghi lại các phần tử đang hiển thị trong trang."""
+"""Ghi DOM quan sát được, chứng cứ theo phạm vi và handle riêng cho đích thao tác."""
 
 from uuid import uuid4
 from weakref import WeakKeyDictionary
@@ -462,6 +462,7 @@ def capture_snapshot(page, *, timeout_ms=None, with_targets=True):
                 raise ValueError("Ngân sách chụp DOM phải lớn hơn 0")
             bundle = page.wait_for_function(script, timeout=timeout_ms)
         if not with_targets:
+            # Dùng nhánh chỉ đọc khi Oracle đang chờ; không chuyển handle qua giao thức.
             try:
                 result = bundle.json_value()
                 url = result['url']
@@ -487,6 +488,7 @@ def capture_snapshot(page, *, timeout_ms=None, with_targets=True):
                     node["proof"]["observation_id"] = observation_id
                     node["source_observation_id"] = observation_id
                 nodes.append(node)
+                # Công khai mã đích; handle và dấu nhận dạng chỉ dùng trong trình thực thi.
                 if entry["handleIndex"] is not None:
                     target_map[target_id] = {
                         "handle": elements[str(entry["handleIndex"])].as_element(),

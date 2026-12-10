@@ -121,6 +121,7 @@ class PrivateTrace:
                 raise TraceError('trace_verification_failed')
         except Exception:
             raise TraceError('trace_encryption_failed') from None
+        # Xóa bản thô chỉ khi bản mã đọc lại từ đĩa đã xác minh thành công.
         self.raw_path.unlink()
         return self.encrypted_path
 

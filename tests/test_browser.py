@@ -1,4 +1,4 @@
-"""Tests for BrowserController and DOMExtractor with Playwright and Chromium."""
+"""Kiểm tra trình điều khiển Chromium, snapshot DOM và thao tác trên trang mẫu cục bộ."""
 
 from pathlib import Path
 import sys
@@ -13,18 +13,22 @@ from webtest.browser import BrowserController
 class TestBrowserController(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        """Khởi động một Chromium không giao diện và xác định URI của trang mẫu cục bộ."""
         cls.demo_url = (ROOT / "demo" / "store.html").resolve().as_uri()
         cls.controller = BrowserController(headless=True)
         cls.controller.start()
 
     @classmethod
     def tearDownClass(cls):
+        """Đóng trình duyệt dùng chung sau khi lớp kiểm thử chạy xong."""
         cls.controller.close()
 
     def setUp(self):
+        """Nạp lại trang mẫu để các lượt kiểm thử không dùng chung trạng thái giỏ."""
         self.controller.navigate(self.demo_url)
 
     def test_dom_snapshot_extraction(self):
+        """Xác nhận snapshot giữ mã quan sát và thu được tiêu đề đúng vai trò."""
         snapshot = self.controller.capture_snapshot("obs-test-01")
         self.assertEqual(snapshot.observation_id, "obs-test-01")
         self.assertGreater(len(snapshot.nodes), 5)
@@ -35,10 +39,7 @@ class TestBrowserController(unittest.TestCase):
         self.assertEqual(title_nodes[0].role, "heading")
 
     def test_scope_disambiguation_buttons_with_same_label(self):
-        """Core Giai đoạn 1 experiment:
-        Disambiguate two buttons that have identical label 'Thêm vào giỏ'
-        located in two distinct scopes (Product A vs Product B).
-        """
+        """Hai nút trùng nhãn phải trỏ tới đúng sản phẩm nhờ scope của từng nút."""
         snapshot = self.controller.capture_snapshot("obs-disambiguation")
 
         # Find all buttons with label 'Thêm vào giỏ'
@@ -69,7 +70,7 @@ class TestBrowserController(unittest.TestCase):
         self.assertNotEqual(btn_a.selector, btn_b.selector)
 
     def test_execute_agent_action_click_and_observe_state_change(self):
-        """Execute click on Product A button and verify quantity increments from 1 to 2."""
+        """Kiểm tra click vào sản phẩm A làm số lượng tăng từ 1 lên 2."""
         snapshot_before = self.controller.capture_snapshot("obs-before-add")
         btn_a = self.controller.locate_node_by_target(
             role="button",

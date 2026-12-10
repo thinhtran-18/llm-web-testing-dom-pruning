@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 
 
 def main():
+    """Tạo và xác nhận một tài khoản thử trên bản AuraMart cục bộ."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", default="http://127.0.0.1:3338")
     parser.add_argument("--mail-dir", type=Path, required=True)
