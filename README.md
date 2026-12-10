@@ -19,11 +19,11 @@ Dự án đã **hoàn tất toàn bộ 4 giai đoạn (GĐ 1–4)** với đầy
 
 - **Kiểm thử tự động:** **292/292 kiểm thử đạt (`OK`)** bao gồm kiểm thử hợp đồng JSON Schema, thu/lọc DOM, Playwright headless, Oracle, khóa GĐ 3 và bộ holdout SauceDemo.
 - **Tập kiểm soát AuraMart (`3,000` token × `2` lần lặp, ngày 09/12/2026):**
-  - **AuraMart cục bộ** (`docs/final-sources-gd4.json`): **89 lượt, 38 cặp A/B** (`0` cặp lẻ) — Nhánh B đạt **Recall `5/5 (100.0%)`**, `F1 = 100.0%`, `FPR = 0.0%`, độ phủ bằng chứng `94.4%`, thời gian `76.56s` so với Nhánh A (`Recall 2/10 = 20.0%`, độ phủ `33.3%`, thời gian `335.09s`, nhanh hơn **4.38×**).
+  - **AuraMart cục bộ** (`docs/final-sources-gd4.json`): **89 lượt, 38 cặp A/B** (33 cặp cùng nhãn đã xác minh, không có cặp lẻ) — Nhánh B đạt **Recall `5/5 (100.0%)`**, `F1 = 100.0%`, `FPR = 0.0%`, độ phủ bằng chứng `94.4%`, thời gian `76.56s` so với Nhánh A (`Recall 2/10 = 20.0%`, độ phủ `33.3%`, thời gian `335.09s`, nhanh hơn **4.38×**).
   - **AuraMart online đối chiếu** (`docs/final-online-sources-gd4.json`): **15 lượt, 5 cặp** (`GH-06:none`, `GH-06:DELETE_NO_EFFECT`, `GH-02:none`, `TK-03:none`, `TT-03:none`) với cơ chế tự làm mới phiên `check_online_session` (`0` lỗi `401`).
-- **Tập Holdout độc lập SauceDemo (`3,000` token × `2` lần lặp, `11` ca / `23` biến thể lỗi thật, `0` lộ nhãn):**
+- **Tập Holdout độc lập SauceDemo (`3,000` token × `2` lần lặp, `11` ca / `23` biến thể gồm 14 chuẩn hoặc đối chứng và 9 có lỗi, `0` ca phát hiện lộ nhãn):**
   - **161 lượt chạy** (`runs/holdout/20261209T111738032267Z/report.md`) — LLM Nhánh B đạt **Recall `15/18 (83.3%)`**, **F1 `90.9%`**, **Precision `100.0%`**, **FPR `0.0%`**, tỷ lệ có kết luận **`87.0%`**, độ phủ bằng chứng **`97.1%`**, thời gian **`290.14s`** so với Nhánh A (`Recall 2/18 = 11.1%`, có kết luận `6.5%`, độ phủ `45.7%`, thời gian `610.07s`, nhanh hơn **2.10×**).
-- **Đối chứng 4 chế độ DOM đa ngưỡng (`1k / 3k / 6k` token):** 96 phép đo thực tế qua `gemini_count_tokens` xác nhận `task_condition` giữ đủ bằng chứng và giảm `36.9%–82.8%` token so với `full`, đồng thời phát hiện bộ đếm regex cục bộ ước lượng cao hơn tokenizer Gemini trung bình `1.622×`.
+- **Đối chứng 4 chế độ DOM đa ngưỡng (`1k / 3k / 6k` token):** 94/96 lượt đo có số token Gemini hợp lệ. Hai snapshot TK-03 trước và sau thao tác ở trần 1.000 token vượt ngân sách cụm bắt buộc. Trên 94 lượt hợp lệ, tỷ số trung bình giữa số đếm regex và số đếm Gemini là `1.622×`. [Bảng đo gốc](runs/dom_modes/20261207T152756312817Z/results.csv).
 
 > **Lưu ý phạm vi:** AuraMart là ứng dụng web thử nghiệm riêng, không nằm trong repository này. Các log sạch phục vụ tái lập đã được lưu sẵn trong `runs/`; file mới phát sinh trong `runs/`, `.local/`, khóa API, cookie và tệp Word bị `.gitignore` bỏ qua để tránh lộ bí mật.
 
@@ -168,6 +168,12 @@ python -m venv .venv
 
 ### 1. Tái lập bảng số liệu khóa từ nhật ký gốc (không gọi Gemini, không mở trình duyệt)
 
+Bản tối ưu của bộ phân tích đã được kiểm tra trên 234 lượt đã lưu (89 cục bộ, 15 đối chiếu online, 130 lịch sử). Các bảng chỉ số, bản ghi và cặp A/B xuất ra giống bản trước. Manifest ghi lại thời điểm chạy, hash nguồn và phiên bản mã phân tích mới.
+
+Với AuraMart cục bộ, recall 2/10 (A) và 5/5 (B) dùng tập lỗi đã xác minh riêng của từng nhánh. Trong 24 cặp LLM của đợt chính, có 5 cặp cùng nhãn lỗi đã xác minh. Trên 5 cặp này, A phát hiện 2 và B phát hiện 5.
+
+Báo cáo SauceDemo giữ nhãn lúc khóa. [Nhãn v2](datasets/holdout/saucedemo/labels.json) đổi SD-08/problem và SD-09/error từ ONR sang NLE sau đối soát. Khi chấm lại cùng lượt, precision và recall phát hiện lỗi giữ nguyên. Tỷ lệ đúng loại trên số TP của LLM B chuyển từ 11/15 lên 13/15. Cột ExactType trong báo cáo khóa dùng mẫu số là toàn bộ lượt lỗi có nhãn, nên khác tỷ lệ đúng loại trên TP.
+
 ```powershell
 # Tập chính AuraMart cục bộ khóa ở trần 3,000 token (89 lượt, 38 cặp A/B)
 .\.venv\Scripts\python.exe -X utf8 run_step9.py --sources docs/final-sources-gd4.json
@@ -178,7 +184,7 @@ python -m venv .venv
 # Tập lịch sử trần 6,000 token (130 lượt, 58 cặp)
 .\.venv\Scripts\python.exe -X utf8 run_step9.py
 
-# Đối chứng 4 chế độ DOM trên snapshot thật của Huy (không gọi API)
+# Kiểm tra lại độ phủ và giới hạn byte trên snapshot đã lưu (không đo lại token Gemini)
 .\.venv\Scripts\python.exe -X utf8 verify_dom_modes.py --snapshot-dir runs/dom_modes/20261207T152756312817Z/snapshots
 ```
 

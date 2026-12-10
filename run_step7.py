@@ -197,7 +197,7 @@ def main(argv=None):
               'byte_limit': 100000, 'dom_token_budget': 6000, 'replay_budgets': [1000, 3000, 6000],
               'max_calls': 8, 'max_decisions': 15, 'case_timeout_s': 100,
               'repetitions': args.repetitions, 'order': 'AB then BA, alternating by scenario',
-              'label_verifier': 'automated direct-state audit by Codex; no human member sign-off',
+              'label_verifier': 'automated direct-state audit; no human member sign-off',
               'trace': 'not recorded in step7; screenshots masked',
               'versions': {'python': platform.python_version(), 'playwright': version('playwright')},
               'target_environment': 'online' if online else 'local', 'base_url': origin,
