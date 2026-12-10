@@ -66,3 +66,27 @@
 - **Đồng ý và xác nhận:** Logic phân loại của `TestOracle`/`oracle_adapter`, quy tắc đánh giá `step9-v1`, và kết quả tái lập số liệu từ bộ dữ liệu `runs/` (`130` attempt, `58` cặp A/B, `source_inputs_unchanged: true`).
 - **Chưa xác nhận:** Phần chạy thực nghiệm đầu-cuối `run_step8.py` trên AuraMart cục bộ (chờ nhận gói runtime `.local/auramart-step6`).
 '@ | Set-Content -Path "docs/bao-cao-xac-nhan-oracle-mai.md" -Encoding UTF8
+
+## Cập nhật xác nhận thực thi Test Oracle trên AuraMart online (06/12/2026)
+
+- **Người thực hiện:** Chu Bách Trúc Mai (trên máy cá nhân Windows, môi trường độc lập).
+- **Môi trường đích:** `https://aura-mart-seven.vercel.app` (`target_environment: online`).
+- **Tài liệu hướng dẫn đối chiếu:** `docs/huong-dan-kiem-thu-auramart-online.md` (nhánh `thinh/hoan-thien-auramart-online`).
+- **Phương thức phiên:** Trích xuất phiên đăng nhập Google cá nhân hợp lệ qua `--from-chrome` vào `.local/auramart-online/storage-state.json` (giữ cục bộ, không đưa lên Git). Ca `DN-01` chưa chạy online do hệ thống web hiện chỉ kích hoạt luồng đăng nhập Google.
+
+### Kết quả chạy kiểm thử chế độ `scripted` (`run_step8.py`)
+
+| Ca kiểm thử | Biến thể | Đáp án chuẩn | `verification` (`integration`) | `scripted` (`task_only` — A) | `scripted` (`task_condition` — B) | Trạng thái Audit |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **GH-06** | `none` | `PASS` | `INCONCLUSIVE` (`setup_or_audit_error`) | `INCONCLUSIVE` (`missing_evidence`) | **`PASS`** (`all_steps_passed`, `0.92s`) | B & A: `True`; verification: `False` (lỗi khởi tạo mạng nhất thời) |
+| **GH-06** | `DELETE_NO_EFFECT` | `ONR` | **`ONR`** (`conditions_mismatch`, `10.17s`) | `INCONCLUSIVE` (`missing_evidence`) | **`ONR`** (`conditions_mismatch`, `10.12s`) | `True` (3/3) |
+| **GH-02** | `none` | `PASS` | **`PASS`** (`all_steps_passed`, `3.04s`) | **`PASS`** (`all_steps_passed`, `2.67s`) | **`PASS`** (`all_steps_passed`, `2.62s`) | `True` (3/3) |
+| **TK-03** | `none` | `PASS` | **`PASS`** (`all_steps_passed`, `2.06s`) | `INCONCLUSIVE` (`missing_evidence`) | **`PASS`** (`all_steps_passed`, `1.92s`) | `True` (3/3) |
+| **TT-03** | `none` | `PASS` | **`PASS`** (`all_steps_passed`, `0.72s`) | `INCONCLUSIVE` (`agent_blocked`) | **`PASS`** (`all_steps_passed`, `0.71s`) | `True` (3/3) |
+
+### Kết luận nghiệm thu phần Test Oracle (Mục 10.4)
+- **Tái lập quy trình trên máy thành viên khác:** Đã tái lập thành công toàn bộ quy trình lấy phiên Chrome và chạy 5 kịch bản online trên máy cá nhân mà không cần dựng AuraMart/PostgreSQL cục bộ.
+- **Độ chính xác của Test Oracle:**
+  - Chế độ `scripted:task_condition` (B) đạt **5/5 khớp đáp án chuẩn (`expected_matches = 1` ở cả 5 kịch bản)**, `incorrect_decisive = 0`, giữ đầy đủ bằng chứng hậu điều kiện cho cả ca chuẩn (`PASS`) và ca tiêm lỗi (`ONR`).
+  - Chế độ `scripted:task_only` (A) không phát sinh kết luận sai quyết định (`incorrect_decisive = 0`); các ca bị cắt mất phần tử kiểm tra đều được Oracle phân loại an toàn về `INCONCLUSIVE` (`missing_evidence` hoặc `agent_blocked`).
+- **Trạng thái bàn giao của Mai:** Hoàn tất nghiệm thu thiết kế, mã nguồn và thực thi thực tế Test Oracle trên môi trường AuraMart online.
