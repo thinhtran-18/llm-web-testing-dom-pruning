@@ -1,0 +1,1598 @@
+{
+  "online_20261205T095708629845Z/scripted/task_condition": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T095708629845Z/scripted/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T095708629845Z/verification/integration": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T095746392640Z/scripted/task_condition": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 1,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T095746392640Z/scripted/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T095746392640Z/verification/integration": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 1,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T095937289638Z/llm/task_condition": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T095937289638Z/llm/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T095937289638Z/verification/integration": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T100113095463Z/llm/task_condition": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T100113095463Z/llm/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T100113095463Z/verification/integration": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T100241364809Z/llm/task_condition": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 1,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T100241364809Z/llm/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T100241364809Z/verification/integration": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 1,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T100347874371Z/llm/task_condition": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T100347874371Z/llm/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T100347874371Z/verification/integration": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T100422277971Z/llm/task_condition": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T100422277971Z/llm/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T100422277971Z/verification/integration": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T101029994002Z/llm/task_condition": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T101029994002Z/llm/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T101029994002Z/verification/integration": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T101329166646Z/llm/task_condition": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T101329166646Z/llm/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T101329166646Z/verification/integration": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143309659891Z/scripted/task_condition": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143309659891Z/scripted/task_only": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143309659891Z/verification/integration": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143332463482Z/scripted/task_condition": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143332463482Z/scripted/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143332463482Z/verification/integration": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143408272936Z/scripted/task_condition": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143408272936Z/scripted/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143408272936Z/verification/integration": {
+    "PASS": {
+      "PASS": 1,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143422227849Z/scripted/task_condition": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 1,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143422227849Z/scripted/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143422227849Z/verification/integration": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 1,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143546869057Z/scripted/task_condition": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 1,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143546869057Z/scripted/task_only": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 1,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  },
+  "online_20261205T143546869057Z/verification/integration": {
+    "PASS": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "ONR": {
+      "PASS": 0,
+      "ONR": 1,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "NLE": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    },
+    "CRASH": {
+      "PASS": 0,
+      "ONR": 0,
+      "NLE": 0,
+      "CRASH": 0,
+      "INCONCLUSIVE": 0,
+      "AGENT_ERROR": 0,
+      "INFRA_ERROR": 0
+    }
+  }
+}

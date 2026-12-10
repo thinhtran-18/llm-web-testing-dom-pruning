@@ -1,0 +1,201 @@
+{
+  "pairs": [
+    {
+      "key": [
+        "online_20261205T095708629845Z",
+        "20261205T095708629845Z",
+        "scripted",
+        "GH-06",
+        "none",
+        1
+      ],
+      "A": "20261205T095708629845Z/scripted/GH-06/none/task_only/1",
+      "B": "20261205T095708629845Z/scripted/GH-06/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T095746392640Z",
+        "20261205T095746392640Z",
+        "scripted",
+        "GH-06",
+        "DELETE_NO_EFFECT",
+        1
+      ],
+      "A": "20261205T095746392640Z/scripted/GH-06/DELETE_NO_EFFECT/task_only/1",
+      "B": "20261205T095746392640Z/scripted/GH-06/DELETE_NO_EFFECT/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T095937289638Z",
+        "20261205T095937289638Z",
+        "llm",
+        "GH-06",
+        "none",
+        1
+      ],
+      "A": "20261205T095937289638Z/llm/GH-06/none/task_only/1",
+      "B": "20261205T095937289638Z/llm/GH-06/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T100113095463Z",
+        "20261205T100113095463Z",
+        "llm",
+        "GH-06",
+        "DELETE_NO_EFFECT",
+        1
+      ],
+      "A": "20261205T100113095463Z/llm/GH-06/DELETE_NO_EFFECT/task_only/1",
+      "B": "20261205T100113095463Z/llm/GH-06/DELETE_NO_EFFECT/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T100241364809Z",
+        "20261205T100241364809Z",
+        "llm",
+        "GH-06",
+        "DELETE_NO_EFFECT",
+        1
+      ],
+      "A": "20261205T100241364809Z/llm/GH-06/DELETE_NO_EFFECT/task_only/1",
+      "B": "20261205T100241364809Z/llm/GH-06/DELETE_NO_EFFECT/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T100347874371Z",
+        "20261205T100347874371Z",
+        "llm",
+        "GH-06",
+        "none",
+        1
+      ],
+      "A": "20261205T100347874371Z/llm/GH-06/none/task_only/1",
+      "B": "20261205T100347874371Z/llm/GH-06/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T100422277971Z",
+        "20261205T100422277971Z",
+        "llm",
+        "GH-06",
+        "none",
+        1
+      ],
+      "A": "20261205T100422277971Z/llm/GH-06/none/task_only/1",
+      "B": "20261205T100422277971Z/llm/GH-06/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T101029994002Z",
+        "20261205T101029994002Z",
+        "llm",
+        "GH-06",
+        "none",
+        1
+      ],
+      "A": "20261205T101029994002Z/llm/GH-06/none/task_only/1",
+      "B": "20261205T101029994002Z/llm/GH-06/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T101329166646Z",
+        "20261205T101329166646Z",
+        "llm",
+        "GH-06",
+        "none",
+        1
+      ],
+      "A": "20261205T101329166646Z/llm/GH-06/none/task_only/1",
+      "B": "20261205T101329166646Z/llm/GH-06/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T143309659891Z",
+        "20261205T143309659891Z",
+        "scripted",
+        "GH-02",
+        "none",
+        1
+      ],
+      "A": "20261205T143309659891Z/scripted/GH-02/none/task_only/1",
+      "B": "20261205T143309659891Z/scripted/GH-02/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T143332463482Z",
+        "20261205T143332463482Z",
+        "scripted",
+        "TK-03",
+        "none",
+        1
+      ],
+      "A": "20261205T143332463482Z/scripted/TK-03/none/task_only/1",
+      "B": "20261205T143332463482Z/scripted/TK-03/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T143408272936Z",
+        "20261205T143408272936Z",
+        "scripted",
+        "TT-03",
+        "none",
+        1
+      ],
+      "A": "20261205T143408272936Z/scripted/TT-03/none/task_only/1",
+      "B": "20261205T143408272936Z/scripted/TT-03/none/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T143422227849Z",
+        "20261205T143422227849Z",
+        "scripted",
+        "TK-03",
+        "LAST_ROW_WRONG",
+        1
+      ],
+      "A": "20261205T143422227849Z/scripted/TK-03/LAST_ROW_WRONG/task_only/1",
+      "B": "20261205T143422227849Z/scripted/TK-03/LAST_ROW_WRONG/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    },
+    {
+      "key": [
+        "online_20261205T143546869057Z",
+        "20261205T143546869057Z",
+        "scripted",
+        "TK-03",
+        "EMPTY_RESULTS",
+        1
+      ],
+      "A": "20261205T143546869057Z/scripted/TK-03/EMPTY_RESULTS/task_only/1",
+      "B": "20261205T143546869057Z/scripted/TK-03/EMPTY_RESULTS/task_condition/1",
+      "label_comparable": false,
+      "reason": "deployment_revision_uncontrolled"
+    }
+  ],
+  "unpaired": []
+}
