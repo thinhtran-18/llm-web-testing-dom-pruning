@@ -13,7 +13,9 @@ import run_step8
 
 class Gd3FreezeTests(unittest.TestCase):
     def test_check_online_session_refreshes_expired_access_cookie(self):
+        """Kiểm tra trình tự xác minh giỏ, làm mới phiên rồi xác minh lại sau lỗi 401."""
         context = Mock()
+        # Mỗi trạng thái là một yêu cầu riêng: giỏ hàng, làm mới phiên, rồi giỏ hàng.
         context.request.get.side_effect = [
             SimpleNamespace(status=401),
             SimpleNamespace(status=200),
@@ -31,6 +33,7 @@ class Gd3FreezeTests(unittest.TestCase):
         )
 
     def test_check_online_session_raises_when_refresh_fails_and_skips_refresh_for_dn01(self):
+        """Phân biệt phiên hết hạn sau khi làm mới với trạng thái chưa đăng nhập của DN-01."""
         context = Mock()
         context.request.get.side_effect = [
             SimpleNamespace(status=401),
@@ -49,6 +52,7 @@ class Gd3FreezeTests(unittest.TestCase):
         self.assertEqual(dn_context.request.get.call_count, 1)
 
     def test_run_step8_records_custom_dom_token_budget(self):
+        """Đối chiếu trần token truyền từ CLI với cấu hình lưu và bộ lọc được khởi tạo."""
         with tempfile.TemporaryDirectory() as directory:
             temp_root = Path(directory)
             runtime = temp_root / '.local/auramart-step6'
@@ -73,6 +77,7 @@ class Gd3FreezeTests(unittest.TestCase):
             pruner_calls = []
 
             def make_pruner(*args, **kwargs):
+                """Ghi đối số khởi tạo bộ lọc để đối chiếu với tùy chọn CLI."""
                 pruner_calls.append((args, kwargs))
                 return Mock()
 

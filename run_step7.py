@@ -360,6 +360,7 @@ def main(argv=None):
             if client:
                 client.close()
             return int(online_failed)
+        # Đảo thứ tự A/B theo lượt lặp để giảm ảnh hưởng từ thứ tự thực thi.
         for repeat in range(args.repetitions):
             for index, (case_id, variant, expected) in enumerate(scenarios):
                 order = MODES if (repeat + index) % 2 == 0 else MODES[::-1]

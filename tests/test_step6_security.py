@@ -1,3 +1,5 @@
+"""Kiểm thử che dữ liệu nhạy cảm, nạp khóa API và lưu nhật ký gốc bất biến."""
+
 import json
 import os
 from pathlib import Path

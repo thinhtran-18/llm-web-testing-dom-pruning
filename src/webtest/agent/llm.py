@@ -188,6 +188,7 @@ class LLMAgent:
         if observation.get('dom_sha256') and hashlib.sha256(dom.encode('utf-8')).hexdigest() != observation['dom_sha256']:
             raise AgentError('dom_payload_mismatch')
         prompt = json.dumps(safe_payload, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        # Mỗi lượt dùng bản sao schema để giới hạn lệnh kết thúc mà không đổi schema toàn cục.
         response_schema = deepcopy(_RESPONSE_SCHEMA)
         if public_context.get("primary_done") is not True:
             response_schema["properties"]["kind"]["enum"] = ["act", "observe", "blocked"]

@@ -42,6 +42,7 @@ CASES = {
 
 
 def prepare(context, page, origin, case_id):
+    """Đưa trang, giỏ và biểu mẫu về trạng thái đầu của ca rồi xác nhận trên giao diện."""
     role, path, cart = CASES[case_id]
     if role == "user":
         items = [{"sku": sku, "quantity": count} for sku, count in cart]
@@ -87,6 +88,7 @@ def prepare(context, page, origin, case_id):
 
 
 def main():
+    """Chuẩn bị mỗi ca trong context riêng và lưu ảnh trạng thái đầu hoặc lý do lỗi."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", default="http://127.0.0.1:3338")
     parser.add_argument("--storage-state", required=True)
@@ -104,6 +106,7 @@ def main():
         browser = playwright.chromium.launch(headless=not args.headed)
         for case_id in (CASES if args.case == "all" else [args.case]):
             role = CASES[case_id][0]
+            # Context riêng giúp trạng thái và phiên từ ca trước không ảnh hưởng ca kế tiếp.
             context = browser.new_context(**({} if role == "guest" else {"storage_state": args.storage_state}))
             page = context.new_page()
             try:

@@ -71,6 +71,7 @@ def export_from_chrome(origin, output):
 
 
 def main():
+    """Xác minh phiên của tài khoản thử trước khi lưu trạng thái cục bộ."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--base-url', default='https://aura-mart-seven.vercel.app')
     parser.add_argument('--output', type=Path, default=ROOT / '.local/auramart-online/storage-state.json')

@@ -1,7 +1,10 @@
+"""Minh họa Test Oracle trên TodoMVC với quan sát văn bản và bộ đếm trước–sau."""
+
 from playwright.sync_api import sync_playwright, Browser, BrowserContext, Page
 from test_oracle import TestOracle
 
 def run_demo() -> None:
+    """Tạo một mục Todo và chấm riêng từng bằng chứng trước khi chấm cả ca."""
     with sync_playwright() as p:
         browser: Browser = p.chromium.launch(headless=False)
         context: BrowserContext = browser.new_context()

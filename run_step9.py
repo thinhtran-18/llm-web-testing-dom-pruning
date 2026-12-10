@@ -4,13 +4,13 @@ import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 import hashlib
+from io import BytesIO
 import json
 from pathlib import Path
 import zipfile
 
 from report_step7 import resource_totals
 from src.webtest.evaluation.records import normalize_record
-from src.webtest.evaluation.metrics import summarize_records
 from src.webtest.evaluation.evidence import measure_evidence
 
 ROOT = Path(__file__).resolve().parent
@@ -96,8 +96,8 @@ def case_from_source(reader, directory, config, case_id):
     hashes = {key.replace('\\', '/'): value for key, value in config['files_sha256'].items()}
     archive = directory / 'source.zip'
     if archive.exists():
-        reader.read(archive)
-        with zipfile.ZipFile(archive) as bundle:
+        # Mở đúng nội dung ZIP đã ghi hash để ca và manifest dùng cùng một nguồn.
+        with zipfile.ZipFile(BytesIO(reader.read(archive))) as bundle:
             data = bundle.read(name)
     else:
         data = reader.read(ROOT / name)
@@ -153,7 +153,7 @@ def check_cohort(cohorts, cohort, config, run_id):
 
 def load_records(reader, sources):
     """Hai adapter giữ riêng nhãn ứng dụng, kỳ vọng Oracle và từng attempt."""
-    records, inventory, case_cache, cohort_environments = [], [], {}, {}
+    records, inventory, cohort_environments = [], [], {}
     for spec in sources:
         directory = ROOT / spec['path']
         config = reader.json(directory / 'configuration.json')
@@ -175,11 +175,14 @@ def load_records(reader, sources):
                         'application_label': ref.get('application_observed'),
                         'path': str((directory / 'results.json').relative_to(ROOT)) + '#verification:' + ref['case_id'] + ':' + ref['variant']}
         identities = set()
+        cases_and_signatures = {}
         for index, row in enumerate(rows):
             case_id = row['case_id']
-            if (directory.name, case_id) not in case_cache:
-                case_cache[(directory.name, case_id)] = case_from_source(reader, directory, config, case_id)
-            case = case_cache[(directory.name, case_id)]
+            # Mọi lần lặp và biến thể của một ca trong cùng nguồn dùng chung cấu hình và hash.
+            if case_id not in cases_and_signatures:
+                case = case_from_source(reader, directory, config, case_id)
+                cases_and_signatures[case_id] = (case, signature(config, case))
+            case, configuration_signature = cases_and_signatures[case_id]
             event_path = contained(directory, row['directory']) / 'events.jsonl'
             events = [json.loads(line) for line in reader.read(event_path).decode('utf-8').splitlines()] if event_path.exists() else []
             record = normalize_record(row, adapter=spec['adapter'], run_id=directory.name, cohort=spec['cohort'],
@@ -188,8 +191,8 @@ def load_records(reader, sources):
             if record['attempt_id'] in identities:
                 raise ValueError('duplicate_attempt_in_source')
             identities.add(record['attempt_id'])
-            record['configuration_signature'] = signature(config, case)
-            # Deployment identity is not independently verified by the current harness.
+            record['configuration_signature'] = configuration_signature
+            # Deployment online chưa được xác minh độc lập nên không dùng để ghép cặp nhãn.
             record['revision_controlled'] = config.get('target_environment') != 'online'
             record['events_path'] = str(event_path.relative_to(ROOT)) if event_path.exists() else None
             record['coverage'] = measure_evidence(case, events, row)
@@ -267,9 +270,6 @@ def main():
     reader = InputReader()
     for name in ('docs/quy-tac-danh-gia.md', 'docs/phieu-doi-soat-buoc-9.md'):
         reader.read(ROOT / name)
-    van_source = Path('C:/Users/Admin/Downloads/Viết báo_11_2026_vân_gd1+2.md')
-    if van_source.exists():
-        reader.read(van_source)
     sources = read_sources(reader, args.sources) if args.sources else SOURCES
     records, inventory = load_records(reader, sources)
     from jsonschema import Draft202012Validator

@@ -331,6 +331,7 @@ def main():
             for relative in list(config['files_sha256']) + list(config['entrypoints_sha256']):
                 archive.write(ROOT / relative, arcname=relative)
         save(out / 'configuration.json', config)
+        # Xác minh fixture là nhóm riêng, luôn chạy kể cả khi chỉ chọn Agent LLM.
         stages = [('verification', 'scripted', ('integration',), 1)]
         if args.agent in {'scripted', 'both'}:
             stages.append(('scripted', 'scripted', MODES, 1))

@@ -1,7 +1,7 @@
 """Sinh tệp Word (.docx) chuẩn học thuật từ báo cáo GĐ3-4 của Nguyễn Quang Huy.
 
-Đọc trực tiếp nguồn `docs/bao-cao-giai-doan-3-4-huy.md` để bảo đảm 100% số liệu, bảng biểu
-và nội dung bản thảo bài báo khớp tuyệt đối giữa bản Markdown và bản Word.
+Nguồn chuẩn là báo cáo Markdown trong docs. Hàm build_docx chuyển các khối
+văn bản, bảng và mã sang đối tượng Word mà không chỉnh sửa tệp nguồn.
 """
 
 from pathlib import Path
@@ -20,11 +20,13 @@ OUTPUT_DOCX = DOCS_DIR / "Bao_Cao_Giai_Doan_3_va_4_Nguyen_Quang_Huy.docx"
 
 
 def set_cell_background(cell, fill_hex: str) -> None:
+    """Đặt màu nền ô bằng thuộc tính shading trong cấu trúc Word."""
     tc_pr = cell._tc.get_or_add_tcPr()
     tc_pr.append(parse_xml(f'<w:shd {nsdecls("w")} w:fill="{fill_hex}"/>'))
 
 
 def set_cell_margins(cell, top=80, bottom=80, left=110, right=110) -> None:
+    """Đặt khoảng đệm bốn phía của ô theo đơn vị twip."""
     tc_pr = cell._tc.get_or_add_tcPr()
     tc_pr.append(
         parse_xml(
@@ -39,6 +41,7 @@ def set_cell_margins(cell, top=80, bottom=80, left=110, right=110) -> None:
 
 
 def set_table_borders(table, color="CBD5E1", sz="4") -> None:
+    """Đặt đường viền ngoài và đường phân cách ô cho bảng Word."""
     tbl_pr = table._tbl.tblPr
     tbl_pr.append(
         parse_xml(
@@ -79,6 +82,7 @@ def _latex_to_unicode(expr: str) -> str:
 
 
 def strip_markdown_links(text: str) -> str:
+    """Giữ nhãn hiển thị của liên kết khi đưa văn bản Markdown vào Word."""
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     text = text.replace("<br>", "\n")
     text = re.sub(r"\$([^$]+)\$", lambda m: _latex_to_unicode(m.group(1)), text)
@@ -134,6 +138,7 @@ def add_inline_formatted_runs(paragraph, text: str, font_size: float = 11.0, bas
 
 
 def add_code_block(doc: Document, lines: list[str]) -> None:
+    """Đặt khối mã trong ô Word riêng để giữ xuống dòng và font đơn cách."""
     tbl = doc.add_table(rows=1, cols=1)
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     cell = tbl.cell(0, 0)
@@ -162,6 +167,7 @@ def add_code_block(doc: Document, lines: list[str]) -> None:
 
 
 def add_markdown_table(doc: Document, table_lines: list[str]) -> None:
+    """Chuyển các hàng Markdown thành bảng Word và bỏ hàng dấu phân cách."""
     rows_raw = []
     for idx, line in enumerate(table_lines):
         stripped = line.strip().strip("|")
@@ -177,10 +183,9 @@ def add_markdown_table(doc: Document, table_lines: list[str]) -> None:
     set_table_borders(table)
     font_sz = 9.0 if ncols >= 7 else 9.5
     for r_idx, row_vals in enumerate(rows_raw):
-        row = table.rows[r_idx]
-        for c_idx in range(ncols):
+        # Đọc danh sách ô một lần mỗi hàng vì python-docx dựng lại danh sách khi truy cập.
+        for c_idx, cell in enumerate(table.rows[r_idx].cells):
             val = row_vals[c_idx] if c_idx < len(row_vals) else ""
-            cell = row.cells[c_idx]
             set_cell_margins(cell, top=65, bottom=65, left=85, right=85)
             p = cell.paragraphs[0]
             p.paragraph_format.space_before = Pt(0)
@@ -199,6 +204,7 @@ def add_markdown_table(doc: Document, table_lines: list[str]) -> None:
 
 
 def build_docx(source_md: Path = SOURCE_MD, output_docx: Path = OUTPUT_DOCX) -> Path:
+    """Đọc báo cáo Markdown, dựng các đoạn và bảng Word, rồi ghi tệp đích."""
     doc = Document()
     for section in doc.sections:
         section.top_margin = Inches(0.8)

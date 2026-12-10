@@ -1,3 +1,5 @@
+"""Kiểm thử giao diện tác nhân và giới hạn ngân sách bằng bộ mô hình giả, không gọi dịch vụ Gemini."""
+
 import json
 import unittest
 from types import SimpleNamespace

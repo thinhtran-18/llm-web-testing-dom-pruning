@@ -1,3 +1,5 @@
+"""Đối chiếu Oracle với các cặp snapshot trước–sau và bằng chứng giỏ hàng."""
+
 import json
 from pathlib import Path
 import unittest
@@ -14,6 +16,7 @@ IPHONE = "cart_item_quantity_iphone_16"
 
 class SnapshotOracleTests(unittest.TestCase):
     def setUp(self):
+        """Chuẩn bị điều kiện tăng số lượng và cặp quan sát giỏ hàng trước–sau."""
         self.oracle = TestOracle(None)
         self.before = {SAMSUNG: {"present": True, "value": "1"}, IPHONE: {"present": True, "value": "1"}}
         self.after = {
@@ -22,18 +25,22 @@ class SnapshotOracleTests(unittest.TestCase):
         }
 
     def evaluate(self):
+        """Chấm bước bằng bằng chứng fixture và trạng thái thực thi đang thiết lập."""
         return self.oracle.evaluate_conditions(
             CONDITIONS, before=self.before, after=self.after, action_ok=True
         )
 
     def test_both_conditions_pass(self):
+        """Xác nhận Oracle trả PASS khi cả hai điều kiện giỏ hàng thỏa mãn."""
         self.assertEqual(self.evaluate(), "PASS")
 
     def test_wrong_quantity_is_onr(self):
+        """Xác nhận lượng thay đổi sai được phân loại ONR khi có đủ bằng chứng."""
         self.after[SAMSUNG]["value"] = "1"
         self.assertEqual(self.evaluate(), "ONR")
 
     def test_missing_before_or_after_is_inconclusive(self):
+        """Xác nhận thiếu snapshot trước hoặc sau dẫn đến kết luận chưa xác định."""
         self.before.clear()
         self.assertEqual(self.evaluate(), "INCONCLUSIVE")
         self.before[SAMSUNG] = {"present": True, "value": "1"}
@@ -41,6 +48,7 @@ class SnapshotOracleTests(unittest.TestCase):
         self.assertEqual(self.evaluate(), "INCONCLUSIVE")
 
     def test_absence_must_be_explicitly_observed(self):
+        """Xác nhận nút không xuất hiện trong snapshot chưa đủ để chứng minh vắng mặt."""
         condition = [{"condition_id": "remove", "target_object": SAMSUNG,
                       "comparison_operator": "is_hidden"}]
         self.after[SAMSUNG] = {"present": False, 'source_id': 'missing', 'source_observation_id': 'obs-1',
@@ -62,6 +70,7 @@ class SnapshotOracleTests(unittest.TestCase):
         self.assertEqual(self.evaluate(), 'INCONCLUSIVE')
 
     def test_unverified_action_cannot_pass(self):
+        """Xác nhận thao tác chưa được xác minh không thể cho kết luận PASS."""
         self.assertEqual(self.oracle.evaluate_conditions(CONDITIONS, before=self.before, after=self.after), "INCONCLUSIVE")
 
     def test_network_500_alone_is_not_browser_crash(self):

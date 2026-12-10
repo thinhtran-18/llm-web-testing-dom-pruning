@@ -50,6 +50,7 @@ def export_report(out, records, manifest, pairs, unpaired):
     label_keys = ['attempt_id', 'application_label', 'intended_label', 'expected_oracle', 'original_label',
                   'label_status', 'eligibility_reason', 'label_source', 'human_verified', 'post_audit_observed',
                   'audit_verified', 'source_path', 'source_row_index']
+    # Tách nhãn khỏi bảng chỉ số để truy ngược nguồn và mức xác minh.
     save(out / 'labels.json', [{key: r[key] for key in label_keys} for r in records])
     save(out / 'pairs.json', {'pairs': pairs, 'unpaired': unpaired})
     groups, summaries, per_case = defaultdict(list), {}, {}

@@ -11,6 +11,7 @@ from unittest.mock import patch
 @unittest.skipUnless(os.name == 'nt', 'Windows DPAPI required')
 class GeminiSetupTests(unittest.TestCase):
     def test_private_setup_can_be_read_by_runner_without_printing_key(self):
+        """Xác nhận runner đọc được khóa lưu riêng mà khóa không xuất hiện trên đầu ra."""
         from setup_gemini_key import main
         from src.webtest.runner.security import load_api_key
         with tempfile.TemporaryDirectory() as name, patch.dict(os.environ, {'GEMINI_API_KEY': ''}):
@@ -23,6 +24,7 @@ class GeminiSetupTests(unittest.TestCase):
             self.assertNotIn('fixture-secret-9876', output.getvalue())
 
     def test_empty_input_does_not_replace_existing_key(self):
+        """Xác nhận đầu vào rỗng bị từ chối và khóa đang lưu được bảo toàn."""
         from setup_gemini_key import main
         with tempfile.TemporaryDirectory() as name:
             path = Path(name) / 'key.dpapi'

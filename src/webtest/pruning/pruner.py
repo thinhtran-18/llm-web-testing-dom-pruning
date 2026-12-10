@@ -1,4 +1,4 @@
-"""DOM Pruning module implementing Full, Tag Filter, Task-Only, and Task+Condition modes."""
+"""Lọc DOM theo bốn chế độ, ghi lý do chọn nút và theo dõi ngân sách token."""
 
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -9,11 +9,12 @@ from .tokenizer import DOMTokenizer
 
 
 class DOMPruner:
-    """Prunes DOM snapshots according to 4 modes with reason tracking and token budget control."""
+    """Xếp hạng các phần tử quan sát theo chế độ lọc và ngân sách được cấp."""
 
     VALID_MODES = {"full", "tag_filter", "task_only", "task_condition"}
 
     def __init__(self, target_mapper: Optional[TargetObjectMapper] = None, *, token_counter=None, tokenizer_name=None):
+        """Khởi tạo ánh xạ đích và bộ đếm token dùng cho phép thử."""
         self.target_mapper = target_mapper or TargetObjectMapper()
         self.token_counter = token_counter or DOMTokenizer.count_tokens
         self.tokenizer_name = tokenizer_name or "regex_estimate"
@@ -26,7 +27,7 @@ class DOMPruner:
         conditions: Optional[List[Dict[str, Any]]] = None,
         token_budget: Optional[int] = None,
     ) -> PrunedDOMResult:
-        """Prune DOM snapshot according to chosen mode and optional token budget."""
+        """Chọn cách lọc ảnh chụp DOM và trả tập nút theo ngân sách tùy chọn."""
         if mode not in self.VALID_MODES:
             raise ValueError(f"Invalid mode '{mode}'. Expected one of {self.VALID_MODES}")
 
@@ -40,11 +41,12 @@ class DOMPruner:
             return self._prune_task_condition(snapshot, step, conditions, token_budget)
 
     def _calculate_node_token(self, node: DOMNode) -> int:
+        """Đếm chi phí riêng của một nút để ghi số liệu theo phần tử."""
         line = node.format_line()
         return self.token_counter(line)
 
     def _prune_full(self, snapshot: DOMSnapshot, budget: Optional[int]) -> PrunedDOMResult:
-        """Full mode: keep all observable nodes."""
+        """Đưa mọi nút quan sát vào danh sách ứng viên theo thứ tự DOM."""
         pruned_nodes: List[PrunedNode] = []
         for node in snapshot.nodes:
             cost = self._calculate_node_token(node)
@@ -58,7 +60,7 @@ class DOMPruner:
         )
 
     def _prune_tag_filter(self, snapshot: DOMSnapshot, budget: Optional[int]) -> PrunedDOMResult:
-        """Tag filter mode: keep interactive elements and semantic text/headings."""
+        """Chọn phần tử tương tác, tiêu đề, nhãn và văn bản ngắn."""
         pruned_nodes: List[PrunedNode] = []
         for node in snapshot.nodes:
             if node.is_interactive:
@@ -84,7 +86,7 @@ class DOMPruner:
         step: Optional[Dict[str, Any]],
         budget: Optional[int],
     ) -> PrunedDOMResult:
-        """Method A - Task-only DOM Pruning: Keeps only action target and immediate action context."""
+        """Xếp ưu tiên đích tác vụ và ngữ cảnh thao tác mà không đọc điều kiện Oracle."""
         step = step or {}
         target_spec = step.get("target", {})
         entity = target_spec.get("entity", "").lower()
@@ -152,7 +154,7 @@ class DOMPruner:
         conditions: Optional[List[Dict[str, Any]]],
         budget: Optional[int],
     ) -> PrunedDOMResult:
-        """Method B - Task + Condition DOM Pruning: Guarantees Minimal Evidence constraint for Test Oracle."""
+        """Ưu tiên đích thao tác và bằng chứng Oracle trong cụm bằng chứng tối thiểu."""
         step = step or {}
         target_spec = step.get("target", {})
         entity = target_spec.get("entity", "").lower()
@@ -167,14 +169,14 @@ class DOMPruner:
         check_field = check_ref.get("field", "").lower()
         check_landmark = (check_spec.get("landmark") or "").lower()
 
-        # Extract target_objects from conditions
+        # Dùng cả định danh bằng chứng khai báo và tham chiếu phạm vi của ca.
         condition_target_objects = set()
         if conditions:
             for cond in conditions:
                 if "target_object" in cond:
                     condition_target_objects.add(cond["target_object"].lower())
 
-        # If check_ref is provided, map to target_object if possible
+        # Đổi tham chiếu cấu trúc sang định danh dùng trên nút DOM nếu có ánh xạ.
         if check_scope and check_entity and check_field:
             ref_target = self.target_mapper.find_target_object_by_ref(check_scope, check_entity, check_field)
             if ref_target:
@@ -195,7 +197,7 @@ class DOMPruner:
             node_selector = (node.selector or "").lower()
             node_testid = (node.attributes.get("data-testid") or "").lower()
 
-            # Check 1: Action Target
+            # Ưu tiên đích thao tác khi một nút phù hợp nhiều vai trò.
             is_target_role = not role or (node_role == role)
             is_target_name = not name or (name in node_name or name in node_text)
             matches_scope_or_entity = (
@@ -207,16 +209,16 @@ class DOMPruner:
                 action_target_nodes.append(node)
                 continue
 
-            # Check 2: Condition Evidence (Minimal Evidence for Test Oracle)
+            # Sau đích thao tác, xét nút cần cho điều kiện Oracle.
             is_evidence = False
 
-            # 2a. Direct match with target_object
+            # So khớp định danh bằng chứng trực tiếp trước.
             if node_target_obj and node_target_obj in condition_target_objects:
                 is_evidence = True
             elif node_testid and node_testid in condition_target_objects:
                 is_evidence = True
 
-            # 2b. Selector match in target mapper
+            # So khớp selector khi chưa khớp định danh bằng chứng.
             if not is_evidence and condition_target_objects:
                 for target_obj in condition_target_objects:
                     mapped_sel = self.target_mapper.get_selector(target_obj)
@@ -224,19 +226,19 @@ class DOMPruner:
                         is_evidence = True
                         break
 
-            # 2c. Match with check_ref (scope, entity, field)
+            # Dựa vào phạm vi, thực thể và trường nếu selector không đủ thông tin.
             if not is_evidence and (check_scope or check_entity or check_field):
                 in_check_scope = not check_scope or (check_scope in node_scope or check_scope in node_text)
                 in_check_entity = not check_entity or (check_entity in node_scope or check_entity in node_text)
                 if in_check_scope and in_check_entity:
-                    # Look for field (e.g. quantity element, or number element)
+                    # Trường số lượng có thể chỉ chứa chữ số hoặc được định danh bằng thuộc tính.
                     if check_field in ("số lượng", "quantity"):
                         if "item-qty" in node.attributes.get("class", "") or "qty" in node.attributes.get("id", "") or (node.role == "text" and node_text.isdigit()):
                             is_evidence = True
                     elif check_field in node_text or check_field in node_name:
                         is_evidence = True
 
-            # 2d. Landmark match
+            # Mốc quan sát có thể xuất hiện trong tên hoặc văn bản nút.
             if not is_evidence and check_landmark and (check_landmark in node_text or check_landmark in node_name):
                 is_evidence = True
 
@@ -244,25 +246,19 @@ class DOMPruner:
                 condition_evidence_nodes.append(node)
                 continue
 
-            # Check 3: Action Label
             if matches_scope_or_entity and (node.role in ("heading", "label", "text") or entity in node_text):
                 action_label_nodes.append(node)
                 continue
 
-            # Check 4: Container Context
             if check_scope and check_scope in node_scope and (node.role in ("heading", "text", "row")):
                 container_context_nodes.append(node)
                 continue
 
-            # Check 5: Other interactive
             if node.is_interactive:
                 other_candidates.append(node)
 
-        # Build prioritized list:
-        # P1 (Minimal Evidence Cluster): Action Target + Condition Evidence
-        # P2: Action Label
-        # P3: Container Context
-        # P4: Other candidates
+        # Giữ thứ tự ưu tiên: cụm tối thiểu, nhãn, ngữ cảnh vùng chứa, ứng viên khác.
+        # Mỗi mã nút chỉ xuất hiện ở nhóm có ưu tiên cao nhất.
         pruned_nodes: List[PrunedNode] = []
         seen_ids = set()
 
@@ -305,20 +301,22 @@ class DOMPruner:
         pruned_nodes: List[PrunedNode],
         budget: Optional[int],
     ) -> PrunedDOMResult:
-        """Enforces token budget and constructs final PrunedDOMResult."""
-        # Đếm toàn bộ chuỗi chính xác được gửi, gồm header và xuống dòng.
-        retained: List[PrunedNode] = []
-        header = f"# Observation: {observation_id}"
-        if budget is not None and self.token_counter(header) > budget:
+        """Trả DOM đã tuần tự hóa với giới hạn trên chuỗi được gửi thực tế."""
+        lines = [f"# Observation: {observation_id}"]
+        if budget is not None and self.token_counter(lines[0]) > budget:
             raise ValueError("DOM token budget too small for observation header")
+
+        retained: List[PrunedNode] = []
         budget_exceeded = False
         for pnode in pruned_nodes:
-            candidate = "\n".join([header] + [p.node.format_line() for p in retained] + [pnode.node.format_line()])
-            if budget is not None and self.token_counter(candidate) > budget:
+            lines.append(pnode.node.format_line())
+            # Bộ đếm tùy chọn có thể đếm khác theo ngữ cảnh, nên kiểm tra cả chuỗi.
+            if budget is not None and self.token_counter("\n".join(lines)) > budget:
+                lines.pop()
                 budget_exceeded = True
                 break
             retained.append(pnode)
-        serialized = "\n".join([header] + [p.node.format_line() for p in retained])
+        serialized = "\n".join(lines)
         return PrunedDOMResult(
             observation_id=observation_id, mode=mode, nodes=retained,
             token_count=self.token_counter(serialized), token_budget=budget, tokenizer_name=self.tokenizer_name,

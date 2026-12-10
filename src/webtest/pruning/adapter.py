@@ -36,6 +36,7 @@ def public_url(url: str) -> str:
 def evidence_from_nodes(nodes: list[dict]) -> dict:
     """Chỉ tạo bằng chứng có nguồn duy nhất trong tập nút được giữ."""
     evidence = {}
+    # Nếu nhiều nút mang cùng một đích, không tùy ý dùng nút cuối làm chứng cứ.
     ambiguous = set()
     for node in nodes:
         target = node.get('target_object')
@@ -157,6 +158,7 @@ class SnapshotPruner:
             if self.strict_full_budget and full_budget_exceeded:
                 raise AgentError('full_budget_exceeded')
             return result
+        # Bảo toàn đúng các lý do giữ bắt buộc, kể cả khi cần đo lại token nhiều lần.
         required_ids = {n['target_id'] for n in nodes
                         if reasons[n['target_id']] in {'action_target', 'condition_evidence'}}
         for node in nodes:

@@ -235,6 +235,7 @@ def main(argv=None) -> int:
             page = context.new_page()
             fault_metadata = {'fault': args.variant, 'injected': False}
             audit = {}
+            # Trace riêng nằm trong vùng cục bộ để kết quả chia sẻ không chứa dữ liệu trình duyệt.
             private_trace = None
             trace_status = 'not_requested' if not args.private_trace else 'not_started'
             try:

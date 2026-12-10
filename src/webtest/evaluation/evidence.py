@@ -42,14 +42,12 @@ def _unavailable(reason, reached):
 
 def _select(observations, phase, result):
     """Chọn snapshot đúng final evidence; observe đến muộn không thay after đã dùng."""
-    candidates = [o for p, o in observations if p == phase]
     final = result.get(phase)
     if not isinstance(final, dict):
         return None
-    matches = [o for o in candidates if o.get('evidence') == final]
-    if not matches:
-        return None
-    return matches[0] if phase == 'before' else matches[-1]
+    # Dừng ở ứng viên đầu tiên đúng hướng thay vì giữ mọi snapshot trùng.
+    ordered = observations if phase == 'before' else reversed(observations)
+    return next((o for p, o in ordered if p == phase and o.get('evidence') == final), None)
 
 
 def _proof_error(current, observation, kind=None, scope=None):
@@ -77,6 +75,7 @@ def _unit_error(cond, observation, phase):
     if not isinstance(current, dict) or type(current.get('present')) is not bool:
         return 'missing_target'
     source = current.get('source_id')
+    # Định danh bằng chứng phải ánh xạ đến đúng một nút, không lấy nút đầu khi trùng.
     nodes = [n for n in observation['nodes'] if n.get('target_id') == source and n.get('target_object') == target]
     if not isinstance(source, str) or not source or len(nodes) != 1:
         return 'missing_or_ambiguous_source_node'
@@ -141,15 +140,15 @@ def _unit_error(cond, observation, phase):
 def measure_evidence(case: dict, events: list[dict], result: dict) -> dict:
     """Đo các bundle điều kiện–thời điểm trên đúng snapshot mà lượt đã sử dụng."""
     steps = case.get('steps', [])
-    observations = [(e.get('phase'), e['observation']) for e in events
-                    if e.get('event') == 'observation' and isinstance(e.get('observation'), dict)]
-    reached = _reached(result, events, any(p == 'after' for p, _ in observations))
+    observations = [e for e in events if e.get('event') == 'observation'
+                    and isinstance(e.get('observation'), dict)]
+    reached = _reached(result, events, any(e.get('phase') == 'after' for e in observations))
     if len(steps) != 1:
         return _unavailable('unsupported_multi_step' if steps else 'missing_case_steps', reached)
     step = steps[0]
-    relevant = [(e.get('phase'), e['observation']) for e in events
-                if e.get('event') == 'observation' and isinstance(e.get('observation'), dict)
-                and e.get('step_id', step.get('step_id')) == step.get('step_id')]
+    step_id = step.get('step_id')
+    relevant = [(e.get('phase'), e['observation']) for e in observations
+                if e.get('step_id', step_id) == step_id]
     if not relevant:
         return _unavailable('missing_observation_logs', reached)
     if result.get('reason') == 'defined_fatal_marker':
@@ -158,8 +157,7 @@ def measure_evidence(case: dict, events: list[dict], result: dict) -> dict:
         return _unavailable('crash_without_final_dom', reached)
     after = _select(relevant, 'after', result)
     if after is None:
-        reason = 'crash_without_final_dom' if str(result.get('verdict', '')).upper() == 'CRASH' else 'missing_final_after_snapshot'
-        return _unavailable(reason, reached)
+        return _unavailable('missing_final_after_snapshot', reached)
     conditions = step.get('conditions', [])
     if not conditions:
         return _unavailable('missing_conditions', reached)

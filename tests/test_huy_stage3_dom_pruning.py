@@ -109,11 +109,13 @@ def _auramart_cart_snapshot(observation_id: str = "obs-gh06-after") -> dict:
 
 
 def _gh06_step() -> dict:
+    """Lấy bước GH-06 trong bộ ca để dùng cùng snapshot giỏ hàng giả."""
     case = json.loads((ROOT / "datasets/cases/gh-06-auramart.json").read_text("utf-8"))
     return case["steps"][0]
 
 
 def _tk03_step() -> dict:
+    """Lấy bước TK-03 trong bộ ca để kiểm tra bằng chứng danh sách."""
     case = json.loads((ROOT / "datasets/cases/tk-03-auramart.json").read_text("utf-8"))
     return case["steps"][0]
 
@@ -122,6 +124,7 @@ class HuyStage3DomPruningTests(unittest.TestCase):
     """Kiểm chứng 4 chế độ lọc DOM, giới hạn ngân sách, chứng cứ và định vị theo vùng."""
 
     def test_four_modes_on_auramart_cart_snapshot(self):
+        """Đối chiếu các nút được giữ trong bốn chế độ trên cùng snapshot giỏ hàng."""
         snapshot = _auramart_cart_snapshot()
         step = _gh06_step()
 
@@ -160,11 +163,13 @@ class HuyStage3DomPruningTests(unittest.TestCase):
             self.assertIn(target_obj, obs_b["evidence"])
 
     def test_full_mode_byte_overflow_redacts_skips_counter_and_flags_overflow(self):
+        """Xác nhận chế độ full che dữ liệu, báo vượt byte và không gọi bộ đếm token."""
         snapshot = _auramart_cart_snapshot()
         snapshot["nodes"][2]["name"] = "Bí mật super-secret-token-9999 " + ("x" * 600)
         calls = []
 
         def counter(text, *, remaining_s=None):
+            """Đánh dấu lần gọi để phát hiện nếu chế độ full đếm token dù đã vượt byte."""
             calls.append(text)
             return 999
 
@@ -201,10 +206,12 @@ class HuyStage3DomPruningTests(unittest.TestCase):
         self.assertTrue(strict_pruner.last_pruning["full_budget_exceeded"])
 
     def test_full_mode_token_overflow_never_truncates_and_flags_overflow(self):
+        """Xác nhận chế độ full báo vượt token và giữ nguyên toàn bộ snapshot."""
         snapshot = _auramart_cart_snapshot()
         calls = []
 
         def counter(text, *, remaining_s=None):
+            """Trả số token vượt trần cố định để cô lập nhánh xử lý của chế độ full."""
             calls.append(text)
             return 1500
 
@@ -237,6 +244,7 @@ class HuyStage3DomPruningTests(unittest.TestCase):
         self.assertEqual(strict_pruner.last_pruning["budget_overflow_kind"], "token")
 
     def test_tag_filter_trims_under_tight_budget_even_to_empty(self):
+        """Xác nhận tag_filter có thể bỏ hết nút tùy chọn dưới ngân sách chặt."""
         snapshot = _auramart_cart_snapshot()
 
         byte_trimmed_pruner = SnapshotPruner(mode="tag_filter", token_budget=50)
@@ -247,6 +255,7 @@ class HuyStage3DomPruningTests(unittest.TestCase):
         self.assertTrue(obs_byte["dom_sha256"])
 
         def counter(text, *, remaining_s=None):
+            """Tính số token giả theo số nút để kiểm tra bộ lọc thu nhỏ đầu vào."""
             data = json.loads(text)
             return 5 if not data["nodes"] else 100 + len(data["nodes"]) * 50
 
@@ -263,6 +272,7 @@ class HuyStage3DomPruningTests(unittest.TestCase):
         self.assertTrue(token_trimmed_pruner.last_pruning["budget_trimmed"])
 
     def test_filtered_out_evidence_is_absent_from_evidence_not_present_false(self):
+        """Phân biệt bằng chứng bị lọc khỏi kết luận đã xác nhận phần tử vắng mặt."""
         snapshot = _auramart_cart_snapshot()
         step = _gh06_step()
 
@@ -285,6 +295,7 @@ class HuyStage3DomPruningTests(unittest.TestCase):
         self.assertEqual(absence["source_observation_id"], snapshot["observation_id"])
 
     def test_collection_witness_preserved_in_task_condition_and_dropped_in_task_only(self):
+        """Đối chiếu việc giữ bằng chứng danh sách của chế độ theo điều kiện và theo tác vụ."""
         obs_id = "obs-tk03-after"
         snapshot = {
             "observation_id": obs_id,
@@ -343,6 +354,7 @@ class HuyStage3DomPruningTests(unittest.TestCase):
         self.assertTrue(col["proof"]["complete"])
 
     def test_regex_estimate_bytes_and_gemini_tokens_are_distinct(self):
+        """Kiểm tra ba đơn vị đo regex, byte và token mô hình được báo cáo riêng."""
         snapshot = _auramart_cart_snapshot()
         step = _gh06_step()
         pruner = SnapshotPruner(
@@ -363,6 +375,7 @@ class HuyStage3DomPruningTests(unittest.TestCase):
         self.assertNotEqual(regex_tokens, dom_bytes)
 
     def test_scope_disambiguation_and_stale_or_replaced_target_rejection(self):
+        """Xác nhận scope phân biệt đích trùng và mã cũ không trỏ vào đích thay thế."""
         html_doc = """
         <html><body>
           <main>

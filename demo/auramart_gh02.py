@@ -16,6 +16,7 @@ IPHONE_NAME = "Điện thoại Apple iPhone 16"
 
 
 def cart_values(page):
+    """Đọc số lượng hai sản phẩm theo đúng dòng; từ chối giỏ thừa hoặc thiếu dòng."""
     values = {}
     for name in (SAMSUNG_NAME, IPHONE_NAME):
         row = page.locator("article.cart-row").filter(has=page.get_by_role("link", name=name, exact=True))
@@ -28,6 +29,7 @@ def cart_values(page):
 
 
 def main():
+    """Đối chứng thao tác thêm vào giỏ GH-02 với các lượt chuẩn trước và sau biến thể."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", default="http://127.0.0.1:3338")
     parser.add_argument("--storage-state", help="Phiên tài khoản thử đã lưu trên máy")
@@ -71,6 +73,7 @@ def main():
             button = page.get_by_role("button", name="Thêm vào giỏ", exact=True)
             if variant == "L-01":
                 def suppress_update(route):
+                    """Trả lại trạng thái giỏ cũ để mô phỏng thao tác không có hiệu ứng."""
                     if route.request.method != "PUT":
                         route.continue_()
                         return
@@ -81,6 +84,7 @@ def main():
                 page.route("**/api/cart?**", suppress_update)
             if variant == "L-02":
                 def update_wrong_item(route):
+                    """Mô phỏng cập nhật nhầm sản phẩm khi yêu cầu khớp ca đối chứng."""
                     if route.request.method != "PUT":
                         route.continue_()
                         return

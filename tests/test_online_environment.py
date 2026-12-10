@@ -10,12 +10,14 @@ from webtest.runner.environment import normalize_origin, origin_key
 
 class OnlineEnvironmentTests(unittest.TestCase):
     def test_https_origin_and_default_port(self):
+        """Kiểm tra chuẩn hóa origin HTTPS và cổng mặc định trước khi so sánh."""
         self.assertEqual(normalize_origin('https://aura-mart-seven.vercel.app/'),
                          'https://aura-mart-seven.vercel.app')
         self.assertEqual(origin_key('https://aura-mart-seven.vercel.app:443/a'),
                          origin_key('https://aura-mart-seven.vercel.app/b'))
 
     def test_reject_unsafe_input(self):
+        """Kiểm tra các định dạng địa chỉ ngoài chính sách bị từ chối ở bước xác thực."""
         for value in ('http://example.com', 'https://user:pass@example.com',
                       'https://example.com/vi', 'https://example.com/?a=1',
                       'https://example.com:0', 'file:///tmp'):
@@ -23,14 +25,17 @@ class OnlineEnvironmentTests(unittest.TestCase):
                 normalize_origin(value)
 
     def test_loopback_remains_available(self):
+        """Xác nhận loopback vẫn được hỗ trợ cho kiểm thử cục bộ."""
         self.assertEqual(normalize_origin('http://127.0.0.1:3338'), 'http://127.0.0.1:3338')
 
     def test_fixture_accepts_https_origin(self):
+        """Xác nhận fixture nhận origin HTTPS hợp lệ để xác minh đúng máy chủ."""
         from demo.agent_auramart import _local_origin
         self.assertEqual(_local_origin('https://aura-mart-seven.vercel.app'),
                          'https://aura-mart-seven.vercel.app')
 
     def test_online_runner_requires_explicit_scenario_and_session(self):
+        """Xác nhận runner online đòi hỏi kịch bản hỗ trợ và thông tin phiên tường minh."""
         from run_step8 import online_options
         from argparse import Namespace
         for scenario, state in ((None, 'state.json'), ('GH-06:none', None), ('TT-03:none', None),
@@ -46,6 +51,7 @@ class OnlineEnvironmentTests(unittest.TestCase):
                 self.assertTrue(online)
 
     def test_gemini_http_options_use_beta_api_for_alias(self):
+        """Kiểm tra tùy chọn SDK chọn API beta cho alias mô hình cần hỗ trợ."""
         try:
             import google.genai  # noqa: F401
         except ImportError:
@@ -54,6 +60,7 @@ class OnlineEnvironmentTests(unittest.TestCase):
         self.assertEqual(gemini_http_options().api_version, 'v1beta')
 
     def test_session_export_excludes_unrelated_cookies_and_storage(self):
+        """Xác nhận dữ liệu phiên chỉ giữ cookie và bộ nhớ của origin được yêu cầu."""
         from setup_auramart_session import target_state
         state = {'cookies': [{'domain': 'aura-mart-seven.vercel.app', 'name': 'ok'},
                              {'domain': 'evil.test', 'name': 'other'}],
@@ -64,6 +71,7 @@ class OnlineEnvironmentTests(unittest.TestCase):
         self.assertEqual([x['origin'] for x in result['origins']], ['https://aura-mart-seven.vercel.app'])
 
     def test_chrome_export_saves_only_target_cookies_after_session_check(self):
+        """Kiểm tra dữ liệu xuất từ Chrome đã qua xác minh và lọc cookie mục tiêu."""
         import json
         import tempfile
         from setup_auramart_session import chrome_export_script
@@ -72,6 +80,7 @@ class OnlineEnvironmentTests(unittest.TestCase):
             origin = 'https://aura-mart-seven.vercel.app'
             calls = {'status': 401}
             def js(script):
+                """Giả lập kết quả JavaScript để kiểm thao tác xuất phiên mà không mở Chrome thật."""
                 return calls['status'] if script.startswith('fetch(') else []
             env = {'list_tabs': lambda: [{'url': origin + '/vi', 'targetId': 'tab'}],
                    'switch_tab': lambda _: None, 'activate_tab': lambda _: None,
@@ -86,6 +95,7 @@ class OnlineEnvironmentTests(unittest.TestCase):
             self.assertEqual([c['name'] for c in state['cookies']], ['session'])
 
     def test_navigation_matches_default_https_port_and_blocks_other_origin(self):
+        """Xác nhận cổng HTTPS tường minh và mặc định tương đương khi kiểm origin."""
         from run_agent import guard_navigation
         route = Mock()
         route.request.is_navigation_request.return_value = True

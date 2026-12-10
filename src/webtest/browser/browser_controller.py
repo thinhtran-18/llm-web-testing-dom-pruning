@@ -1,4 +1,4 @@
-"""Browser Controller: Manages Playwright Chromium lifecycle, page interactions, and snapshots."""
+"""Khởi tạo Chromium và thực thi thao tác dựa trên ảnh chụp DOM của bộ điều phối tích hợp."""
 
 import time
 from typing import Any, Dict, List, Optional
@@ -11,7 +11,7 @@ from .target_mapper import TargetObjectMapper
 
 
 class BrowserController:
-    """Controls Playwright Chromium, executes agent actions, and extracts DOM snapshots."""
+    """Quản lý vòng đời một phiên Chromium và các định danh của lần quan sát mới nhất."""
 
     def __init__(
         self,
@@ -19,6 +19,7 @@ class BrowserController:
         target_mapper: Optional[TargetObjectMapper] = None,
         slow_mo: int = 0,
     ):
+        """Lưu cấu hình Chrome và khởi tạo bộ thu DOM dùng chung ánh xạ đích."""
         self.headless = headless
         self.slow_mo = slow_mo
         self.target_mapper = target_mapper or TargetObjectMapper()
@@ -31,13 +32,13 @@ class BrowserController:
         self.current_snapshot: Optional[DOMSnapshot] = None
         self._snapshot_handles = {}
 
-        # Trace and telemetry events
+        # Lưu riêng cảnh báo giao diện, lỗi JavaScript và lỗi HTTP để đối soát.
         self.console_logs: List[Dict[str, Any]] = []
         self.page_errors: List[str] = []
         self.network_errors: List[Dict[str, Any]] = []
 
     def start(self) -> Page:
-        """Launch Chromium browser and open a fresh page."""
+        """Khởi chạy Chromium một lần và trả trang của phiên hiện tại."""
         if not self._playwright:
             self._playwright = sync_playwright().start()
             self._browser = self._playwright.chromium.launch(
@@ -50,7 +51,7 @@ class BrowserController:
         return self._page
 
     def _setup_listeners(self, page: Page) -> None:
-        """Register event listeners for crashes, console errors, and HTTP failures."""
+        """Thu cảnh báo console, lỗi JavaScript và phản hồi HTTP từ 400 trở lên."""
         page.on(
             "console",
             lambda msg: self.console_logs.append({
@@ -74,16 +75,18 @@ class BrowserController:
 
     @property
     def page(self) -> Page:
+        """Mở phiên Chromium theo nhu cầu nếu chưa có trang hiện hành."""
         if not self._page:
             self.start()
         return self._page
 
     def navigate(self, url: str, wait_until: str = "load") -> None:
-        """Navigate to a URL and wait for specified state."""
+        """Điều hướng và chờ trạng thái tải mà bên gọi yêu cầu."""
         self.page.goto(url, wait_until=wait_until)
 
     def capture_snapshot(self, observation_id: Optional[str] = None) -> DOMSnapshot:
-        """Capture and cache observable DOM snapshot."""
+        """Chụp DOM và giữ handle của các đích tương tác định vị được duy nhất."""
+        # Handle chỉ có nghĩa với ảnh chụp hiện tại, kể cả khi CSS selector không đổi.
         for handle in self._snapshot_handles.values():
             handle.dispose()
         self._snapshot_handles = {}
@@ -103,8 +106,7 @@ class BrowserController:
         scope: Optional[str] = None,
         entity: Optional[str] = None,
     ) -> Optional[DOMNode]:
-        """Disambiguate and locate a node within snapshot based on role, name, and scope/entity.
-        Solves the critical requirement: định vị nút cùng nhãn trong hai vùng khác nhau.
+        """Chọn đích theo vai trò, nhãn và phạm vi; trả None nếu còn nhập nhằng.
         """
         if not self.current_snapshot:
             self.capture_snapshot()
@@ -118,7 +120,7 @@ class BrowserController:
         if len(candidates) == 1:
             return candidates[0]
         elif len(candidates) > 1:
-            # If multiple match, prioritize exact scope match
+            # Nếu nhãn trùng, ưu tiên phạm vi khớp chính xác.
             if scope:
                 for cand in candidates:
                     if cand.scope and scope.lower() == cand.scope.lower():
@@ -127,7 +129,7 @@ class BrowserController:
         return None
 
     def execute_action(self, action_cmd: Dict[str, Any]) -> Dict[str, Any]:
-        """Execute agent action adhering to contracts/agent-action.schema.json."""
+        """Thực thi lệnh khi ID quan sát và phần tử còn khớp với ảnh chụp."""
         target_id = action_cmd.get("target_id")
         action = action_cmd.get("action")
         value = action_cmd.get("value", "")
@@ -148,6 +150,7 @@ class BrowserController:
         if locator.count() != 1:
             raise ValueError("Target selector is missing or ambiguous")
 
+        # Một selector đúng vẫn có thể trỏ vào phần tử khác sau khi trang kết xuất lại.
         handle = self._snapshot_handles.get(target_id)
         if not handle or not locator.evaluate("(el, original) => el === original", handle):
             raise ValueError("Target changed since observation")
@@ -174,11 +177,11 @@ class BrowserController:
         }
 
     def wait_for_settle(self, settle_ms: int = 200, timeout_ms: int = 3000) -> None:
-        """Wait for page stabilization."""
+        """Chờ khoảng ổn định cấu hình; giữ tham số timeout_ms để tương thích."""
         self.page.wait_for_timeout(settle_ms)
 
     def close(self) -> None:
-        """Tear down browser context."""
+        """Đóng context, trình duyệt và Playwright theo thứ tự phụ thuộc."""
         if self._context:
             self._context.close()
             self._context = None

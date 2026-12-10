@@ -12,6 +12,7 @@ from auramart_gh02 import IPHONE, IPHONE_NAME, SAMSUNG, SAMSUNG_NAME, cart_value
 
 
 def main():
+    """Kiểm biến thể giỏ hàng được chọn theo chuỗi chuẩn, lỗi, rồi chuẩn để đối chứng."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--base-url", default="http://127.0.0.1:3338")
     parser.add_argument("--storage-state", help="Phiên tài khoản thử cục bộ")
@@ -35,6 +36,7 @@ def main():
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         evidence_dir = output / stamp
         evidence_dir.mkdir(parents=True, exist_ok=True)
+        # Hai lượt chuẩn quanh lượt lỗi cho phép kiểm tra việc phục hồi fixture.
         for index, variant in enumerate(("normal", args.variant, "normal"), start=1):
             initial_samsung = 3 if args.variant == "L-04" else 1
             reset = context.request.put(
@@ -53,6 +55,7 @@ def main():
 
             if variant != "normal":
                 def inject(route):
+                    """Áp biến thể giỏ hàng chỉ khi yêu cầu thử khớp với trạng thái đã lên lịch."""
                     if route.request.method != "PUT":
                         route.continue_()
                         return

@@ -47,6 +47,7 @@ class CLITests(unittest.TestCase):
         self.assertEqual(args.max_decisions, 15)
 
     def test_screenshot_masks_password_even_when_made_visible(self):
+        """Xác nhận ảnh chụp không tiết lộ mật khẩu ngay cả khi ô nhập đang hiện ký tự."""
         from unittest.mock import Mock
         page = Mock()
         self.module.save_screenshot(page, Path('unused.png'), {})
@@ -54,6 +55,7 @@ class CLITests(unittest.TestCase):
         self.assertIn('a[href^="mailto:"]', page.locator.call_args.args[0])
 
     def test_online_requires_session_and_explicit_supported_case(self):
+        """Kiểm tra CLI từ chối phiên online thiếu trạng thái hoặc kịch bản được hỗ trợ."""
         parser = self.module.argument_parser()
         origin = 'https://aura-mart-seven.vercel.app'
         for extra in (['--cases', 'GH-06', '--storage-state', 'state.json'], ['--cases', 'DN-01'],
@@ -67,6 +69,7 @@ class CLITests(unittest.TestCase):
                 self.module.target_options(parser.parse_args(['--base-url', origin, *extra]))
 
     def test_online_login_requires_password_before_launching_browser(self):
+        """Xác nhận CLI kiểm tra mật khẩu trước khi khởi động trình duyệt cho ca đăng nhập."""
         argv = ['--base-url', 'https://aura-mart-seven.vercel.app', '--cases', 'DN-01', '--headless']
         with patch.dict(os.environ, {}, clear=True), patch('playwright.sync_api.sync_playwright') as launch:
             with self.assertRaisesRegex(ValueError, '^online_login_credentials_required$'):
@@ -74,6 +77,7 @@ class CLITests(unittest.TestCase):
             launch.assert_not_called()
 
     def test_online_agent_reuses_guard_and_audit_for_login_and_review(self):
+        """Kiểm tra đăng nhập và xem lại đơn tái sử dụng bước hạn chế thao tác và hậu kiểm."""
         origin = 'https://aura-mart-seven.vercel.app'
         credentials = {'AURAMART_TEST_EMAIL': 'fixture@example.test', 'AURAMART_TEST_PASSWORD': 'fixture-secret'}
         for case_id, status in [('DN-01', 401), ('TT-03', 200)]:
@@ -102,6 +106,7 @@ class CLITests(unittest.TestCase):
                     fault.return_value.metadata.return_value = {'fault': 'none', 'injected': False}
 
                     def execute(case, agent, driver, pruner, oracle, config):
+                        """Mô phỏng thao tác chính và lưu kết luận giả để chạy tiếp tầng hậu kiểm."""
                         result = {'case_id': case_id, 'verdict': 'PASS', 'reason': 'mock_verdict'}
                         session.call_args.kwargs['fault_controller'].primary_requested = True
                         config['logger'].save_result(result)
@@ -141,6 +146,7 @@ class CLITests(unittest.TestCase):
         """Hai ca dùng cùng client nhưng bộ đếm gọi riêng và cùng giới hạn."""
         class FakeAgent:
             def __init__(self, client, model, *, max_calls, secrets):
+                """Ghi mức ngân sách khi từng ca tạo tác nhân giả mới."""
                 self.client, self.model, self.max_calls, self.calls = client, model, max_calls, 0
         client = object()
         first = self.module.create_llm_agent(client, 'fixed-model', 3, (), agent_type=FakeAgent)

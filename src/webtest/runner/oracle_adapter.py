@@ -1,4 +1,7 @@
-"""Chấm bằng chứng đã lọc; không hỏi trang hoặc API để cứu kết luận gốc."""
+"""Chấm bằng chứng đã lọc; không hỏi trang hoặc API để cứu kết luận gốc.
+
+Tách điều kiện sai khỏi tình huống thiếu bằng chứng, chưa ổn định hoặc sập trang.
+"""
 
 
 def _proof_valid(current, kind, observation_id=None):
@@ -34,6 +37,7 @@ def _value_result(cond, current, previous, observation_id=None):
         proof = current['proof']
         if not isinstance(proof, dict) or not _proof_valid(current, proof.get('kind'), observation_id):
             return 'INCONCLUSIVE', 'invalid_or_incomplete_proof'
+    # Vắng mặt có chứng cứ khác với nút bị bộ lọc loại khỏi snapshot.
     if current['present'] is False and not _proof_valid(current, 'presence', observation_id):
         return 'INCONCLUSIVE', 'unproven_absence'
 

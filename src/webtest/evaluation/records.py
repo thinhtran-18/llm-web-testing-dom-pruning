@@ -1,4 +1,7 @@
-"""Chuẩn hóa bản ghi hồi cứu; nhãn đến từ nguồn đối chiếu, không từ verdict."""
+"""Chuẩn hóa bản ghi hồi cứu; nhãn đến từ nguồn đối chiếu, không từ verdict.
+
+Đọc kết quả bước 7/8, ghép nhãn tham chiếu và giữ mã lượt để truy lại dữ liệu gốc.
+"""
 
 from urllib.parse import urlsplit
 
