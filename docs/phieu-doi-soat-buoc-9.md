@@ -16,7 +16,7 @@ Không dùng câu “Trang đã xác minh” hoặc “Vân đã chốt” chỉ
 |---|---|---|---|
 | Huy — thu và lọc DOM | Witness, nguồn snapshot, phạm vi, danh sách đủ/thiếu, token | Đối chiếu một lượt A và B cùng ca; kiểm bằng chứng bị lọc không bị tự hiểu là vắng mặt | ____________________ |
 | Mai — Oracle | Verdict gốc, điều kiện, thứ tự crash/NLE và lý do chưa kết luận | Kiểm các trường hợp có đủ bằng chứng nhưng giá trị sai, mất bằng chứng và crash; không thay verdict theo hậu kiểm | ____________________ |
-| Trang — ca và nhãn | Nhãn ứng dụng, nhãn dự kiến, đã tiêm lỗi, ảnh/log | Xác minh bản đúng/bản lỗi; ghi rõ đồng ý, bất đồng hoặc chưa đủ bằng chứng; tách nhãn tự động khỏi xác nhận của mình | ____________________ |
+| Trang — ca và nhãn | Nhãn ứng dụng, nhãn dự kiến, đã tiêm lỗi, ảnh/log | Xác minh bản đúng/bản lỗi; ghi rõ đồng ý, bất đồng hoặc chưa đủ bằng chứng; tách nhãn tự động khỏi xác nhận của mình | Trang, 10/12/2026, phân tích 20261204T031719432362Z (130 lượt, step9-v1): đồng ý giữ chưa có nhãn cho 19 lượt review-needed (lỗi chưa kích hoạt hoặc chưa xác nhận fixture); kiểm 5/31 lượt AUTO_REFERENCE qua ảnh cuối, 5/5 khớp (2 lượt NLE ảnh còn "Đang tải…" nhưng thấy rõ trang Giỏ hàng); đồng ý cách xếp 8 tình huống tối thiểu; không có nhãn bất đồng. Kết luận: đồng ý với phần đã xem |
 | Vân — thực nghiệm và chỉ số | Bảng TP/FP/FN/TN, hai FPR, recall, F1, coverage, mẫu số | Kiểm MissingEvidence trên bản chuẩn không thành FP; tính lại ví dụ nhỏ; kiểm lượt chạy lại và mẫu số | ____________________ |
 | Thịnh — tích hợp | Manifest, hash, mã lượt, cấu hình, cặp A/B và bản xuất báo cáo | Kiểm dữ liệu truy được về nguồn; nhóm chạy không bị gộp sai; mọi lượt bị loại có lý do và lịch sử | ____________________ |
 
