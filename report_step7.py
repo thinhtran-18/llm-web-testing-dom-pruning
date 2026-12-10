@@ -96,7 +96,7 @@ def main():
         writer.writerows(rows)
     text = ['# Báo cáo bước 7', '',
             'Đã chạy trên AuraMart cục bộ. Các số liệu dưới đây là kết quả của ma trận này; hai lần lặp chưa đủ để kết luận tổng quát cho mọi website.', '',
-            f"Xác minh tự động trạng thái và biến thể: {summary['verification_passed']}/{len(verification)}. Người thực hiện: Codex; chưa có xác nhận độc lập từ Huy, Mai hoặc Trang.", '',
+            f"Xác minh tự động trạng thái và biến thể: {summary['verification_passed']}/{len(verification)}. Kết quả kiểm tra tự động, chưa có xác nhận độc lập từ Huy, Mai hoặc Trang.", '',
             '| Cách | Lượt | Có nhãn xác minh | Phát hiện trên lỗi xuất hiện | Phát hiện trên mọi kịch bản lỗi được giao | Cảnh báo sai trên bản đúng | Có kết luận |',
             '|---|---:|---:|---:|---:|---:|---:|']
     def percent(value):

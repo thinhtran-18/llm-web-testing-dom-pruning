@@ -48,7 +48,7 @@ def write_report(directory):
         writer.writeheader()
         writer.writerows(rows)
     lines = ['# Kết quả bước 8 — kiểm tra Oracle', '',
-             'Kết luận gốc ở `results.json`; hậu kiểm trạng thái thực tế được lưu riêng trong từng dòng. Người thực hiện: Codex. Chưa có xác nhận của chính Huy, Mai hoặc Trang.', '',
+             'Kết luận gốc ở `results.json`; hậu kiểm trạng thái thực tế được lưu riêng trong từng dòng. Kết quả hậu kiểm tự động, chưa có xác nhận của Huy, Mai hoặc Trang.', '',
              f"Mô hình `{config['model']}`, prompt `{config['prompt_version']}`. DOM có trần {config['dom_token_budget']} token và hàng rào {config['byte_limit']} byte. Các lượt scripted không dùng Gemini để ra quyết định; đo token Gemini chỉ áp dụng lượt LLM.", '',
              '| Nhóm | Lượt | Kịch bản xác minh được | Đúng đáp án | Sai có kết luận |', '|---|---:|---:|---:|---:|']
     for group, metrics in groups.items():
