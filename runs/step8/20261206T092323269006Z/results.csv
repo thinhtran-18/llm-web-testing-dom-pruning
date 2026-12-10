@@ -1,0 +1,4 @@
+﻿stage,case_id,variant,mode,repeat,expected_oracle,verdict,reason,application_observed,audit_verified,matches_expected,elapsed_s,total_with_setup_s,generate_calls,count_calls,observed_total_tokens,calls_missing_usage,directory
+verification,TK-03,none,integration,1,PASS,PASS,all_steps_passed,PASS,True,True,1.7401,10.096794700017199,0,0,,2,verification\1-TK-03-none-integration
+scripted,TK-03,none,task_only,1,PASS,INCONCLUSIVE,missing_evidence,PASS,True,False,20.632,32.60080199991353,0,0,,2,scripted\1-TK-03-none-task_only
+scripted,TK-03,none,task_condition,1,PASS,PASS,all_steps_passed,PASS,True,True,1.4152,4.014241799945012,0,0,,2,scripted\1-TK-03-none-task_condition

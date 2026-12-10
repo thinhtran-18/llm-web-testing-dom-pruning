@@ -1,0 +1,128 @@
+{
+  "verdict": "PASS",
+  "reason": "all_steps_passed",
+  "case_id": "GH-06",
+  "decisions": 1,
+  "decision_attempts": 1,
+  "generate_calls": 0,
+  "count_calls": 0,
+  "elapsed_s": 0.6965,
+  "before": {
+    "cart_heading": {
+      "present": true,
+      "source_id": "n-25",
+      "value": "Giỏ hàng"
+    },
+    "cart_item_quantity_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-30",
+      "value": "1"
+    },
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-38",
+      "value": "1"
+    },
+    "cart_item_presence_samsung_s24_ultra": {
+      "present": true,
+      "source_id": "n-78",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-66e9de1fa3564c2aa13d19e9ea6ac961"
+      },
+      "source_observation_id": "obs-66e9de1fa3564c2aa13d19e9ea6ac961"
+    },
+    "cart_item_presence_iphone_16": {
+      "present": true,
+      "source_id": "n-79",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-66e9de1fa3564c2aa13d19e9ea6ac961"
+      },
+      "source_observation_id": "obs-66e9de1fa3564c2aa13d19e9ea6ac961"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-80",
+      "value": "/vi/cart"
+    }
+  },
+  "after": {
+    "cart_heading": {
+      "present": true,
+      "source_id": "n-25",
+      "value": "Giỏ hàng"
+    },
+    "cart_item_quantity_iphone_16": {
+      "present": true,
+      "source_id": "n-30",
+      "value": "1"
+    },
+    "cart_item_presence_samsung_s24_ultra": {
+      "present": false,
+      "source_id": "n-70",
+      "visible": false,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-f6290a6af2704bf593f153d087cae6fa"
+      },
+      "source_observation_id": "obs-f6290a6af2704bf593f153d087cae6fa"
+    },
+    "cart_item_presence_iphone_16": {
+      "present": true,
+      "source_id": "n-71",
+      "visible": true,
+      "proof": {
+        "kind": "presence",
+        "scope": "current_page:cart",
+        "complete": true,
+        "observation_id": "obs-f6290a6af2704bf593f153d087cae6fa"
+      },
+      "source_observation_id": "obs-f6290a6af2704bf593f153d087cae6fa"
+    },
+    "page_path": {
+      "present": true,
+      "source_id": "n-72",
+      "value": "/vi/cart"
+    }
+  },
+  "steps": [
+    {
+      "step_id": "remove-samsung",
+      "verdict": "PASS",
+      "reason": "conditions_match",
+      "details": [
+        {
+          "condition_id": "remove",
+          "target_object": "cart_item_presence_samsung_s24_ultra",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "keep",
+          "target_object": "cart_item_quantity_iphone_16",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        },
+        {
+          "condition_id": "cart-available",
+          "target_object": "cart_heading",
+          "verdict": "PASS",
+          "reason": "condition_matches"
+        }
+      ]
+    }
+  ],
+  "mode": "integration",
+  "candidate_pruner": true,
+  "model": "scripted",
+  "resolved_model": null
+}

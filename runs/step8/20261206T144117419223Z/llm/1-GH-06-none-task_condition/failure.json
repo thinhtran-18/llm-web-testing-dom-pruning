@@ -1,0 +1,7 @@
+{
+  "case_id": "GH-06",
+  "verdict": "INCONCLUSIVE",
+  "reason": "online_session_check_http_401",
+  "error_type": "OnlineSetupError",
+  "phase": "authentication"
+}
