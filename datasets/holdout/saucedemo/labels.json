@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "FILE NHÃN – KHÔNG đưa cho Agent hoặc Oracle. Nhãn lấy từ mã nguồn; ngày 06/12/2026 Trang kiểm tay trên www.saucedemo.com: 22/23 biến thể khớp, SD-09/problem không tái hiện được bằng tay. Chưa khóa: cần chạy chuẩn → lỗi → chuẩn bằng runner khi nhóm đồng ý dùng SauceDemo.",
+  "_ghi_chu": "FILE NHÃN – KHÔNG đưa cho Agent hoặc Oracle. Nhãn lấy từ mã nguồn; ngày 06/12/2026 Trang kiểm tay trên www.saucedemo.com: 22/23 biến thể khớp, SD-09/problem không tái hiện được bằng tay. Chưa khóa: cần chạy chuẩn → lỗi → chuẩn bằng runner khi nhóm đồng ý dùng SauceDemo. Phiên bản 2 (10/12/2026): SD-08/problem và SD-09/error đổi ONR → NLE theo quyết định của Mai; xem label_change từng biến thể.",
   "nguon": "Mã nguồn saucelabs/sample-app-web commit ea55cbf (01/12/2026)",
   "ung_dung": "https://www.saucedemo.com",
   "label_status": "MANUAL_CHECKED_22_OF_23",
@@ -220,13 +220,26 @@
         },
         {
           "variant_id": "problem",
-          "expected_label": "ONR",
+          "expected_label": "NLE",
           "basis": "problem_user: gõ Last Name ghi đè First Name, báo Last Name is required, không sang bước 2. Cần Mai chốt ONR hay NLE",
           "manual_check": {
             "result": "MATCH",
             "by": "Trang",
             "date": "2026-12-06",
             "note": ""
+          },
+          "label_history": [
+            {
+              "expected_label": "ONR",
+              "until": "2026-12-10",
+              "note": "Nhãn ban đầu của Trang"
+            }
+          ],
+          "label_change": {
+            "date": "2026-12-10",
+            "decided_by": "Mai (quy tắc kết luận)",
+            "recorded_by": "Trang",
+            "reason": "Theo định nghĩa nhãn của nhóm, thao tác đúng nhưng trang dừng ổn định ở sai điểm đến là NLE. Quyết định sau đợt đo khóa 09/12/2026; SD-08/problem đã được đánh dấu chờ chốt ONR/NLE từ trước khi chạy."
           }
         }
       ]
@@ -258,13 +271,26 @@
         },
         {
           "variant_id": "error",
-          "expected_label": "ONR",
+          "expected_label": "NLE",
           "basis": "error_user gọi hàm sai tên khi làm trống giỏ, ném lỗi trước khi chuyển trang: ở lại Checkout: Overview; có pageerror",
           "manual_check": {
             "result": "MATCH",
             "by": "Trang",
             "date": "2026-12-06",
             "note": "Ghi chú của Trang: ô Last Name không nhập được (lỗi có sẵn của error_user), vẫn tới được Overview"
+          },
+          "label_history": [
+            {
+              "expected_label": "ONR",
+              "until": "2026-12-10",
+              "note": "Nhãn ban đầu của Trang"
+            }
+          ],
+          "label_change": {
+            "date": "2026-12-10",
+            "decided_by": "Mai (quy tắc kết luận)",
+            "recorded_by": "Trang",
+            "reason": "Theo định nghĩa nhãn của nhóm, thao tác đúng nhưng trang dừng ổn định ở sai điểm đến là NLE. Quyết định sau đợt đo khóa 09/12/2026; SD-08/problem đã được đánh dấu chờ chốt ONR/NLE từ trước khi chạy."
           }
         }
       ]
@@ -312,5 +338,6 @@
         }
       ]
     }
-  ]
+  ],
+  "label_version": "2"
 }
