@@ -7,7 +7,7 @@ Ngày 04/12/2026. Trạng thái: **chưa nghiệm thu hoàn tất**, chờ các 
 | Kiểm thử hiện tại | `python -m unittest discover -s tests`: 239 kiểm thử, OK; chạy dòng lệnh, gồm kiểm thử Chromium chạy nền | Đạt kiểm tra tự động |
 | Phân tích lại log lịch sử | 130 lượt, 58 cặp, 0 lượt không ghép; nguồn giữ nguyên | Đạt kiểm tra tự động |
 | So sánh với phân tích tham chiếu | `records.json`, `pairs.json`, `metrics.json`, `per-case.json`, `confusion-matrices.json` khớp nội dung | Đạt kiểm tra tự động |
-| Trang kiểm nhãn | Phiếu xác minh đã chuẩn bị | Chưa có xác nhận độc lập |
+| Trang kiểm nhãn | 15 lỗi AuraMart xác minh trên ảnh và log 28/11; SauceDemo kiểm tay 22/23; `check_holdout.py` trên main 11/11 ĐẠT, 0 lộ nhãn; ca bất đồng SD-07:problem đã đối chiếu trace, giữ nhãn ONR | Trang đã xác nhận (10/12/2026) |
 | Huy và Mai trình diễn | Mai đã chạy độc lập `unittest` (239/239 OK) và `run_demo.py` (PASS, ghi đủ trace sự kiện) ngày 04/12/2026; `run_step8.py` chờ gói AuraMart cục bộ. | Mai đã xác nhận phần chạy độc lập |
 | Vân tái lập | Công cụ tính lại; chưa có xác nhận Vân | Chưa kiểm bởi Vân |
 | Gói bàn giao từ môi trường sạch | Chưa dựng và kiểm đủ mã, AuraMart, fixture, dữ liệu và tài khoản thử | Chưa đạt |
@@ -18,7 +18,7 @@ Bằng chứng tái lập: [manifest](../runs/evaluation/20261204T031719432362Z/
 
 | Người | Phạm vi | Xác nhận/ngày |
 |---|---|---|
-| Trang | Ca, fixture, nhãn | Đã giao GĐ 1–3 (`holdout-saucedemo` 11 ca / 23 biến thể kiểm tay 22/23, `check_holdout.py` 0 lộ nhãn) |
+| Trang | Ca, fixture, nhãn | Đã xác nhận (10/12/2026): `check_holdout.py` trên main 11/11 ĐẠT, 0 lộ nhãn, file trùng bản gốc; kiểm tay SauceDemo 22/23; 15 lỗi AuraMart xác minh trên ảnh và log 28/11. Ca bất đồng SD-07:problem: lượt verification INCONCLUSIVE do `script_exhausted`, nhưng cả 2 điều kiện ra ONR, ảnh cuối vẫn Name (A to Z) / Backpack $29.99, nên giữ nhãn ONR; đề nghị xem lại kịch bản verification khi thao tác không làm trang thay đổi |
 | Huy | DOM, ánh xạ, token | Đã xác nhận (07/12/2026) — Đạt 286/286 unit tests (270 mốc `main` + 16 test GĐ3), lập `docs/bang-anh-xa-nghiem-thu.csv`, kiểm chứng 4 chế độ DOM với `gemini_count_tokens` và chạy độc lập AuraMart online (`GH-02`, `GH-06`, `TK-03`, `TT-03`); xem `docs/bao-cao-xac-nhan-dom-huy.md` |
 | Mai | Oracle, bằng chứng, verdict | Đã xác nhận (04/12/2026) — Đạt 239 unit tests & `run_demo.py`; hoàn tất đối soát bước 9 & phần Oracle GĐ 4 trên Docs |
 | Vân | Quy tắc, mẫu bảng, chỉ số | Đang hoàn thiện chạy thử GĐ 3 online & đối soát `step9-v1` |
