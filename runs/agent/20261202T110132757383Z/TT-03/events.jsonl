@@ -1,3 +1,0 @@
-{"event": "configuration", "fixture": {"case_id": "TT-03", "role": "user", "url": "http://127.0.0.1:3338/vi/checkout", "cart": {"PHOTO-GALAXY-S24-ULTRA": 2, "PHOTO-IPHONE-16": 1}, "checkout_state": "filled"}, "agent": "scripted", "model": null, "prompt_version": null, "dom_budget": 24000, "mode": "integration", "max_decisions": 15, "max_calls": 30, "case_timeout_s": 300, "sdk_retry_attempts": 1, "fault": {"fault": "none", "injected": false}}
-{"event": "infrastructure_error", "type": "Error"}
-{"event": "fault_postcheck", "metadata": {"fault": "none", "injected": false}}
