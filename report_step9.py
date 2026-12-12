@@ -95,11 +95,11 @@ def export_report(out, records, manifest, pairs, unpaired):
              f"Có {len(records)} attempt, {len(pairs)} cặp A/B cùng cấu hình đã ghi; {sum(p['label_comparable'] for p in pairs)} cặp đủ điều kiện so sánh nhãn. Cặp online chưa xác minh phiên bản deployment không thuộc tập so sánh. Không coi số attempt là số ca độc lập.", '',
              'Nhãn sạch tham chiếu chỉ được cấp khi có nguồn độc lập và fixture đã chuẩn bị. Vì vậy API lỗi sau chuẩn bị vẫn có thể là U_clean, không làm mất mẫu số bản chuẩn. Nhãn lỗi tham chiếu cần thêm xác nhận lỗi đã được kích hoạt. Bất đồng về lỗi thật giữ riêng; không suy nhãn từ verdict.', '',
              '## Bảng chỉ số theo tập dữ liệu và nhóm chạy', '',
-             '| Nhóm | Lượt | Nhãn hợp lệ | TP | FP | FN | U_clean | Recall lỗi xác minh | FPR toàn bản chuẩn | Có kết luận |',
-             '|---|---:|---:|---:|---:|---:|---:|---|---|---|']
+             '| Nhóm | Lượt | Nhãn hợp lệ | TP | FP | FN | U_clean | Recall lỗi xác minh | FPR toàn bản chuẩn | Có kết luận | Phát hiện trên lượt giao lỗi | FPR có kết luận |',
+             '|---|---:|---:|---:|---:|---:|---:|---|---|---|---|---|']
     for key, data in summaries.items():
         counts, metrics = data['counts'], data['metrics']
-        lines.append(f"| {key} | {counts['attempts']} | {counts['labeled']} | {counts['TP']} | {counts['FP']} | {counts['FN_TOTAL']} | {counts['U_clean']} | {display(metrics['recall_verified_faults'])} | {display(metrics['FPR_all_valid_normals'])} | {display(metrics['conclusion_rate'])} |")
+        lines.append(f"| {key} | {counts['attempts']} | {counts['labeled']} | {counts['TP']} | {counts['FP']} | {counts['FN_TOTAL']} | {counts['U_clean']} | {display(metrics['recall_verified_faults'])} | {display(metrics['FPR_all_valid_normals'])} | {display(metrics['conclusion_rate'])} | {display(metrics['fault_scenario_yield'])} | {display(metrics['FPR_decided'])} |")
     lines += ['', '## Độ phủ bằng chứng', '',
               'Đơn vị là một điều kiện–thời điểm. Danh sách là một bundle chỉ hợp lệ khi đủ tất cả giá trị/ID/proof; không đếm dòng đầu thành đủ cả danh sách. Giá trị sai kỳ vọng vẫn có thể là bằng chứng hợp lệ. Ca nhiều bước hoặc log cũ không đủ nguồn có N/A.', '',
               '| Nhóm | Đơn vị hợp lệ/cần | Có dữ liệu coverage | Không thiếu trong lượt đã xác nhận đánh giá | UNKNOWN | NOT_REACHED |',
@@ -133,10 +133,10 @@ def export_report(out, records, manifest, pairs, unpaired):
     table = ''.join('<tr data-group="' + html.escape(key, quote=True) + '"><td>' + html.escape(key) + '</td><td>'
                     + '</td><td>'.join(html.escape(str(value)) for value in
                     (data['counts']['attempts'], data['counts']['TP'], data['counts']['FP'], data['counts']['FN_TOTAL'],
-                     display(data['metrics']['recall_verified_faults']), display(data['metrics']['FPR_all_valid_normals']))) + '</td></tr>'
+                     display(data['metrics']['recall_verified_faults']), display(data['metrics']['FPR_all_valid_normals']), display(data['metrics']['fault_scenario_yield']), display(data['metrics']['FPR_decided']))) + '</td></tr>'
                     for key, data in summaries.items())
     document = ('<meta charset="utf-8"><title>Bước 9</title><style>body{font:16px system-ui;margin:32px}table{border-collapse:collapse}td,th{padding:10px;border:1px solid #ccd}pre{white-space:pre-wrap}</style>'
-                '<h1>Bước 9 — nhãn và chỉ số</h1><p>Nhập tên nhóm để lọc bảng. Nhãn tự động, chưa có xác nhận độc lập của thành viên.</p><input id="filter" placeholder="Ví dụ: step8_main/llm"><table><thead><tr><th>Nhóm</th><th>Lượt</th><th>TP</th><th>FP</th><th>FN</th><th>Recall</th><th>FPR_all</th></tr></thead><tbody>'
+                '<h1>Bước 9 — nhãn và chỉ số</h1><p>Nhập tên nhóm để lọc bảng. Nhãn tự động, chưa có xác nhận độc lập của thành viên.</p><input id="filter" placeholder="Ví dụ: step8_main/llm"><table><thead><tr><th>Nhóm</th><th>Lượt</th><th>TP</th><th>FP</th><th>FN</th><th>Recall</th><th>FPR_all</th><th>Phát hiện trên lượt giao lỗi</th><th>FPR_decided</th></tr></thead><tbody>'
                 + table + '</tbody></table><details><summary>Quy tắc, mẫu số và bảng coverage</summary><pre>' + html.escape(markdown)
                 + '</pre></details><p><a href="attempts.csv">CSV từng lượt</a> · <a href="report.md">Báo cáo Markdown</a> · <a href="metrics.json">Chỉ số đầy đủ</a></p>'
                 '<script>document.getElementById("filter").addEventListener("input",function(){const q=this.value.toLowerCase();document.querySelectorAll("tbody tr").forEach(r=>r.hidden=!r.dataset.group.toLowerCase().includes(q));});</script>')

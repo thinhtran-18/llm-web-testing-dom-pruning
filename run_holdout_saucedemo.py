@@ -24,6 +24,7 @@ from webtest.agent.llm import LLMAgent
 from webtest.agent.scripted import ScriptedAgent
 from webtest.browser.session import BrowserSession
 from webtest.evaluation.evidence import measure_evidence
+from webtest.evaluation.activation import assess_saucedemo
 from webtest.evaluation.metrics import summarize_records
 from webtest.evaluation.records import failure_category, normalize_verdict
 from webtest.pruning.adapter import SnapshotPruner
@@ -178,14 +179,17 @@ def audit_saucedemo_state(page, case_id):
         ok = bool(names and prices and names[0] == 'Sauce Labs Onesie' and prices[0] == '$7.99')
         return ('PASS' if ok else 'ONR'), {'path': path, 'first_name': names[0] if names else None, 'first_price': prices[0] if prices else None}
     if case_id == 'SD-08':
-        ok = path == '/checkout-step-two.html' and page.locator('[data-test="checkout-summary-container"]').is_visible()
+        if path != '/checkout-step-two.html':
+            return 'NLE', {'path': path}
+        ok = page.locator('[data-test="checkout-summary-container"]').is_visible()
         return ('PASS' if ok else 'ONR'), {'path': path}
     if case_id == 'SD-09':
         badge_count = page.locator('[data-test="shopping-cart-badge"]').count()
         header = page.locator('[data-test="complete-header"]')
         header_text = header.first.inner_text().strip() if header.count() else ''
         ok = path == '/checkout-complete.html' and header_text == 'Thank you for your order!' and badge_count == 0
-        return ('PASS' if ok else 'ONR'), {'path': path, 'header': header_text, 'badge_count': badge_count}
+        failure = 'ONR' if path == '/checkout-complete.html' else 'NLE'
+        return ('PASS' if ok else failure), {'path': path, 'header': header_text, 'badge_count': badge_count}
     if case_id == 'SD-10':
         ok = path == '/inventory.html' and page.locator('[data-test="inventory-list"]').is_visible()
         return ('PASS' if ok else 'NLE'), {'path': path}
@@ -203,15 +207,8 @@ def build_eval_record(row, result, case, events, manual_match):
     verdict = normalize_verdict(row['verdict'])
     reason = str(row.get('reason', 'unknown'))
     ev_summary = measure_evidence(case, events, result)
-    observed = row.get('application_observed')
-    if row.get('audit_verified') is True and observed == intended:
-        label_status = 'AUTO_OBSERVED'
-    elif manual_match:
-        label_status = 'HUMAN_VERIFIED'
-    else:
-        label_status = 'UNVERIFIED'
     record = {
-        'record_version': 'step9-v1',
+        'record_version': 'saucedemo-audit-v2',
         'attempt_id': f"{row['stage']}/{row['case_id']}/{row['variant']}/{row['mode']}/{row['repeat']}",
         'cohort': 'saucedemo_holdout',
         'case_id': row['case_id'],
@@ -222,14 +219,9 @@ def build_eval_record(row, result, case, events, manual_match):
         'verdict': verdict,
         'reason': reason,
         'failure_category': failure_category(reason),
-        'application_label': intended if label_status != 'UNVERIFIED' else None,
+        **assess_saucedemo(row, events, manual_match),
         'intended_label': intended,
         'expected_oracle': intended,
-        'label_status': label_status,
-        'scenario_activated': True,
-        'prepared': True,
-        'fault_injected': intended != 'PASS',
-        'primary_requested': True,
         'model': row.get('model'),
         'elapsed_s': row.get('elapsed_s'),
         'dom_tokens_sum': row.get('dom_tokens_sum'),
@@ -252,10 +244,13 @@ def write_holdout_report(out: Path, rows: list[dict], metrics: dict, coverage_su
         '',
         f'- Tổng lượt chạy: **{len(rows)}**',
         '',
-        '## Tổng hợp chỉ số (step9-v1)',
+        '## Tổng hợp chỉ số (saucedemo-audit-v2)',
         '',
-        '| Nhóm | Chế độ | Số lượt | TP | FP | FN_PASS | FN_UNCONCLUDED | TN_PASS | U_clean | Precision | Recall | F1 | FPR_all | FPR_decided | ExactType | Coverage | DOM Tokens | API Usage |',
-        '|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
+        'Recall chỉ xét lỗi có bằng chứng thực thi thao tác chính và hậu kiểm khớp. '
+        'Cột Toàn bộ dùng tất cả lượt được giao biến thể lỗi. ExactType tính trên TP.',
+        '',
+        '| Nhóm | Chế độ | Số lượt | TP | FP | FN_PASS | FN_UNCONCLUDED | TN_PASS | U_clean | Precision | Recall | F1 | FPR_all | FPR_decided | ExactType | Coverage | DOM Tokens | API Usage | Toàn bộ | Lượt đo phủ | Thiếu usage |',
+        '|---|---|' + '---:|' * 19,
     ]
     for key, summary in sorted(metrics.items()):
         stage, mode = key.split('/', 1) if '/' in key else (key, '')
@@ -271,7 +266,8 @@ def write_holdout_report(out: Path, rows: list[dict], metrics: dict, coverage_su
         md_lines.append(
             f"| {stage} | {mode} | {c['attempts']} | {c['TP']} | {c['FP']} | {c['FN_PASS']} | {c['FN_UNCONCLUDED']} | {c['TN_PASS']} | {c['U_clean']} | "
             f"{pct(m['precision'])} | {pct(m['recall_verified_faults'])} | {pct(m['f1_detection'])} | {pct(m['FPR_all_valid_normals'])} | {pct(m['FPR_decided'])} | "
-            f"{pct(m['fault_type_accuracy_all_known_faults'])} | {cov_str} | {r.get('dom_tokens_sum')} | {r.get('observed_total_tokens')} |"
+            f"{pct(m['fault_type_accuracy_among_tp'])} | {cov_str} | {r.get('dom_tokens_sum')} | {r.get('observed_total_tokens')} | "
+            f"{c['assigned_faults_detected']}/{c['assigned_fault_scenarios']} | {cov['measured']}/{c['attempts']} | {r['calls_missing_usage']} |"
         )
     md_lines.extend([
         '',
@@ -286,6 +282,14 @@ def write_holdout_report(out: Path, rows: list[dict], metrics: dict, coverage_su
         )
     md_text = '\n'.join(md_lines) + '\n'
     (out / 'report.md').write_text(md_text, encoding='utf-8')
+    summary_html = ''.join(
+        '<tr><td>' + html.escape(key) + '</td>' + ''.join(
+            f"<td>{m['numerator']}/{m['denominator']}</td>" if m['denominator'] else '<td>—</td>'
+            for m in (group['metrics'][name] for name in (
+                'fault_scenario_yield', 'recall_verified_faults', 'FPR_all_valid_normals',
+                'FPR_decided', 'conclusion_rate', 'fault_type_accuracy_among_tp'))
+        ) + '</tr>' for key, group in sorted(metrics.items())
+    )
     cells = ''.join(
         '<tr>' + ''.join(f'<td>{html.escape(str(r.get(k, "")))}</td>' for k in (
             'stage', 'case_id', 'variant', 'mode', 'repeat', 'expected_label', 'verdict', 'reason', 'application_observed', 'dom_tokens_sum', 'observed_total_tokens', 'elapsed_s'
@@ -295,7 +299,9 @@ def write_holdout_report(out: Path, rows: list[dict], metrics: dict, coverage_su
     html_doc = (
         '<!doctype html><meta charset="utf-8"><title>SauceDemo Holdout Report</title>'
         '<style>body{font:15px system-ui;margin:24px}table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px 10px}</style>'
-        '<h1>SauceDemo Holdout Report</h1><table><tr><th>Stage</th><th>Case</th><th>Variant</th><th>Mode</th><th>Repeat</th>'
+        '<h1>SauceDemo Holdout Report</h1><table><tr><th>Nhóm</th><th>Đầu cuối</th><th>Recall xác minh</th>'
+        '<th>FPR toàn bộ</th><th>FPR có kết luận</th><th>Có kết luận</th><th>Đúng loại trên TP</th></tr>'
+        + summary_html + '</table><h2>Nhật ký gốc</h2><table><tr><th>Stage</th><th>Case</th><th>Variant</th><th>Mode</th><th>Repeat</th>'
         '<th>Expected</th><th>Verdict</th><th>Reason</th><th>Audit</th><th>DOM Tokens</th><th>Usage</th><th>Elapsed (s)</th></tr>'
         + cells + '</table>'
     )
@@ -469,7 +475,9 @@ def main(argv=None):
             metrics[key_name] = summarize_records(items)
             num = sum((r['evidence_coverage'].get('numerator') or 0) for r in items if isinstance(r.get('evidence_coverage'), dict))
             den = sum((r['evidence_coverage'].get('denominator') or 0) for r in items if isinstance(r.get('evidence_coverage'), dict))
-            coverage_summary[key_name] = {'num': num, 'den': den, 'val': (num / den) if den else None}
+            measured = sum(bool((rec.get('evidence_coverage') or {}).get('denominator')) for rec in items)
+            coverage_summary[key_name] = {'num': num, 'den': den, 'val': (num / den) if den else None, 'measured': measured}
+            metrics[key_name]['coverage'] = coverage_summary[key_name]
         save(out / 'metrics.json', metrics)
         save(out / 'eval_records.json', eval_records)
         doc = write_holdout_report(out, rows, metrics, coverage_summary)
