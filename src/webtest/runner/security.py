@@ -24,7 +24,7 @@ _SENSITIVE_FIELDS = {
     "token", "traceback", "xapikey", "xgoogapikey",
 }
 _EMAIL = re.compile(r"[\w.!#$%'*+^`{|}~-]+(?:@|%40)[\w-]+(?:\.[\w-]+)*", re.IGNORECASE)
-_GOOGLE_KEY = re.compile(r"AIza[0-9A-Za-z_-]{35}")
+_GOOGLE_KEY = re.compile(r"AIza[0-9A-Za-z_-]{35}|AQ\.[0-9A-Za-z_-]{24,}")
 _BEARER = re.compile(r"\b(?:Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+", re.IGNORECASE)
 _URL_AUTH = re.compile(r"(https?://)[^/?#@\s]+@", re.IGNORECASE)
 _QUERY_SECRET = re.compile(
@@ -131,13 +131,38 @@ def _decrypt_dpapi(ciphertext: bytes) -> str:
         free(decrypted.data)
 
 
+def _dotenv_key(path: Path) -> str | None:
+    """Read one literal setting without executing shell commands or exporting secrets."""
+    try:
+        lines = path.read_text(encoding="utf-8-sig").splitlines()
+    except FileNotFoundError:
+        return None
+    except (OSError, UnicodeError):
+        raise CredentialError("api_key_unavailable") from None
+    for line in lines:
+        name, sep, raw = line.partition("=")
+        if sep and name.strip().removeprefix("export ").strip() == "GEMINI_API_KEY":
+            value = raw.partition("#")[0].strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
+                value = value[1:-1].strip()
+            if value and not re.fullmatch(r"[A-Za-z0-9._-]+", value):
+                raise CredentialError("api_key_unavailable")
+            return value or None
+    return None
+
+
 def load_api_key(path: str | Path | None = None) -> str | None:
-    """Đọc GEMINI_API_KEY hoặc giải mã tệp DPAPI cục bộ khi tệp có mặt."""
+    """Ưu tiên biến môi trường, sau đó .env tại gốc dự án và cuối cùng DPAPI."""
     supplied = os.environ.get("GEMINI_API_KEY", "").strip()
     if supplied:
         return supplied
 
-    local_file = Path(path) if path is not None else Path(__file__).resolve().parents[3] / ".local/gemini-key.dpapi"
+    root = Path(__file__).resolve().parents[3]
+    if path is None:
+        key = _dotenv_key(root / ".env")
+        if key:
+            return key
+    local_file = Path(path) if path is not None else root / ".local/gemini-key.dpapi"
     try:
         encoded = local_file.read_text(encoding="utf-8-sig").strip()
         plaintext = _decrypt_dpapi(base64.b64decode(encoded, validate=True)).strip()

@@ -17,12 +17,12 @@ Luồng thực thi chính: **Ca kiểm thử JSON → Runner (`loop.py`) → Pla
 
 Dự án đã **hoàn tất toàn bộ 4 giai đoạn (GĐ 1–4)** với đầy đủ mã nguồn tích hợp, bộ kiểm thử hồi quy, hai tập thực nghiệm khóa trên hai hệ thống độc lập và xác nhận độc lập của đủ 5 thành viên:
 
-- **Kiểm thử tự động:** **292/292 kiểm thử đạt (`OK`)** bao gồm kiểm thử hợp đồng JSON Schema, thu/lọc DOM, Playwright headless, Oracle, khóa GĐ 3 và bộ holdout SauceDemo.
+- **Kiểm thử tự động:** **295/295 kiểm thử đạt (`OK`)** bao gồm kiểm thử hợp đồng JSON Schema, thu/lọc DOM, Playwright headless, Oracle, khóa GĐ 3 và bộ holdout SauceDemo.
 - **Tập kiểm soát AuraMart (`3,000` token × `2` lần lặp, ngày 09/12/2026):**
-  - **AuraMart cục bộ** (`docs/final-sources-gd4.json`): **89 lượt, 38 cặp A/B** (33 cặp cùng nhãn đã xác minh, không có cặp lẻ) — Nhánh B đạt **Recall `5/5 (100.0%)`**, `F1 = 100.0%`, `FPR = 0.0%`, độ phủ bằng chứng `94.4%`, thời gian `76.56s` so với Nhánh A (`Recall 2/10 = 20.0%`, độ phủ `33.3%`, thời gian `335.09s`, nhanh hơn **4.38×**).
+  - **AuraMart cục bộ** — 89 lượt, gồm 84 lượt chính và 5 lượt bổ sung. Trong 48 lượt LLM chính, A phát hiện 2/10 và B phát hiện 5/10 lượt được giao lỗi. Recall trên lượt đã xác minh lần lượt là 2/10 và 5/5. Độ phủ đo được trên 21/24 lượt của A và 8/24 lượt của B. Trong 7 cặp cùng đo được, A giữ 16/32 đơn vị và B giữ 30/32.
   - **AuraMart online đối chiếu** (`docs/final-online-sources-gd4.json`): **15 lượt, 5 cặp** (`GH-06:none`, `GH-06:DELETE_NO_EFFECT`, `GH-02:none`, `TK-03:none`, `TT-03:none`) với cơ chế tự làm mới phiên `check_online_session` (`0` lỗi `401`).
-- **Tập Holdout độc lập SauceDemo (`3,000` token × `2` lần lặp, `11` ca / `23` biến thể gồm 14 chuẩn hoặc đối chứng và 9 có lỗi, `0` ca phát hiện lộ nhãn):**
-  - **161 lượt chạy** (`runs/holdout/20261209T111738032267Z/report.md`) — LLM Nhánh B đạt **Recall `15/18 (83.3%)`**, **F1 `90.9%`**, **Precision `100.0%`**, **FPR `0.0%`**, tỷ lệ có kết luận **`87.0%`**, độ phủ bằng chứng **`97.1%`**, thời gian **`290.14s`** so với Nhánh A (`Recall 2/18 = 11.1%`, có kết luận `6.5%`, độ phủ `45.7%`, thời gian `610.07s`, nhanh hơn **2.10×**).
+- **SauceDemo** — 11 ca, 23 biến thể gồm 14 chuẩn hoặc đối chứng và 9 có lỗi. Dùng chung bộ lọc và lời nhắc, cấu hình riêng trạng thái đầu, thu thập dữ liệu và nhận diện thao tác theo ứng dụng.
+  - **161 lượt** gồm 23 lượt xác minh, 46 lượt định sẵn và 92 lượt LLM. Sau khi đối soát thao tác, A phát hiện 2/18 và B phát hiện 15/18 lượt được giao lỗi. Recall đã xác minh lần lượt là 2/15 và 15/16. Báo cáo trong runs là bản khóa trước đối soát. Xem [kết quả và nguyên nhân loại từng lượt](docs/doi-soat-webtest-ace.md).
 - **Đối chứng 4 chế độ DOM đa ngưỡng (`1k / 3k / 6k` token):** 94/96 lượt đo có số token Gemini hợp lệ. Hai snapshot TK-03 trước và sau thao tác ở trần 1.000 token vượt ngân sách cụm bắt buộc. Trên 94 lượt hợp lệ, tỷ số trung bình giữa số đếm regex và số đếm Gemini là `1.622×`. [Bảng đo gốc](runs/dom_modes/20261207T152756312817Z/results.csv).
 
 > **Lưu ý phạm vi:** AuraMart là ứng dụng web thử nghiệm riêng, không nằm trong repository này. Các log sạch phục vụ tái lập đã được lưu sẵn trong `runs/`; file mới phát sinh trong `runs/`, `.local/`, khóa API, cookie và tệp Word bị `.gitignore` bỏ qua để tránh lộ bí mật.
@@ -93,7 +93,7 @@ llm-web-testing-dom-pruning/
 │   ├── auramart_slow_cases.py         3 ca phản hồi chậm có kiểm soát (CH-01..CH-03)
 │   └── setup_research_account.py      Khởi tạo tài khoản thử nghiệm cục bộ
 │
-├── tests/                             Bộ kiểm thử hồi quy tự động (292 kiểm thử đạt)
+├── tests/                             Bộ kiểm thử hồi quy tự động (295 kiểm thử đạt)
 │   ├── test_gd3_freeze.py             Kiểm thử khóa GĐ 3 (--dom-token-budget, check_online_session)
 │   ├── test_saucedemo_holdout.py      Kiểm thử tích hợp bộ holdout SauceDemo và chống lộ nhãn
 │   └── test_*.py                      Các kiểm thử hợp đồng, thu/lọc DOM, Oracle, Runner và Step 7–9
@@ -157,7 +157,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-agent.txt
 .\.venv\Scripts\playwright.exe install chromium
 
-# 3. Chạy toàn bộ 292 kiểm thử tự động (không cần API key hay AuraMart)
+# 3. Chạy toàn bộ 295 kiểm thử tự động (không cần API key hay AuraMart)
 .\.venv\Scripts\python.exe -m unittest discover -s tests -q
 
 # 4. Kiểm tra schema và chống lộ nhãn bộ holdout SauceDemo (11/11 ĐẠT, 0 lộ nhãn)
@@ -167,6 +167,8 @@ python -m venv .venv
 ## Tái lập phân tích và chạy thực nghiệm
 
 ### 1. Tái lập bảng số liệu khóa từ nhật ký gốc (không gọi Gemini, không mở trình duyệt)
+
+Chạy `python replay_paper.py --output runs/paper/review` trong môi trường đã cài requirements-dev.txt. Chọn thư mục đầu ra mới cho mỗi lần tính. Chương trình đọc 89 bản ghi AuraMart và 161 bản ghi SauceDemo, kiểm mã băm đầu vào trước khi xuất report.md, attempts.csv và audit.json. Chỉ 48 và 92 lượt LLM chính được dùng trong so sánh A/B. Các lệnh bên dưới tái lập riêng từng đợt lịch sử.
 
 Bản tối ưu của bộ phân tích đã được kiểm tra trên 234 lượt đã lưu (89 cục bộ, 15 đối chiếu online, 130 lịch sử). Các bảng chỉ số, bản ghi và cặp A/B xuất ra giống bản trước. Manifest ghi lại thời điểm chạy, hash nguồn và phiên bản mã phân tích mới.
 
@@ -190,7 +192,7 @@ Báo cáo SauceDemo giữ nhãn lúc khóa. [Nhãn v2](datasets/holdout/saucedem
 
 ### 2. Chạy thực nghiệm trực tiếp với LLM / Trình duyệt
 
-Lưu khóa Gemini cục bộ (mã hóa bằng Windows DPAPI, không lưu vào Git):
+Đặt `GEMINI_API_KEY` trong tệp `.env` ở gốc dự án, mỗi dòng có dạng `TÊN=giá_trị`. Biến môi trường của tiến trình được ưu tiên, tiếp đến là `.env`, cuối cùng là khóa Windows DPAPI. Không đưa khóa vào Git, báo cáo hoặc gói tái lập. Để lưu bằng DPAPI, dùng lệnh sau.
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 setup_gemini_key.py
